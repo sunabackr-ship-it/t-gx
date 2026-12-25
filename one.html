@@ -27,7 +27,7 @@ select{background:#fff;border:none;border-radius:8px;padding:6px 8px;color:var(-
 .ystrip{display:flex;gap:6px;margin-top:9px}
 .ystrip button{flex:1;background:rgba(255,255,255,.14);border:none;color:#fff;border-radius:10px;
  padding:6px 4px;line-height:1.25;opacity:.65}
-.ystrip button small{display:block;font-size:10px;font-weight:700;opacity:.95}
+.ystrip button small{display:block;font-size:11.5px;font-weight:700;opacity:.95}
 .ystrip button.on{background:#fff;color:var(--gd);opacity:1;font-weight:800}
 .ystrip button.done{opacity:1;background:rgba(255,255,255,.3)}
 #rlTs{position:fixed;left:50%;top:10px;transform:translate(-50%,-14px);z-index:79;
@@ -70,7 +70,7 @@ select{background:#fff;border:none;border-radius:8px;padding:6px 8px;color:var(-
  filter:drop-shadow(0 2px 5px rgba(0,0,0,.15))}
 .pcard .pn{font-size:15px;font-weight:800;margin-top:4px}
 .pcard .pmng{display:block;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);
- font-size:10.5px;line-height:1.5;color:var(--sub)}
+ font-size:11.5px;line-height:1.5;color:var(--sub)}
 .pcard .pmng.heavy{color:#8A4A1E}
 .pcard .pmng.heavy b{color:#8A4A1E}
 .pcard .pmng.none{opacity:.6}
@@ -87,7 +87,7 @@ select{background:#fff;border:none;border-radius:8px;padding:6px 8px;color:var(-
 .cgrp{flex:0 0 auto;position:relative;border-radius:12px;padding:14px 6px 4px;border:1.5px solid rgba(255,255,255,.28)}
 .cgrp.mine{border-color:#F4C542;background:rgba(244,197,66,.10)}
 .cgrp.other{border-style:dashed;background:rgba(255,255,255,.04)}
-.cgrp .cgl{position:absolute;top:-8px;left:8px;font-size:9.5px;font-weight:800;letter-spacing:.04em;
+.cgrp .cgl{position:absolute;top:-8px;left:8px;font-size:11px;font-weight:800;letter-spacing:.04em;
  padding:1px 7px;border-radius:99px;background:#F4C542;color:#3A2E00;white-space:nowrap}
 .cgrp.other .cgl{background:#5E6B57;color:#fff}
 .cgrp .cgr{display:flex;gap:7px}
@@ -103,7 +103,7 @@ select{background:#fff;border:none;border-radius:8px;padding:6px 8px;color:var(-
 .cav u{position:absolute;left:1px;top:-5px;z-index:3;background:#F4C542;color:#3A2E00;font-style:normal;
  font-size:12.5px;font-weight:900;border-radius:6px;padding:1px 6px;line-height:1.3;
  box-shadow:0 1px 3px rgba(0,0,0,.35);text-decoration:none}   /* 左上・最前面。右上は「待機」の場所 */
-.cav s{display:block;text-decoration:none;font-size:9px;color:#fff;opacity:.85;margin-top:2px;
+.cav s{display:block;text-decoration:none;font-size:11px;color:#fff;opacity:.85;margin-top:2px;
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chead{display:flex;gap:14px;align-items:flex-start}
 .cbig{width:104px;height:120px;object-fit:contain;object-position:bottom;flex:0 0 104px;
@@ -244,7 +244,7 @@ body.fac main{max-width:1040px;margin:0 auto}
 .mhead{display:flex;gap:12px;align-items:flex-start}
 .mic{width:56px;height:48px;flex:0 0 56px;display:flex;align-items:center;justify-content:center;font-size:30px}
 .mic img{max-width:56px;max-height:48px;object-fit:contain}
-.mtag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--g);
+.mtag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--g);
  background:#F1F5E8;border-radius:5px;padding:2px 6px}
 .mt{font-size:21px;font-weight:800;margin-top:3px}
 .ms{font-size:13px;color:var(--sub)}
@@ -269,7 +269,7 @@ label{display:block;font-size:13px;color:var(--sub);margin:14px 0 5px}
 .qrcard .qt{font-size:22px;font-weight:800;color:var(--gd)}
 .qrcard .qs{font-size:11px;color:var(--sub);margin-bottom:6px}
 .qrcard svg{width:100%;height:auto;max-width:210px}
-.qrcard .qu{font-size:9px;color:#9A9788;word-break:break-all;margin-top:6px}
+.qrcard .qu{font-size:11px;color:#9A9788;word-break:break-all;margin-top:6px}
 .qbtns{display:flex;gap:8px;justify-content:center;margin-top:10px}
 .qbtns .tbtn{flex:1}
 .pill{display:inline-block;background:#F1F5E8;color:var(--g);border-radius:6px;padding:2px 8px;
@@ -290,12 +290,19 @@ label{display:block;font-size:13px;color:var(--sub);margin:14px 0 5px}
   .qrcard{border:1.5px dashed #666;padding:18px}
 }
 /* ---- 月トラッカー ---- */
+#nowBar{display:none;position:sticky;top:0;z-index:45;align-items:baseline;gap:9px;
+ background:#26331C;color:#F3F1E6;padding:7px 13px;font-size:12.5px;line-height:1.35;
+ box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#nowBar b{font-size:14px;font-weight:800;white-space:nowrap}
+#nowBar #nbM{color:#FBE7A8}
+#nowBar em{font-style:normal;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:999px){ body.hasnb #nowBar{display:flex} }
 .mon{display:flex;align-items:center;gap:10px;padding:2px 0 10px;margin-bottom:8px;
  border-bottom:1px dashed var(--line)}
 .mon .ml{font-size:12px;color:var(--sub);flex:1}
 .mon .mv{min-width:120px;text-align:center}
 .mon .mv b{font-size:20px}
-.mon .mv small{display:block;font-size:10px;color:var(--sub)}
+.mon .mv small{display:block;font-size:11.5px;color:var(--sub)}
 .mon .pm button{width:38px;height:38px;font-size:20px}
 .mon .pm button.navb{font-size:23px;font-weight:800;line-height:1;letter-spacing:0}
 /* ---- 担当メーター ---- */
@@ -303,14 +310,14 @@ label{display:block;font-size:13px;color:var(--sub);margin:14px 0 5px}
 .mtr:last-child{border-bottom:none}
 .mtr .mn{flex:1;min-width:0}
 .mtr .mn .t{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.mtr .own{font-size:10px;background:#EDEAD9;color:var(--sub);border-radius:99px;padding:1px 7px;font-weight:700}
+.mtr .own{font-size:11.5px;background:#EDEAD9;color:var(--sub);border-radius:99px;padding:1px 7px;font-weight:700}
 .mtr .mbar{position:relative;height:8px;background:#EFEDE0;border-radius:99px;margin-top:5px}
 .mtr .mbar i{display:block;height:100%;border-radius:99px;transition:width .15s}
 .mtr .mbar u{position:absolute;top:-3px;width:2px;height:14px;background:var(--gd);opacity:.5}
 .mtr .mv{width:32px;text-align:right;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
 .mtr.awake .mv{color:#B4553A}
 .mtr .pm button{width:38px;height:38px;font-size:20px}
-.awb{background:#B4553A;color:#fff;border-radius:99px;font-size:10px;padding:1px 7px;font-weight:800}
+.awb{background:#B4553A;color:#fff;border-radius:99px;font-size:11.5px;padding:1px 7px;font-weight:800}
 .bgt{display:flex;justify-content:space-between;align-items:center;font-size:13px;
  color:var(--sub);border-top:1px dashed var(--line);padding-top:9px;margin-top:4px}
 .bgt b{font-size:17px;color:var(--ink)}
@@ -319,7 +326,7 @@ label{display:block;font-size:13px;color:var(--sub);margin:14px 0 5px}
 .ftab{background:#F3F1E6;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:36px;
  font-size:12px;font-weight:700;color:var(--gd)}
 .ftab.on{background:var(--gd);border-color:var(--gd);color:#fff}
-.yrb{display:inline-block;background:#EDEAD9;color:var(--sub);border-radius:99px;padding:0 7px;font-size:10px;font-weight:700;vertical-align:1px}
+.yrb{display:inline-block;background:#EDEAD9;color:var(--sub);border-radius:99px;padding:0 7px;font-size:11.5px;font-weight:700;vertical-align:1px}
 .pcd{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);width:100%;
  background:none;border-left:none;border-right:none;border-top:none;text-align:left;color:inherit}
 .pcd:last-child{border-bottom:none}
@@ -397,13 +404,13 @@ body.simple .mon .ml{font-weight:800;color:var(--gd)}
 .pbar{display:flex;gap:4px;margin:0 0 10px}
 .pbar span{flex:1;min-width:0;text-align:center;font-size:11.5px;font-weight:800;border-radius:7px;padding:5px 2px 4px;
  background:#F0EEE3;color:var(--sub);line-height:1.25}
-.pbar span small{display:block;font-size:9.5px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar span small{display:block;font-size:11px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbar span.done{background:#E3EAD7;color:#5E7A45}
 .pbar span.now{background:var(--gd);color:#fff}
 .pbar span.warn{background:#FBE9DC;color:#A6501C}
 .pbar span.me{box-shadow:0 0 0 2px #E8B21E inset}
 #guide .gt,#cGuide .gt{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.gph{font-size:10px;font-weight:800;letter-spacing:.08em;background:#E9F2DC;color:#3F6B1B;
+.gph{font-size:11.5px;font-weight:800;letter-spacing:.08em;background:#E9F2DC;color:#3F6B1B;
  border-radius:5px;padding:3px 8px;flex:0 0 auto}
 .gph.ev{background:#FBE9DC;color:#A6501C}
 .gph.tut{background:#E5EFF6;color:#2A6183}
@@ -445,11 +452,11 @@ body.simple .mon .ml{font-weight:800;color:var(--gd)}
 .con .nx{margin:6px 0;padding:6px 9px;border-radius:8px;background:#E9F2DC;color:#3F6B1B;font-weight:800;font-size:13px;line-height:1.4}
 .con .nx.warn{background:#FBE9DC;color:#A6501C} .con .nx.ok{background:#F0EEE3;color:var(--sub)}
 .con .ppl{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
-.con .ppl i{font-style:normal;font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 6px;background:#F0EEE3;color:var(--sub)}
+.con .ppl i{font-style:normal;font-size:11.5px;font-weight:800;border-radius:5px;padding:2px 6px;background:#F0EEE3;color:var(--sub)}
 .con .ppl i b{font-weight:700;opacity:.8}
 .con .ppl i.ok{background:#E3EAD7;color:#3F6B1B} .con .ppl i.no{background:#FBE9DC;color:#A6501C}
 .con .lanes{display:flex;gap:4px;margin:6px 0}
-.con .lanes span{flex:1;min-width:0;font-size:10.5px;font-weight:800;text-align:center;border-radius:5px;padding:3px 2px;
+.con .lanes span{flex:1;min-width:0;font-size:11.5px;font-weight:800;text-align:center;border-radius:5px;padding:3px 2px;
  border:1px dashed var(--line);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .con .lanes span.on{border-style:solid;border-color:#5E7A45;color:var(--ink);background:#F3F8EC}
 .con .kv{font-size:12.5px;color:var(--sub);line-height:1.7} .con .kv b{color:var(--ink)}
@@ -471,7 +478,7 @@ body.simple .mon .ml{font-weight:800;color:var(--gd)}
 .rlrow .rs b{color:var(--ink)}
 .myb{background:#F0EEE3;border:1px solid var(--line);color:var(--gd);border-radius:9px;
  padding:8px 11px;font-size:12px;font-weight:800;margin-top:7px;min-height:36px}
-.nmb{background:#EDEAD9;color:var(--sub);border-radius:99px;font-size:10px;padding:1px 7px;font-weight:700}
+.nmb{background:#EDEAD9;color:var(--sub);border-radius:99px;font-size:11.5px;padding:1px 7px;font-weight:700}
 /* ---- 表の横スクロール（進行役） ---- */
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tw table{min-width:560px}
@@ -488,7 +495,7 @@ body.simple .mon .ml{font-weight:800;color:var(--gd)}
 .rkv>span:last-child{flex:1;min-width:0}
 .rkv b{color:var(--ink)}
 .rkv .sm{color:#9A9788}
-.kk{flex:0 0 80px;text-align:center;border-radius:6px;padding:2px 4px;font-size:10px;font-weight:800;
+.kk{flex:0 0 80px;text-align:center;border-radius:6px;padding:2px 4px;font-size:11.5px;font-weight:800;
  white-space:nowrap;
  background:#EDEAD9;color:var(--sub);margin-top:2px}
 .kk.mt1{background:#E7E4D5;color:#6B7A5C}
@@ -511,7 +518,7 @@ body.simple .mon .ml{font-weight:800;color:var(--gd)}
 .nhit b{color:var(--ink)}
 .nhit.ng{color:var(--warn);font-weight:700}
 .pno{display:inline-block;background:var(--gd);color:#fff;border-radius:5px;padding:0 6px;
- font-size:10px;font-weight:800;margin-right:5px;vertical-align:1px;font-variant-numeric:tabular-nums}
+ font-size:11.5px;font-weight:800;margin-right:5px;vertical-align:1px;font-variant-numeric:tabular-nums}
 /* ---- シート類を画面下からのモーダルにする ---- */
 #psheet,#fxsheet,#nsheet{position:fixed;inset:0;z-index:76;background:rgba(30,36,24,.45);
  display:flex;align-items:flex-end;justify-content:center}
@@ -559,10 +566,10 @@ body.simple .mon .ml{font-weight:800;color:var(--gd)}
 .fsr.hit{animation:fsHit .55s ease-out}
 @keyframes fsHit{0%{background:#DCEBC6;box-shadow:0 0 0 7px #DCEBC6}100%{background:transparent;box-shadow:none}}
 .fsr .fk{flex:0 0 42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
- color:#fff;font-size:10px;font-weight:800;line-height:1.15;text-align:center;padding:2px}
+ color:#fff;font-size:11.5px;font-weight:800;line-height:1.15;text-align:center;padding:2px}
 .fsr .fb{flex:1;min-width:0}
 .fsr .fb .fn2{font-size:13.5px;font-weight:800;line-height:1.3}
-.fsr .fb .fs2{font-size:10.5px;color:var(--sub);margin-top:1px;line-height:1.4}
+.fsr .fb .fs2{font-size:11.5px;color:var(--sub);margin-top:1px;line-height:1.4}
 .fsr .fsmb{position:relative;height:6px;background:#EFEDE0;border-radius:99px;margin-top:5px}
 .fsr .fsmb i{display:block;height:100%;border-radius:99px;transition:width .3s ease-out}
 .fsr .fv{flex:0 0 auto;text-align:right;min-width:62px}
@@ -788,7 +795,7 @@ body.manual #rows .val b{text-decoration:underline dotted;text-underline-offset:
 .skwait span{display:block;font-weight:700;color:#A6501C;font-size:11px;margin-top:2px}
 .cav{position:relative}
 .cav .skw{position:absolute;top:-4px;right:-2px;z-index:2;background:#B4553A;color:#fff;
- font-size:9px;font-weight:800;font-style:normal;border-radius:99px;padding:1px 5px;
+ font-size:11px;font-weight:800;font-style:normal;border-radius:99px;padding:1px 5px;
  box-shadow:0 1px 4px rgba(0,0,0,.25)}
 #skshow{position:fixed;inset:0;z-index:99;background:#0B1007;overflow:hidden;
  display:flex;align-items:center;justify-content:center;padding:18px}
@@ -822,7 +829,7 @@ body.manual #rows .val b{text-decoration:underline dotted;text-underline-offset:
 .evjc{padding:4px 2px}
 .evcond{font-size:12.5px;line-height:1.65;color:var(--ink);background:#F7F5EA;border:1px solid var(--line);
  border-radius:10px;padding:9px 11px;margin-bottom:8px}
-.evcond b{display:block;font-size:10px;letter-spacing:.12em;color:var(--sub);margin-bottom:3px}
+.evcond b{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--sub);margin-bottom:3px}
 .evck{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.55;padding:3px 2px}
 .evck s{flex:0 0 20px;width:20px;height:20px;border-radius:6px;background:#EFEDE0;color:var(--sub);
  text-decoration:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
@@ -907,7 +914,7 @@ body.manual .budman{display:flex}
 /* ================= 月内の手番と誘導（表示だけ。ルールには関係しない） ================= */
 /* ---- キャラ帯の「済」「あなたの番」 ---- */
 .cav{width:56px}
-.cav em.tflag{display:block;position:static;font-style:normal;font-size:9px;font-weight:800;
+.cav em.tflag{display:block;position:static;font-style:normal;font-size:11px;font-weight:800;
  line-height:1.4;margin-top:2px;border-radius:4px;padding:1px 2px;text-align:center;
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cav em.tflag.hid{visibility:hidden}
@@ -995,7 +1002,7 @@ body.manual .budman{display:flex}
 #esheet .sheet{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;
  padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:86vh;overflow:auto;
  animation:up .18s ease-out}
-#esheet .ebadge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;
+#esheet .ebadge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;
  background:#FBE9DC;color:#A6501C;border-radius:5px;padding:3px 8px}
 #esheet .ewho{font-size:11.5px;color:var(--sub);margin-top:12px;text-align:center;line-height:1.6}
 /* ---- 動きを減らす設定のときは明滅させず、静かに強調する ---- */
@@ -1016,7 +1023,7 @@ body.manual .budman{display:flex}
  padding:2px 2px 4px;overflow-wrap:anywhere}
 .evSec{margin-top:11px;border-radius:11px;padding:9px 11px;background:#F7F5EA;
  border:1px solid var(--line);text-align:left;animation:evUp .28s ease-out both}
-.evSec>b{display:block;font-size:10px;letter-spacing:.1em;color:var(--sub);margin-bottom:5px;
+.evSec>b{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--sub);margin-bottom:5px;
  line-height:1.5}
 .evSec.cond{background:#FFF8E8;border-color:#E8D9A8}
 .evCondT{font-size:12.5px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
@@ -1024,7 +1031,7 @@ body.manual .budman{display:flex}
  opacity:.14;transform:translateY(6px);transition:opacity .2s,transform .2s}
 .evEf.on{opacity:1;transform:none}
 .evEf s{flex:0 0 auto;text-decoration:none;background:#E9F2DC;color:#3F6B1B;border-radius:6px;
- padding:2px 7px;font-size:10px;font-weight:800;margin-top:2px;white-space:nowrap}
+ padding:2px 7px;font-size:11.5px;font-weight:800;margin-top:2px;white-space:nowrap}
 .evEf.bad s{background:#FBE9DC;color:#A6501C}
 .evEf>span{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
 .evEf em{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--sub);
@@ -1117,7 +1124,7 @@ body.manual .budman{display:flex}
 .rvWrap{display:flex;flex-direction:column;align-items:center;gap:7px;margin-bottom:9px}
 .rvSvg{display:block;margin:0 auto;width:100%;max-width:260px;height:auto}
 .rvT{font-size:11px;font-weight:800;letter-spacing:.01em}
-.rvTs{font-size:9px;font-weight:700}
+.rvTs{font-size:11px;font-weight:700}
 .rvLbl{transition:opacity .18s linear}
 .rvCap{font-size:11px;line-height:1.55;color:#CFDDB8;max-width:290px;text-align:center}
 .rvCap b{color:#fff;font-size:13.5px}
@@ -1127,7 +1134,7 @@ body.manual .budman{display:flex}
 .fmHint{margin-top:9px;font-size:11.5px;line-height:1.6;color:#7E7B68}
 @media (max-width:390px){
   .rvSvg{max-width:240px}
-  .rvCap{font-size:10.5px;max-width:250px}
+  .rvCap{font-size:11.5px;max-width:250px}
   .rvMini{flex:0 0 30px;width:30px;height:30px}
   .fmb .pct{margin-left:7px;font-size:14px}
 }
@@ -1157,9 +1164,9 @@ body.manual .budman{display:flex}
  flex-wrap:wrap}
 .rurl b{flex:0 0 auto;min-width:46px;font-size:15px}
 .rurl span{flex:1;min-width:170px;font-size:12px;color:var(--sub);word-break:break-all}
-.tutnow{display:inline-block;margin-left:7px;font-size:10.5px;font-weight:800;color:#fff;
+.tutnow{display:inline-block;margin-left:7px;font-size:11.5px;font-weight:800;color:#fff;
  background:var(--gd);border-radius:99px;padding:1px 8px}
-.tutsee{display:inline-block;margin-left:7px;font-size:10.5px;font-weight:800;color:var(--sub);
+.tutsee{display:inline-block;margin-left:7px;font-size:11.5px;font-weight:800;color:var(--sub);
  background:#EDEAD9;border-radius:99px;padding:1px 8px}
 @media (min-width:1040px){
   main{max-width:1380px;margin:0 auto;padding:14px 20px}
@@ -1210,7 +1217,7 @@ body.hsm .cav u{font-size:11px;padding:0 4px;top:-3px}
  display:flex;flex-direction:column;align-items:center;font:inherit;color:inherit;cursor:pointer}
 .slF{display:block;width:46px;height:46px}
 .slF img{width:100%;height:100%;object-fit:contain;object-position:bottom}
-.slN{display:block;font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin:2px 0 5px}
+.slN{display:block;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin:2px 0 5px}
 .slW{display:block;position:relative;width:100%;height:calc(var(--ch) * 3);overflow:hidden;border-radius:9px;background:#F4F2E8;
  box-shadow:inset 0 0 0 2px var(--c)}
 .slW::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
@@ -1224,7 +1231,7 @@ body.hsm .cav u{font-size:11px;padding:0 4px;top:-3px}
 @keyframes slspin{from{transform:translateY(0)}to{transform:translateY(calc(var(--ch) * -6))}}
 .slCol.done .slW{background:#fff}
 .slCol.done .slW::after{background:rgba(245,197,24,.28);border-color:#E0A800}
-.slPh{display:block;font-size:9px;font-weight:700;color:#7A7F70;margin-top:6px}
+.slPh{display:block;font-size:11px;font-weight:700;color:#7A7F70;margin-top:6px}
 .slP{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px;width:100%}
 .slP i{font-style:normal;font-size:12px;font-weight:900;color:var(--c);text-align:center;border-radius:5px;line-height:1.55;
  background:#F4F2E8}
@@ -1244,7 +1251,7 @@ body.hsm .cav u{font-size:11px;padding:0 4px;top:-3px}
  .slot #slAll,.slot #moClose{font-size:20px;padding:16px}
 }
 
-header .hrow h1::after{content:"1台版";margin-left:8px;font-size:10px;font-weight:800;background:#F4C542;color:#3A2E00;
+header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-weight:800;background:#F4C542;color:#3A2E00;
  border-radius:99px;padding:2px 7px;vertical-align:middle}
 #pjOv{position:fixed;inset:0;z-index:96;background:rgba(30,36,24,.97);overflow:auto;display:flex;align-items:flex-start;justify-content:center}
 #pjOv .moIn{margin:auto}
@@ -1255,7 +1262,7 @@ header .hrow h1::after{content:"1台版";margin-left:8px;font-size:10px;font-wei
 .pjRow{background:#fff;border-radius:12px;padding:7px 8px;margin-bottom:7px;display:flex;gap:8px;align-items:flex-start}
 .pjRow .pjF{flex:0 0 42px;text-align:center}
 .pjRow .pjF img{width:40px;height:40px;object-fit:contain;object-position:bottom;display:block;margin:0 auto}
-.pjRow .pjF span{display:block;font-size:9.5px;font-weight:800;white-space:nowrap}
+.pjRow .pjF span{display:block;font-size:11px;font-weight:800;white-space:nowrap}
 .pjRow .pjC{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
 .pjOpt{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:#F4F2E8;border:2px solid transparent;
  border-radius:9px;padding:7px 8px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}
@@ -1273,7 +1280,7 @@ header .hrow h1::after{content:"1台版";margin-left:8px;font-size:10px;font-wei
 .slBar{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;width:100%;margin-top:3px}
 .slBar i{height:7px;border-radius:2px;background:#C9C9C9}
 .slBar i.ok{background:var(--c)}
-.slK{display:block;font-size:9.5px;font-weight:700;color:#555;margin-top:5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slK{display:block;font-size:11px;font-weight:700;color:#555;margin-top:5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slCol.skip{opacity:.55}
 .slCol.skip .slW{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#777;box-shadow:inset 0 0 0 2px #BBB}
 .slCol.skip .slW::before,.slCol.skip .slW::after{display:none}
@@ -1333,7 +1340,7 @@ body.pc .cav i{width:54px;height:54px}
 body.pc .cav i img{opacity:1}
 body.pc .cav s{color:var(--ink);font-size:13px;font-weight:800;opacity:1}
 body.pc .cav u{font-size:19px;left:6px;top:5px;padding:1px 9px}
-body.pc .cav u::before{content:"移動 ";font-size:10px;font-weight:700}
+body.pc .cav u::before{content:"移動 ";font-size:11.5px;font-weight:700}
 body.pc .cav.on::after,body.pc .cav.tnow::before{display:none}
 body.pc .cav em.tflag{font-size:11px;width:max-content;margin:3px auto 0;padding:1px 8px}
 body.pc .cav em.tflag.hid{display:none}
@@ -1386,11 +1393,11 @@ body.pc #ysheet .sheet{max-width:760px;border-radius:18px}
 .pjSqB{font:inherit;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .pjSqB.on{background:var(--gd);color:#fff;border-color:var(--gd)}
 .pjOpt.ng{opacity:.42}
-.pjOpt small{flex:1 1 100%;font-size:10.5px;font-weight:600;color:var(--sub);margin-top:2px}
+.pjOpt small{flex:1 1 100%;font-size:11.5px;font-weight:600;color:var(--sub);margin-top:2px}
 .pjOpt{flex-wrap:wrap}
-.mtr .mn .t .awh{font-size:10px;font-weight:700;color:var(--sub);margin-left:auto}
+.mtr .mn .t .awh{font-size:11.5px;font-weight:700;color:var(--sub);margin-left:auto}
 .mtr .mbar u{opacity:.75}
-#scard .tot div span::after{display:block;font-size:9.5px;opacity:.75;margin-top:1px}
+#scard .tot div span::after{display:block;font-size:11px;opacity:.75;margin-top:1px}
 #scard .tot div:nth-child(1) span::after{content:"自社の直接排出"}
 #scard .tot div:nth-child(2) span::after{content:"買った電気など"}
 #scard .tot div:nth-child(3) span::after{content:"取引先・製品"}
@@ -1491,6 +1498,7 @@ window.onerror=function(m,src,line,col){
   <div class="ystrip" id="ystrip"></div>
   <div class="room hide" id="roomBar"><span class="dot" id="dot"></span><span id="roomTxt"></span></div>
 </header>
+<div id="nowBar"><b id="nbY"></b><b id="nbM"></b><em id="nbDo"></em></div>
 <main>
   <div id="single">
     <div class="card gcard">
@@ -1718,7 +1726,7 @@ window.onerror=function(m,src,line,col){
     <div class="mb" id="fxS"></div>
     <div id="fxList"></div>
     <button class="btn" id="fxGo">チェックした効果を反映する</button>
-    <button class="btn alt" id="fxNo">反映しない</button>
+    <button class="btn alt" id="fxNo">あとで反映する</button>
   </div>
 </div>
 <!-- ============ 実行完了の演出（チーム全員の画面で同時に流れる） ============ -->
@@ -1853,6 +1861,7 @@ window.onerror=function(m,src,line,col){
     </div>
     <div class="card noprint">
       <button class="btn alt" id="csv">CSVで書き出す</button>
+      <button class="btn alt" id="csvlog">操作ログをCSVで書き出す</button>
       <button class="btn alt" id="newWs">新しいワークショップを始める</button>
     </div>
   </div>
@@ -4422,7 +4431,9 @@ const METERS=[{k:"sales", n:"売上レベル",         c:"#1379C4"},
 const MNAME = {}; METERS.forEach(m=>MNAME[m.k]=m.n);
 /* キャラクター → 担当メーター */
 const MK = {sales:"sales", pr:"market", plant:"equip", proc:"supply", exec:"staff"};
-const M0=4, MLO=1, MHI=10;   // 評価シートver2：目盛り1〜10・初期値4（覚醒7まで+3）
+/* 90分モード：URL に ?m=90 を付けると、メーター初期値が5になる（1年で終える汎用版用）。
+   付けなければ4（2〜3年の研修版）。覚醒は7のまま。 */
+const M0 = /[?&]m=90(?:\D|$)/.test(location.search) ? 5 : 4, MLO=1, MHI=10;
 const meters0 = ()=>{const o={}; METERS.forEach(m=>o[m.k]=M0); return o;};
 /* キャラクター → 担当する分野（2年目は分野ごとに8枚を読む）
    設備＝工場長／調達＝購買／広報＝広報／制度＝専務／人材＝営業 */
@@ -5483,7 +5494,7 @@ document.querySelectorAll("#single .tot div, #single .grand").forEach(el=>{
   el.addEventListener("click", ()=>rowsToggle(true)); });
 $("#pClose").onclick=()=>$("#psheet").classList.add("hide");
 $("#psheet").onclick=e=>{ if(e.target.id==="psheet") $("#psheet").classList.add("hide"); };
-$("#fxsheet").onclick=e=>{ if(e.target.id==="fxsheet") $("#fxsheet").classList.add("hide"); };
+$("#fxsheet").onclick=e=>{};   /* 背景を押しても閉じない（押し忘れで数値が動かないのを防ぐ） */
 $("#drawEvt").onclick=()=>drawEvent();
 $("#bset").onclick=()=>{ if(!confirm(`${S.year} をスコアシートの初期値（排出合計 ${emit(preset())}）に戻します。`))return;
   const c=cell0(); c.v=preset(); c.b=preset(); save(); pushYear(); drawTeam(); };
@@ -5611,7 +5622,15 @@ const LVNAME=["","GX着手企業","GX推進企業","GXトップランナー"];
      1年 … Lv1 32% / Lv2 33% / Lv3 35%
      2年 … Lv1 32% / Lv2 35% / Lv3 33%
      3年 … Lv1 37% / Lv2 31% / Lv3 32% */
-const LVBY = {
+const LVBY = /[?&]m=90(?:\D|$)/.test(location.search) ? {
+  /* 90分モード（初期5）・sim_m05_all.py 各900局
+     1年 … Lv1 29% / Lv2 34% / Lv3 36%　← 90分版が使うのはこの行
+     2年 … Lv1 33% / Lv2 33% / Lv3 34%
+     3年 … 90分では届かない。初期5だとメーター条件が効かなくなり削減量だけの判定になる */
+  1:[null,null,{red:3, met:4},{red:8, met:4}],
+  2:[null,null,{red:3, met:6},{red:13,met:6}],
+  3:[null,null,{red:19,met:3},{red:35,met:6}]
+} : {
   1:[null,null,{red:3, met:3},{red:5, met:4}],
   2:[null,null,{red:7, met:4},{red:16,met:4}],
   3:[null,null,{red:11,met:6},{red:18,met:7}]
@@ -5817,7 +5836,14 @@ function drawPjList(){
   });
   if($("#pjCount")){
     const dn=({mine:"自分が読む担当",y1:"1年目デッキ",y2:"2年目デッキ",tut:"チュートリアル",ext:"拡張セット",all:"すべて"})[PF.d]||`難度 ${PF.d}`;
+    const _nofx=(S.proj.done||[]).filter(x=>x.fxd===0 && PBY[recId(x)]);
     $("#pjCount").innerHTML = `${dn}${PF.f==="all"?"":"／"+FIELDS[PF.f].nm}　<b>${list.length}枚</b>`
+      + (_nofx.length
+          ? `<br><span style="color:var(--warn);font-weight:700">効果が未反映のカードが ${_nofx.length}枚あります`
+            + `<small style="display:block;font-weight:400;margin-top:2px">`
+            + `${_nofx.map(x=>esc(PBY[recId(x)].n)).join("・")}`
+            + `　… カードを開いて「効果をもう一度反映する」を押してください</small></span>`
+          : "")
       + (PF.d==="mine"
           ? (S.chars.length
               ? `<br>読み込み係としてチームに提案するカードです（得意な人が回すと、成功しやすくなります）。`
@@ -5938,11 +5964,23 @@ function openPjBtns(id){
     const back = (rec.pay==null) ? null : rec.pay;
     $("#pAct").innerHTML =
       `<p class="note" style="margin:10px 0">このプロジェクトは実行済みです。</p>`
+      + ((p.fx||[]).some(e=>(e.a||[]).length)
+          ? `<button class="btn" data-refx="1">効果をもう一度反映する</button>`
+            + `<p class="note" style="margin:7px 0 12px;font-size:11.5px">`
+            + `完了したあとに出る「チェックした効果を反映する」を押していなかったときに使います。`
+            + `<b>すでに反映ずみの行は、チェックを外してください（押すと二重に足されます）。</b></p>`
+          : "")
       + `<button class="tbtn" data-undone="1" style="margin-top:4px">完了を取り消して、推進ボードにもどす</button>`
       + `<p class="note" style="margin:8px 0 0;font-size:11.5px">`
       + `番号をまちがえて登録したときに使います。`
       + (back!=null ? `予算 ${back} は戻します。` : `予算がいくら減ったかは残っていないので、手で戻してください。`)
       + `<b>メーターと排出量は自動では戻りません。</b>下に出るぶんを「手動で調整」から戻してください。</p>`;
+    const _rfx=$("#pAct").querySelector("[data-refx]");
+    if(_rfx) _rfx.onclick=()=>{
+      $("#psheet").classList.add("hide");
+      openFx(p.n, "効果をもう一度反映します。<b>すでに反映ずみの行は、チェックを外してください。</b>",
+             p.fx, {no:p.id, sub:"", pay:null});
+    };
     $("#pAct").querySelector("[data-undone]").onclick=()=>{
       const fxs=(p.fx||[]).map(e=>e.t||"").filter(Boolean);
       if(!confirm(`「${p.n}」の完了を取り消します。\n\n`
@@ -6046,7 +6084,8 @@ function openPjBtns(id){
 function rollPush(id, ci){
   const r=S.proj.run.find(x=>x.id===id), p=PBY[id], c=S.chars[ci];
   if(!r||!c) return;
-  const t=CTYPE[c.t], rate=rateOf(c,p.f), ok=Math.random()*100<rate;
+  const t=CTYPE[c.t], rate=rateOf(c,p.f);
+  const ok = p.tut ? true : (Math.random()*100<rate);   /* 練習の1枚は必ず成功（失敗で練習が終わらないように） */
   const box=$("#pRoll"); box.classList.remove("hide");
   const steps=[45,50,58,68,80,95,115,140,175,220,280]; let i=0;
   (function spin(){
@@ -6067,6 +6106,9 @@ function rollPush(id, ci){
                field:FIELDS[p.f].nm, pj:p.n};
     S.rolls.push(rec); S.rolls=S.rolls.slice(-20);
     save(); pushProj(); FB&&FB.pushRoll(rec);
+    MYROLL_AT=Date.now();   /* 自分が回した時刻。この直後は他人の輪で画面を覆わない */
+    FB && FB.set("rollev", Object.assign({}, rec,
+      {seq:Date.now(), dev:S.devId, t:c.t, col:t.move, rate:rate}));
     drawRun(); drawPjList(); drawRollLog();
     openPjBtns(id);   // 全段階達成でも自動完了しない（コストを払える時に「完了を確定」）
   }
@@ -6090,7 +6132,8 @@ function finishPj(id, ci, pay){
   }
   S.proj.run=S.proj.run.filter(r=>r.id!==id);
   if(!isDone(id)) S.proj.done.push(Object.assign(stampNow(id),
-    {pay:(pay==="skip"||pay==="tut")?0:p.cost, who:(ci!=null && S.chars[ci]) ? cname(S.chars[ci]) : ""}));
+    {pay:(pay==="skip"||pay==="tut")?0:p.cost, who:(ci!=null && S.chars[ci]) ? cname(S.chars[ci]) : "",
+     fxd:((p.fx||[]).some(e=>(e.a||[]).length) ? 0 : 1)}));   /* 効果を反映したか。0＝まだ */
   save();
   if(FB){   /* 予算と進行状況は1回でまとめて書く（set() を並べない） */
     const o={proj:S.proj};
@@ -6217,6 +6260,7 @@ function applyAndShow(title, acts, meta){
   /* 覚醒判定（autoAwake と同じ。書き込みは下の update にまとめる） */
   let grew=false;
   S.chars.forEach(c=>{ if(mtrs()[MK[c.t]]>=AWAKE && c.lv!==2 && !c.man){ c.lv=2; grew=true; } });
+  if(m && m.no!=null){ const _dr=(S.proj.done||[]).find(x=>recId(x)===+m.no); if(_dr) _dr.fxd=1; }
   const ev={seq:Date.now(), by:S.devId, at:Date.now(), title:title||"", meta:m, ents:ents};
   FXSEEN=Math.max(FXSEEN, ev.seq); FXINIT=true;
   save();
@@ -6234,6 +6278,7 @@ function applyAndShow(title, acts, meta){
     });
     if(cell0().bud!=null) o[`years/${y}/bud`] = cell0().bud;   // 完了時に支払ったコスト
     o[`years/${y}/ach`] = cell0().ach;                         // 達成の演出を出したかどうか
+    o[`years/${y}/achl`] = cell0().achl||[];                   // 知らせた達成（端末をまたいで重ねない）
     o.proj = S.proj;
     o.fxev = ev;
     if(grew) o[`chars/${S.devId}`] = S.chars;
@@ -6849,6 +6894,11 @@ const achText = it => it.k==="lv"
   ? `会社レベルが Lv${it.lv} ${LVNAME[it.lv]} に上がりました`
   : `${MNAME[ACHBN[it.k].m]}が8に到達　${ACHBN[it.k].n} +5`;
 function achLog(it){
+  /* 同じ年度で同じ達成を二度知らせない（端末が2台あると、受信のたびに出ることがあった） */
+  const _c=cell0(), _k=(it.k==="lv"?"lv"+it.lv:it.k);
+  _c.achl=_c.achl||[];
+  if(_c.achl.indexOf(_k)>=0) return;
+  _c.achl.push(_k);
   const d=new Date();
   const rec={at:`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,
              who:"チーム", kind:"ach", name:achText(it), ok:true};
@@ -7000,7 +7050,11 @@ function onRollEv(ev){
   if(FXBUSY){ setTimeout(()=>onRollEv(ev), 800); return; }   /* 別の演出中は待つ */
   RLSEEN=ev.seq;
   /* 自分の結果を見ている最中は、覆わずに帯で知らせる */
-  const mine = (Date.now()-MYROLL_AT < 8000) || !$("#csheet").classList.contains("hide");
+  const _sheets=["csheet","psheet","fxsheet","esheet","ysheet","nsheet"];
+  const mine = (Date.now()-MYROLL_AT < 15000)
+    || _sheets.some(id=>{ const e=$("#"+id); return e && !e.classList.contains("hide"); })
+    || ((S.chars||[]).length>=3)   /* 1台で何人も持つ端末（1台版・進行役）では覆わない */
+    || !!document.querySelector("#pjOv:not(.hide)");
   if(mine){ rlStrip(ev); return; }
   const ov=$("#rlOv"); if(!ov) return;
   const wheel=ov.querySelector(".rlWheel"), who=ov.querySelector(".rlWho"), res=ov.querySelector(".rlRes");
@@ -7071,7 +7125,14 @@ function drawFxList(){
       </div></label>`;}).join("")
     || `<p class="note">反映できる効果はありません。</p>`;
 }
-$("#fxNo").onclick=()=>$("#fxsheet").classList.add("hide");
+$("#fxNo").onclick=()=>{
+  const _has=((FXQ&&FXQ.effects)||[]).some(e=>(e.a||[]).length && gateOK(e));
+  if(_has && !confirm("まだ反映していません。\n\n"
+    + "このまま閉じると、排出量もメーターも動きません。\n"
+    + "あとでカードを開いて「効果をもう一度反映する」から反映できます。\n\n"
+    + "閉じますか？")) return;
+  $("#fxsheet").classList.add("hide");
+};
 $("#fxGo").onclick=()=>{
   if(FXBUSY){ toast("いま反映の演出中です。終わってからもう一度押してください。"); return; }
   const acts=[];
@@ -7684,7 +7745,8 @@ function recordProj(c, i, id, rate, ok){
   if(ok && RUN && RP){ RUN.step=Math.min(RP.st, RUN.step+1); RUN.by=i; RUN.byT=c.t; save(); pushProj(); drawRun(); }
   const faces=[{c:t.move, n:0, o:ok?1:0}], rAng=rvLand(rate, ok);
   const rec={at:`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,
-             who:cname(c), kind:"proj", faces, sum:0, ok, field:FIELDS[c.field].nm};
+             who:cname(c), kind:"proj", faces, sum:0, ok, field:FIELDS[c.field].nm,
+             pj:(PBY[id]?PBY[id].n:"")};
   c.last={kind:"proj",sum:0,ok,faces,rate,base:rBase,r0:rZero,ang:rAng,mang:0};
   S.rolls.push(rec); S.rolls=S.rolls.slice(-20);
   save(); pushChars(); FB&&FB.pushRoll(rec);
@@ -7698,7 +7760,8 @@ function pjAll(){
   if(AUTOSPIN) return;
   const list=S.chars.map((c,i)=>({c,i})).filter(x=>!turnPjOK(x.c.t));
   if(!list.length) return;
-  const cards=()=> (S.proj.run||[]).filter(r=>PBY[r.id] && r.step<PBY[r.id].st);
+  const cards=()=> (S.proj.run||[]).filter(r=>PBY[r.id]
+    && (r.step<PBY[r.id].st || (tutFix()!=null && PBY[r.id].tut)));   /* チュートリアルは全員が回すまで残す */
   let ov=$("#pjOv");
   if(!ov){ ov=document.createElement("div"); ov.id="pjOv"; document.body.appendChild(ov); }
   const sel={}, sq={};                            /* キャラ種別 → カードid（null は見送り）／止まったマス */
@@ -7739,7 +7802,7 @@ function pjAll(){
       if(id==null) return Object.assign({}, x, {skip:"見送り"});
       const p=PBY[id];
       if(vstep[id]>=p.st) return Object.assign({}, x, {skip:"達成済み"});
-      const rate=rateOf(x.c,p.f), ok=Math.random()*100<rate;
+      const rate=rateOf(x.c,p.f), ok = p.tut ? true : (Math.random()*100<rate);   /* 練習の1枚は必ず成功 */
       if(ok) vstep[id]++;
       const n=Math.max(0,Math.min(12,Math.round(rate*12/100)));
       const cells=Array.from({length:12},(_,j)=> Math.floor((j+1)*n/12)>Math.floor(j*n/12));   /* ○を均等に散らす */
@@ -8264,7 +8327,23 @@ function pcSync(){
   try{ const ms=MONTHS[S.year]||[]; document.body.classList.toggle("lastturn", (cell0().mon||0)>=ms.length-1); }catch(e){}
 }
 window.addEventListener("resize", ()=>{ try{ pcSync(); }catch(e){} });
-function drawGuide(){
+function nowBarSync(){
+  const b=$("#nowBar"); if(!b) return;
+  const on = S.mode==="team" && !!S.year;
+  document.body.classList.toggle("hasnb", on);
+  if(!on) return;
+  const mv=$("#monV"), gd=$("#guide");
+  $("#nbY").textContent = S.year||"";
+  $("#nbM").textContent = mv ? (mv.textContent||"") : "";
+  /* 「いまやること」は、進行バーの いまの段階 と、卓でやることの1つ目 */
+  const now=$("#guide .pbar .now");
+  const st = now ? ((now.childNodes[0]&&now.childNodes[0].textContent)||"").trim() : "";
+  const sb = now ? (((now.querySelector("small")||{}).textContent)||"").trim() : "";
+  const li = $("#guide .gl li");
+  const todo = li ? ((li.textContent||"").trim().replace(/\s+/g," ")) : "";
+  $("#nbDo").textContent = (st ? st + (sb?`（${sb}）`:"") : "") + (todo ? `　${todo}` : "");
+}
+function drawGuide(){ setTimeout(nowBarSync, 0);
   try{ pcSync(); }catch(e){}
   const g=$("#guide"); if(!g) return;
   const p=phase(), b=[];
@@ -9184,6 +9263,31 @@ $("#csv").onclick=()=>{
   a.href=URL.createObjectURL(blob); a.download=`trygx_${S.wid||"local"}.csv`; a.click();
 };
 
+/* 1手ごとの操作ログ。だれが何をして成功したか失敗したかを、時刻つきで全件出す */
+$("#csvlog") && ($("#csvlog").onclick=()=>{
+  const teams=(S.wmeta&&S.wmeta.teams)||Object.keys(S.all);
+  const q = v=> `"${String(v==null?"":v).replace(/"/g,'""')}"`;
+  const lines=[["ワークショップ","日付","チーム","通番","時刻","誰が","種類","結果","分野","プロジェクト","出目"].join(",")];
+  let n=0;
+  teams.forEach(t=>{
+    const rs=(S.all[t]||{}).rolls||{};
+    Object.keys(rs).sort().forEach(k=>{
+      const r=rs[k]||{}; n++;
+      const kind={move:"移動", proj:"推進", ach:"達成", skill:"スキル"}[r.kind]||(r.kind||"");
+      const res= r.kind==="move" ? `${r.sum==null?"":r.sum}マス`
+               : r.kind==="ach"  ? (r.name||"")
+               : (r.ok?"成功":"失敗");
+      lines.push([q((S.wmeta&&S.wmeta.name)||""), q((S.wmeta&&S.wmeta.date)||""), q(t), n,
+                  q(r.at||""), q(r.who||""), q(kind), q(res), q(r.field||""), q(r.pj||""),
+                  q(r.sum==null?"":r.sum)].join(","));
+    });
+  });
+  if(n===0){ toast("操作ログがまだありません。"); return; }
+  const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=`trygx_log_${S.wid||"local"}.csv`; a.click();
+});
+
 /* ---------------- 画面の出し分け ---------------- */
 function show(mode){
   S.mode=mode; save();
@@ -9217,7 +9321,7 @@ window.__remote = d=>{
     S.data[y]={v:fixOff(Object.assign(blank(),r.v||{})),b:fixOff(Object.assign(blank(),r.b||{})),
                m:Object.assign(meters0(),r.m||{}), bg:r.bg||0, mon:r.mon||0,
                bud:(r.bud===undefined?null:r.bud), bud0:(r.bud0===undefined?null:r.bud0),
-               ach:(r.ach||null)}; });
+               ach:(r.ach||null), achl:(r.achl||[])}; });
   if(d.proj) S.proj=Object.assign({run:[],done:[],unlock:[]},d.proj);
   if(d.evt)  S.evt =Object.assign({drawn:[],last:null,done:{}},d.evt);
   if(S.proj){ S.proj.run=S.proj.run||[]; S.proj.done=S.proj.done||[]; S.proj.unlock=S.proj.unlock||[]; }
