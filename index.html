@@ -5916,6 +5916,7 @@ function rollPush(id, ci){
     MYROLL_AT=Date.now();   /* 自分が回した時刻。この直後は他人の輪で画面を覆わない */
     FB && FB.set("rollev", Object.assign({}, rec,
       {seq:Date.now(), dev:S.devId, t:c.t, col:t.move, rate:rate}));
+    turnSet(c.t, true, "pj");   /* この人は今月の推進を終えた（推進 ◯／5 に数える） */
     drawRun(); drawPjList(); drawRollLog();
     openPjBtns(id);   // 全段階達成でも自動完了しない（コストを払える時に「完了を確定」）
   }
