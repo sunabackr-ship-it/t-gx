@@ -56,7 +56,30 @@ select{background:#fff;border:none;border-radius:8px;padding:6px 8px;color:var(-
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
 /* 決定ボタンは画面の下に貼りつける。iOSのツールバーに隠れて押せなくなるため。
    下の余白は、ホームバー（safe-area）とツールバーのぶんを見込んで多めにとる */
+.cav .plnm{display:block;quotes:none;font-size:11px;font-weight:700;color:var(--gd);
+ line-height:1.2;margin-top:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cav.tdone .plnm{opacity:.55}
 #pick{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#nsel{display:flex;gap:10px;margin:14px 0 12px}
+#nsel .nbtn{flex:1;padding:13px 0;border:2px solid var(--line);border-radius:12px;background:#fff;
+ font-size:16px;font-weight:800;color:var(--sub);cursor:pointer}
+#nsel .nbtn.on{border-color:var(--gd);background:var(--gd);color:#fff}
+#phint{font-size:14px;color:var(--ink);margin-bottom:12px}
+#phint b{color:var(--gd)}
+.prow{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(290px,340px);
+ align-items:center;gap:12px;
+ border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 13px;margin-bottom:9px}
+.prow .pno{font-size:12px;font-weight:800;color:var(--sub)}
+.prow .pname{width:100%;font-size:15px;padding:8px 10px;
+ border:1px solid var(--line);border-radius:9px;background:#FBFAF4}
+@media(max-width:700px){ .prow{grid-template-columns:52px minmax(0,1fr)}
+  .prow .proles{grid-column:1/-1} }
+.proles{display:flex;gap:9px;flex-wrap:wrap}
+.prole{display:flex;align-items:center;gap:6px;background:#F2F5EC;border-radius:9px;padding:5px 9px}
+.prole img{width:30px;height:30px;object-fit:cover;object-position:top;border-radius:50%}
+.prole b{font-size:13px}
+.prole em{font-style:normal;font-size:11px;color:var(--sub);margin-left:3px}
+.prole em.none{opacity:.6}
 #pickGo{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;
  box-shadow:0 6px 20px rgba(38,51,28,.28)}
 #pick .pcount{margin-bottom:10px}
@@ -1457,12 +1480,12 @@ window.onerror=function(m,src,line,col){
 
 <!-- ============ キャラクター選択 ============ -->
 <div id="pick" class="pane hide">
-  <h3>使うキャラクターを選ぶ</h3>
-  <p>あなたが動かすキャラクターをタップしてください。複数選べます。<br>
-     もう一度タップすると外れます。<br>
-     <b>専務はアプリの操作がいちばん多い役です。</b>スマホの操作に慣れた方が受け持つと、卓の進みが早くなります。</p>
-  <div class="pgrid" id="pgrid"></div>
-  <div class="pcount" id="pcount">0人</div>
+  <h3>参加される方を登録する</h3>
+  <p>この卓は何人ですか。<b>5つの役は、いつも全部使います。</b><br>
+     人数に合わせて、ひとりが2役を持つ形になります。お名前は空欄のままでも進められます。</p>
+  <div class="nsel" id="nsel"></div>
+  <div class="phint" id="phint"></div>
+  <div class="plist" id="plist"></div>
   <button class="btn" id="pickGo">この編成ではじめる</button>
 </div>
 
@@ -4636,10 +4659,34 @@ function drawPick(){
   $("#pcount").textContent = total ? `${total}人を選んでいます` : "まだ選ばれていません";
   $("#pickGo").style.opacity = total?1:.45;
 }
+/* UM-11 人数ごとの役の持ち方。CORDER=[営業,広報,工場長,購買,専務] の順に「何人目が持つか」 */
+const ASSIGN = { 5:[0,1,2,3,4], 4:[0,1,2,2,3], 3:[0,0,1,1,2] };
+let NPL = 5, PLN = ["","","","",""];
+const atq = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+drawPick = function(){
+  $("#nsel").innerHTML = [3,4,5].map(n=>
+    `<button class="nbtn${n===NPL?" on":""}" data-n="${n}">${n}人</button>`).join("");
+  $("#nsel").querySelectorAll("[data-n]").forEach(b=>
+    b.onclick=()=>{ NPL=+b.dataset.n; drawPick(); });
+  $("#phint").innerHTML = NPL===5 ? "5人なので <b>ひとり1役</b> です。"
+    : NPL===4 ? "4人なので <b>ひとりが2役</b> を持ちます。"
+    : "3人なので <b>ふたりが2役ずつ</b> を持ちます。";
+  const a = ASSIGN[NPL];
+  $("#plist").innerHTML = Array.from({length:NPL}, (_,i)=>{
+    const ts = CORDER.filter((t,j)=> a[j]===i);
+    return `<div class="prow"><div class="pno">${i+1}人目</div>
+      <input class="pname" data-i="${i}" value="${atq(PLN[i])}" placeholder="お名前（空欄でも進めます）">
+      <div class="proles">${ts.map(t=>`<span class="prole"><img src="${CIMG[t+"1"]}" alt="">
+        <b>${CTYPE[t].n1}</b>${(MNGAPP[t]||{}).n
+          ? `<em>${MNGAPP[t].n}</em>` : `<em class="none">卓での担当なし</em>`}</span>`).join("")}</div></div>`;
+  }).join("");
+  $("#plist").querySelectorAll(".pname").forEach(el=>
+    el.oninput=()=>{ PLN[+el.dataset.i]=el.value; });
+};
 $("#pickGo").onclick=()=>{
-  const list=CORDER.filter(t=>PICK[t]).map(t=>({t,lv:1,used:{}}));
-  if(!list.length){ alert("1人以上選んでください"); return; }
-  S.chars=list; CI=0; save(); pushChars();
+  const a = ASSIGN[NPL];
+  S.chars = CORDER.map((t,j)=>({t, lv:1, used:{}, pl:(PLN[a[j]]||"").trim()}));
+  S.npl = NPL; CI=0; save(); pushChars();
   II=0; show("intro");
 };
 /* ---- 説明画面 ---- */
@@ -4693,7 +4740,8 @@ function drawCStrip(){
     const dn = turnOK(c.t), me = (i===CI) && !dn;
     return `<button class="cav ${i===CI?"on":""} ${c.lv===2?"up":""} ${dn?"tdone":""} ${
       me?"tnow":""}" data-c="${i}">
-      <i><img src="${cimg(c)}" alt=""></i>${last}${skw}<s>${cname(c)}</s>${flag(c.t,me)}</button>`;
+      <i><img src="${cimg(c)}" alt=""></i>${last}${skw}<s>${cname(c)}</s>${
+      c.pl ? `<q class="plnm">${esc(c.pl)}さん</q>` : ""}${flag(c.t,me)}</button>`;
   }).join("")
   ;
   const ghostHTML = ghost.map(t=>{ const mn=mvOf(t);
@@ -7625,7 +7673,8 @@ function turnNextOf(t){
   return null;
 }
 const tname = t=>{ const c=S.chars.filter(x=>x.t===t)[0];
-  return c ? cname(c) : (CTYPE[t] ? CTYPE[t].n1 : t); };
+  const n = c ? cname(c) : (CTYPE[t] ? CTYPE[t].n1 : t);
+  return (c && c.pl) ? `${c.pl}さん（${n}）` : n; };
 
 /* 手番の一覧。色だけに頼らず「✓済／・まだ」の記号と文字で出す */
 let TURNOPEN=false;
