@@ -1311,9 +1311,18 @@ header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-w
 #evsOv .evsIn{width:100%;max-width:560px;text-align:center}
 #evsOv .evsH{font-size:13px;font-weight:900;letter-spacing:.14em;opacity:.7}
 #evsOv .evsH small{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.06em;opacity:.8}
-#evsOv .evsFig{margin:14px auto 0;width:124px;height:124px;border-radius:50%;overflow:hidden;
+#evsOv .evsStage{position:relative;margin:12px auto 0;width:100%;aspect-ratio:16/9;
+ border-radius:14px;overflow:hidden;background:#0E1A2C;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#evsOv .evsStage .evsBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#evsOv .evsStage .evsFace{position:absolute;left:12px;bottom:12px;width:76px;height:76px;
+ border-radius:50%;overflow:hidden;border:3px solid #fff;background:#fff;
+ box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#evsOv .evsStage .evsFace img{width:100%;height:100%;object-fit:cover;object-position:center top}
+/* 絵が無いイベントは、これまでどおり顔を大きく出す */
+#evsOv .evsStage.noimg{aspect-ratio:auto;background:none;box-shadow:none;padding:4px 0;
+ display:flex;align-items:center;justify-content:center}
+#evsOv .evsStage.noimg .evsFace{position:static;width:124px;height:124px;border:0;
  background:rgba(255,255,255,.1);box-shadow:0 6px 24px rgba(0,0,0,.35)}
-#evsOv .evsFig img{width:100%;height:100%;object-fit:cover;object-position:center top}
 #evsOv .evsBal{position:relative;margin:18px auto 0;max-width:500px;padding:16px 20px 18px;
  border-radius:16px;background:#fff;color:#1E2430;text-align:left}
 #evsOv .evsBal:before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;
@@ -1323,14 +1332,18 @@ header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-w
 #evsOv .evsTap{margin-top:20px;font-size:12px;font-weight:700;opacity:.65;animation:evsBl 1.6s infinite}
 @keyframes evsBl{0%,100%{opacity:.65}50%{opacity:.25}}
 @media(max-width:700px){
- #evsOv .evsFig{width:100px;height:100px}
+ #evsOv .evsStage .evsFace{width:58px;height:58px;left:9px;bottom:9px;border-width:2px}
+ #evsOv .evsStage.noimg .evsFace{width:100px;height:100px}
+ #evsOv .evsBal{margin-top:14px}
  #evsOv .evsBal p{font-size:16px}
+ #evsOv .evsTap{margin-top:14px}
 }
 @media(min-width:701px){
- #evsOv .evsIn{max-width:700px}
+ #evsOv .evsIn{max-width:860px}
  #evsOv .evsH{font-size:15px}
- #evsOv .evsFig{width:190px;height:190px;margin-top:4px}
- #evsOv .evsBal{max-width:640px;padding:20px 26px 22px}
+ #evsOv .evsStage .evsFace{width:104px;height:104px;left:16px;bottom:16px}
+ #evsOv .evsStage.noimg .evsFace{width:190px;height:190px}
+ #evsOv .evsBal{max-width:760px;padding:20px 26px 22px}
  #evsOv .evsBal b{font-size:14px}
  #evsOv .evsBal p{font-size:23px}
  #evsOv .evsTap{font-size:14px}
@@ -8871,29 +8884,34 @@ function evGateOK(g, riskN){
    門川さんの指示（2026-12-30）：画面の中で完結するなら、カードである必要がない。
    ちょっとした物語がセリフ付きで進んで、最後に発動条件が出る、という形に。
    話し手は5人の登場人物（sales 若手営業／pr 中堅広報／plant 工場長／
-   proc ベテラン購買／exec 専務）。絵はいまはキャラの顔を使い、あとで差し替える。 */
+   proc ベテラン購買／exec 専務）。
+   UM-17（2026-12-30）：各コマの場面の絵を ev/ev_<イベント番号>_<コマ番号>.jpg に置く。
+   絵が無いときは、これまでどおり登場人物の顔を大きく出す。 */
+const EVBG = "ev/";
+const evbg = (id,n) => `${EVBG}ev_${id}_${n}.jpg`;
+const evbgNG = im => { im.parentNode.classList.add("noimg"); im.remove(); };
 const EVSTORY = {
- 1:[["pr","問い合わせフォーム、今月だけで先月の3倍です"],["sales","なんでまた急に"],["pr","環境の取組を見て、という方が多いんです。知らない会社から"]],
- 2:[["exec","シンガポールの会社から、英語のメールが来ている"],["sales","迷惑メールじゃないですよね"],["exec","うちの開示資料を読んだそうだ。組みたい、と書いてある"]],
+ 1:[["pr","問い合わせフォーム、今月だけで先月の3倍です"],["sales","なぜ急に増えたんでしょう"],["pr","環境の取組を見て、という方が多いんです。知らない会社から"]],
+ 2:[["exec","シンガポールの会社から、英語のメールが来ています"],["sales","迷惑メールじゃないですよね"],["exec","うちの開示資料を読んだそうです。組みたい、と書いてあります"]],
  3:[["sales","お客さんから『御社は環境どうしてるの』と聞かれました"],["pr","それ、前は聞かれなかったですよね"],["sales","答えられたんですよ。社内で習ったので"]],
- 4:[["plant","外部の調査が入りました。排水のデータです"],["exec","……いつからだ"],["plant","記録が残っていないんです。それ自体が、問題でして"]],
- 5:[["proc","出荷した製品、環境基準を満たしていない可能性があります"],["plant","どのロットだ"],["proc","特定できません。回収になります"]],
- 6:[["pr","近隣から苦情が来ています。『においがする』と"],["plant","うちじゃない。……とは、言い切れないな"],["exec","取引先の工程まで含めて、洗い直せ"]],
- 7:[["plant","例の省エネ設備、国の支援に申請していたんですが"],["exec","通ったのか"],["plant","認定されました。補助金も、低利の融資も使えます"]],
- 8:[["proc","A社から追加の発注です。しかも増量で"],["sales","なにかしましたっけ"],["proc","排出量のデータを出し続けたのが、効いたようです"]],
- 9:[["exec","主要取引先が、GX-ETSの対象になった"],["sales","うちは対象外ですよね"],["exec","対象外でも、求められるものは同じだ"]],
+ 4:[["plant","外部の調査が入りました。排水のデータです"],["exec","……いつからのことでしょう"],["plant","記録が残っていないんです。それ自体が、問題でして"]],
+ 5:[["proc","出荷した製品、環境基準を満たしていない可能性があります"],["plant","どのロットですか"],["proc","特定できません。回収になります"]],
+ 6:[["pr","近隣から苦情が来ています。『においがする』と"],["plant","うちではない……とは、言い切れませんね"],["exec","取引先の工程まで含めて、洗い直しましょう"]],
+ 7:[["plant","例の省エネ設備、国の支援に申請していたんですが"],["exec","通ったのですか"],["plant","認定されました。補助金も、低利の融資も使えます"]],
+ 8:[["proc","A社から追加の発注です。しかも増量で"],["sales","なにかしましたでしょうか"],["proc","排出量のデータを出し続けたのが、効いたようです"]],
+ 9:[["exec","主要取引先が、GX-ETSの対象になりました"],["sales","うちは対象外ですよね"],["exec","対象外でも、求められるものは同じです"]],
  10:[["proc","取引先から、うちの排出量データを出すように言われました"],["plant","うちの、というか、うちの仕入れ先のぶんも、ですか"],["proc","そうです。チェーンの端まで"]],
- 11:[["plant","補助金の公募が始まりました。枠が去年より大きい"],["exec","いくらだ"],["plant","うちの申請なら、1億円まで"]],
+ 11:[["plant","補助金の公募が始まりました。枠が去年より大きくなっています"],["exec","いくらですか"],["plant","うちの申請なら、1億円まで"]],
  12:[["pr","広告の『環境にやさしい』、根拠を出せと言われました"],["sales","出せますよね？"],["pr","……数字で言えるかどうかが、分かれ目です"]],
- 13:[["plant","再エネの電気を、長期契約で買う話が来ています"],["exec","設備を自前で建てずに済むのか"],["plant","初期費用はほぼゼロです。ただ、契約は20年"]],
- 14:[["proc","大手から、部品のCO2排出量を出すように言われました"],["plant","出せるのか"],["proc","出せる会社に、発注が集まっていくと思います"]],
+ 13:[["plant","再エネの電気を、長期契約で買う話が来ています"],["exec","設備を自前で建てずに済むのですか"],["plant","初期費用はほぼゼロです。ただ、契約は20年"]],
+ 14:[["proc","大手から、部品のCO2排出量を出すように言われました"],["plant","出せるのですか"],["proc","出せる会社に、発注が集まっていくと思います"]],
  15:[["sales","競合のB社が、2030年ゼロを宣言しました"],["pr","先を越されましたね"],["sales","お客さんから『御社は？』と聞かれ始めています"]],
- 16:[["plant","ヒートポンプの新型、効率が一段上がりました"],["exec","回収は何年だ"],["plant","前の試算の、半分です"]],
- 17:[["exec","GXの分かる人材、取り合いになっているそうだ"],["pr","国も育成に補助を出しています"],["exec","外から採るより、中で育てるほうが早いかもしれん"]],
- 18:[["proc","排出量の集計、ツールで自動にできるようになりました"],["plant","あの表計算の手作業が？"],["proc","3日かかっていたのが、半日です"]],
- 19:[["plant","蓄電池と組み合わせると、電気代も排出量も下がります"],["exec","両方か"],["plant","ピークを避けて使うだけで、だいぶ違います"]],
+ 16:[["plant","ヒートポンプの新型、効率が一段上がりました"],["exec","回収は何年ですか"],["plant","前の試算の、半分です"]],
+ 17:[["exec","GXの分かる人材、取り合いになっているそうです"],["pr","国も育成に補助を出しています"],["exec","外から採るより、中で育てるほうが早いかもしれませんね"]],
+ 18:[["proc","排出量の集計、ツールで自動にできるようになりました"],["plant","あの表計算の手作業が、ですか"],["proc","3日かかっていたのが、半日です"]],
+ 19:[["plant","蓄電池と組み合わせると、電気代も排出量も下がります"],["exec","両方ですか"],["plant","ピークを避けて使うだけで、だいぶ違います"]],
  20:[["pr","業界紙に、うちの取組が載りました"],["sales","見ました。写真、現場の人たちでしたね"],["pr","社員が自分の言葉で話せる会社だ、と書かれています"]],
- 21:[["exec","新卒の応募が、去年の倍だ"],["pr","志望理由に『脱炭素』と書く学生が多いです"],["exec","そんな時代か"]],
+ 21:[["exec","新卒の応募が、去年の倍です"],["pr","志望理由に『脱炭素』と書く学生が多いです"],["exec","そんな時代ですね"]],
  22:[["proc","大手のグリーン調達の基準が、改定されました"],["sales","うちは基準を満たしていますか"],["proc","満たしている会社に、発注が寄っていきます"]],
  23:[["sales","環境に配慮した商品、注文が増えています"],["pr","発信を続けてきた分ですね"],["sales","選ぶ基準が、変わってきたんだと思います"]]
 };
@@ -8912,10 +8930,13 @@ function evStory(e, done){
     ov.className="";
     ov.innerHTML=`<div class="evsIn">
       <div class="evsH">イベント<small>${k+1}／${sc.length}</small></div>
-      <div class="evsFig"><img src="${cimg(c)}" alt=""></div>
+      <div class="evsStage"><img class="evsBg" src="${evbg(e.id,k+1)}" alt=""
+         onerror="evbgNG(this)">
+        <span class="evsFace"><img src="${cimg(c)}" alt=""></span></div>
       <div class="evsBal"><b>${esc(cname(c))}</b><p>${esc(s)}</p></div>
       <div class="evsTap">${k+1<sc.length?"タップでつづき":"タップで、何が起きたか"}</div></div>`;
     k++;
+    if(k<sc.length){ const im=new Image(); im.src=evbg(e.id,k+1); }
     setTimeout(()=>{ busy=false; }, 350);
   };
   ov.onclick=step;
