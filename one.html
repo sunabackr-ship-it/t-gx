@@ -1259,11 +1259,13 @@ body.hsm .cav u{font-size:11px;padding:0 4px;top:-3px}
 .slCol.done .slW{background:#fff}
 .slCol.done .slW::after{background:rgba(245,197,24,.28);border-color:#E0A800}
 .slPh{display:block;font-size:11px;font-weight:700;color:#7A7F70;margin-top:6px}
-.slP{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px;width:100%}
+.slP{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:2px;width:100%}
 .slP i{font-style:normal;font-size:12px;font-weight:900;color:var(--c);text-align:center;border-radius:5px;line-height:1.55;
  background:#F4F2E8}
-.slCol.done .slP i{opacity:.35}
-.slCol.done .slP i.hit{background:var(--c);color:#fff;opacity:1}
+.slCol.done .slP i{opacity:1;line-height:1.35}
+.slP i.off{opacity:.15;background:#E6E3D6;color:#8E8E84}
+.slP i u{display:block;font-size:8px;line-height:1;margin-top:-2px;text-decoration:none;font-weight:800;opacity:.85}
+.slCol.done .slP i.hit{background:var(--c);color:#fff;opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--c)}
 .slR{display:block;font-size:12.5px;font-weight:900;color:var(--gd);min-height:1.4em;margin-top:5px}
 .slot #slAll{margin-top:12px;width:100%;background:#F5C518;color:#1A1A1A;border:0;font-weight:900}
 .slot #moClose{margin-top:12px;width:100%}
@@ -1274,7 +1276,7 @@ body.hsm .cav u{font-size:11px;padding:0 4px;top:-3px}
  .slot .moH{font-size:24px !important} .slot .moH small{font-size:15px !important}
  .slot .slG{gap:14px} .slCol{max-width:170px;padding:10px 8px 12px;border-radius:16px}
  .slF{width:84px;height:84px} .slN{font-size:16px;margin:4px 0 8px}
- .slPh{font-size:12px} .slP i{font-size:19px} .slR{font-size:20px}
+ .slPh{font-size:12px} .slP i{font-size:16px} .slR{font-size:20px}
  .slot #slAll,.slot #moClose{font-size:20px;padding:16px}
 }
 
@@ -1303,7 +1305,68 @@ header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-w
 #sqOv .sqLater{display:block;margin:16px auto 0;padding:7px 15px;border:1px solid rgba(255,255,255,.4);
  border-radius:999px;background:transparent;color:#fff;font-size:12px;font-weight:700;
  opacity:.75;cursor:pointer}
+#evsOv{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;
+ padding:20px;background:linear-gradient(180deg,#14233A 0%,#0B1626 100%);color:#fff;cursor:pointer}
+#evsOv.hide{display:none}
+#evsOv .evsIn{width:100%;max-width:560px;text-align:center}
+#evsOv .evsH{font-size:13px;font-weight:900;letter-spacing:.14em;opacity:.7}
+#evsOv .evsH small{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.06em;opacity:.8}
+#evsOv .evsFig{margin:14px auto 0;width:124px;height:124px;border-radius:50%;overflow:hidden;
+ background:rgba(255,255,255,.1);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#evsOv .evsFig img{width:100%;height:100%;object-fit:cover;object-position:center top}
+#evsOv .evsBal{position:relative;margin:18px auto 0;max-width:500px;padding:16px 20px 18px;
+ border-radius:16px;background:#fff;color:#1E2430;text-align:left}
+#evsOv .evsBal:before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;
+ border:9px solid transparent;border-top:0;border-bottom-color:#fff}
+#evsOv .evsBal b{display:block;font-size:12px;font-weight:900;color:#5A6273;letter-spacing:.04em}
+#evsOv .evsBal p{margin:5px 0 0;font-size:18px;font-weight:800;line-height:1.6}
+#evsOv .evsTap{margin-top:20px;font-size:12px;font-weight:700;opacity:.65;animation:evsBl 1.6s infinite}
+@keyframes evsBl{0%,100%{opacity:.65}50%{opacity:.25}}
+@media(max-width:700px){
+ #evsOv .evsFig{width:100px;height:100px}
+ #evsOv .evsBal p{font-size:16px}
+}
+@media(min-width:701px){
+ #evsOv .evsIn{max-width:700px}
+ #evsOv .evsH{font-size:15px}
+ #evsOv .evsFig{width:190px;height:190px;margin-top:4px}
+ #evsOv .evsBal{max-width:640px;padding:20px 26px 22px}
+ #evsOv .evsBal b{font-size:14px}
+ #evsOv .evsBal p{font-size:23px}
+ #evsOv .evsTap{font-size:14px}
+}
 #pjOv{position:fixed;inset:0;z-index:96;background:rgba(30,36,24,.97);overflow:auto;display:flex;align-items:flex-start;justify-content:center}
+/* UM-15 1人ぶんの推進（マスを選んだあと、同じ画面でカードを選んで回す） */
+#sqOv .sqNow{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;
+ background:rgba(255,255,255,.12);font-size:12px;white-space:nowrap}
+#sqOv .sqNow b{font-weight:900}
+#sqOv .sqRe{margin-left:8px;padding:1px 8px;border:1px solid rgba(255,255,255,.45);border-radius:999px;
+ background:transparent;color:#fff;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+#sqOv .sqCs{display:grid;gap:8px;margin:14px 0 2px}
+#sqOv .sqC{display:grid;grid-template-columns:10px 1fr auto;gap:4px 10px;align-items:center;
+ padding:10px 13px;border:2px solid rgba(255,255,255,.2);border-radius:13px;
+ background:rgba(255,255,255,.07);color:#fff;font:inherit;text-align:left;cursor:pointer}
+#sqOv .sqC.on{border-color:#F5C518;background:rgba(245,197,24,.16)}
+#sqOv .sqC i{display:block;width:10px;height:30px;border-radius:3px}
+#sqOv .sqC b{font-size:14px;font-weight:800;line-height:1.3}
+#sqOv .sqC em{font-style:normal;font-size:13px;font-weight:900;white-space:nowrap}
+#sqOv .sqC small{grid-column:2/4;font-size:11px;opacity:.7}
+#sqOv .sqBt{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px}
+#sqOv .sqBt .btn{width:auto;flex:0 1 auto;margin:0;padding:14px 24px;min-width:150px;cursor:pointer}
+#sqOv .sqBt .btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);
+ font-size:14px;font-weight:700;min-width:130px}
+#sqOv .sqBt #sqGo{background:#F5C518;color:#2E2A16;font-size:18px;font-weight:900;min-width:210px}
+#sqOv .sqBt #sqGo[disabled]{background:rgba(255,255,255,.16);color:rgba(255,255,255,.45);cursor:default}
+#sqOv.slot{align-items:center}
+#sqOv.slot .slG{justify-content:center}
+#sqOv.slot .slCol{max-width:220px}
+#sqOv.slot .moIn{text-align:center}
+#sqOv.slot .moIn{max-width:640px !important}
+#sqOv #sqRes{margin:18px auto 0;max-width:560px;padding:13px 16px;border-radius:13px;
+ background:rgba(255,255,255,.12);color:#fff;font-size:15px;font-weight:800;line-height:1.5}
+#sqOv #sqRes .btn{width:100%;margin:11px 0 0;padding:12px;font-size:14px}
+#sqOv #sqNext{display:block;width:auto;max-width:420px;margin:16px auto 0;padding:15px 24px}
+#sqOv #sqStop{display:block;width:auto;max-width:300px;margin:16px auto 0}
 #pjOv .moIn{margin:auto}
 #pjOv.hide{display:none !important}
 #pjOv .moIn{width:100%;max-width:560px;padding:10px 10px 16px}
@@ -7798,7 +7861,8 @@ function slotSpin(list){
        <span class="slN">${esc(cname(x.c))}</span>
        <span class="slW"><span class="slS spin">${Array.from({length:6*REP},(_,j)=>`<b>${x.F[j%6]}</b>`).join("")}</span></span>
        <span class="slPh">出る数字</span>
-       <span class="slP">${x.F.map((n,j)=>`<i data-j="${j}">${n}</i>`).join("")}</span>
+       <span class="slP">${Array.from({length:9},(_,j)=>{ const n=j+1, cnt=x.F.filter(v=>v===n).length;
+         return `<i data-n="${n}" class="${cnt?"on":"off"}">${n}${cnt>1?`<u>&times;${cnt}</u>`:""}</i>`; }).join("")}</span>
        <span class="slR"></span></button>`).join("")}</div>
     <button class="btn" id="slAll">全部止める</button>
     <button class="btn hide" id="moClose">とじる（盤上でコマを動かす）</button></div>`;
@@ -7812,7 +7876,7 @@ function slotSpin(list){
     const fin=()=>{ if(x.fin) return; x.fin=true;
       s.style.transition="none"; s.style.transform=`translateY(${goal}px)`;
       col.classList.add("done");
-      const p=col.querySelector(`.slP i[data-j="${x.idx}"]`); if(p) p.classList.add("hit");
+      const p=col.querySelector(`.slP i[data-n="${x.sum}"]`); if(p) p.classList.add("hit");
       col.querySelector(".slR").textContent=`${x.sum} マス`;
       buzz(25);
       recordMove(x.c, x.idx, x.ang, x.sum);
@@ -7854,7 +7918,7 @@ function recordProj(c, i, id, rate, ok){
     {seq:Date.now(), dev:S.devId, t:c.t, col:t.move, rate:rate, base:rBase, r0:rZero, ang:rAng, mang:null}));
   turnSet(c.t, true, "pj");
 }
-/* ---- UM-13 コマを動かす：1人ずつ順番に、止まったマスを選ぶ ---- */
+/* ---- UM-13/15 1人ずつ：コマを動かして、そのまま推進まで済ませる ---- */
 /* 推進ボードにのっていて、まだ進められるカード */
 function sqCards(){ return (S.proj.run||[]).filter(r=>PBY[r.id]
   && (r.step<PBY[r.id].st || (tutFix()!=null && PBY[r.id].tut))); }
@@ -7866,35 +7930,133 @@ function plNoOf(i){ const a=(typeof ASSIGN!=="undefined") ? ASSIGN[S.npl||5] : n
   return (a && a[i]!=null) ? a[i]+1 : i+1; }
 /* 出目は出たが、まだ止まったマスを選んでいない人（キャラ順＝登録の順） */
 function sqRest(){ return S.chars.map((c,i)=>({c,i})).filter(x=>turnMvOK(x.c.t) && sqOf(x.c.t)==null); }
+/* UM-15 移動は済んだが、まだ推進が済んでいない人。この順に1人ずつ進める */
+function pjQueue(){ return S.chars.map((c,i)=>({c,i})).filter(x=>turnMvOK(x.c.t) && !turnPjOK(x.c.t)); }
+
 function sqPick(){
-  if(isTut(S.year, monNow())) return;        /* チュートリアルの月はマスを合わせなくてよい */
-  if(!sqList().length || !sqRest().length) return;
+  if(AUTOSPIN) return;
+  if(!pjQueue().length) return;
   let ov=$("#sqOv");
   if(!ov){ ov=document.createElement("div"); ov.id="sqOv"; document.body.appendChild(ov); }
   const refresh=()=>{ drawCStrip(); drawTurnBox(); drawGuide(); drawRollLog(); drawRun(); };
-  const shut=()=>{ ov.classList.add("hide"); refresh(); window.scrollTo(0,0); };
+  const shut=()=>{ ov.className="hide"; AUTOSPIN=false; refresh(); window.scrollTo(0,0); };
+  const okOn=(p,s)=>{ const d=destList(p); return !d.length || (s!=null && s!=="other" && d.indexOf(s)>=0); };
+  const myCards=c=>{ const tutM=isTut(S.year,monNow()), s=sqOf(c.t);
+    return sqCards().filter(r=>tutM || okOn(PBY[r.id], s)); };
+  let sel=null;
+
+  const headHTML=(x,ttl)=>{ const c=x.c, sum=mvOf(c.t);
+    const total=S.chars.filter(y=>turnMvOK(y.t)).length, no=total-pjQueue().length+1;
+    return `<div class="sqH">${ttl}<small>${no}人目／${total}人</small></div>
+    <div class="sqWho">
+      <img src="${cimg(c)}" alt="">
+      <div class="sqNm"><span>${plNoOf(x.i)}人目${c.pl?`　${esc(c.pl)}さん`:""}</span>
+        <b>${esc(cname(c))}</b></div>
+      <div class="sqSum"><b>${sum==null?"—":sum}</b><small>マスまで<br>動けます</small></div></div>`; };
+
+  /* 1人ぶんのスロットを回す */
+  const roll=(x,id)=>{
+    const c=x.c, p=PBY[id], rate=rateOf(c,p.f);
+    const sure=(typeof sureWin==="function") && !p.tut && sureWin(c);
+    const ok=(p.tut||sure) ? true : (Math.random()*100<rate);
+    const n=sure ? 12 : Math.max(0,Math.min(12,Math.round(rate*12/100)));
+    const cells=Array.from({length:12},(_,j)=> Math.floor((j+1)*n/12)>Math.floor(j*n/12));
+    const pool=cells.map((v,j)=>v===ok?j:-1).filter(j=>j>=0);
+    const idx= pool.length ? pool[Math.floor(Math.random()*pool.length)] : 0;
+    AUTOSPIN=true;
+    ov.className="slot one";
+    ov.innerHTML=`<div class="moIn">
+      <div class="moH">推進！<small>${esc(cname(c))}　${esc(p.n)}</small></div>
+      <div class="slG"><button class="slCol" id="sq1" style="--c:${FIELDS[p.f].c}">
+        <span class="slF"><img src="${cimg(c)}" alt=""></span>
+        <span class="slN">${esc(cname(c))}</span>
+        <span class="slW"><span class="slS spin">${Array.from({length:36},(_,j)=>cells[j%12]?`<b>○</b>`:`<b class="ng">×</b>`).join("")}</span></span>
+        <span class="slPh">成功 ${sure?"必ず":rate+"%"}</span>
+        <span class="slBar">${Array.from({length:12},(_,j)=>`<i class="${j<n?"ok":""}"></i>`).join("")}</span>
+        <span class="slK">${esc(p.n)}</span>
+        <span class="slR"></span></button></div>
+      <button class="btn" id="sqStop">止める</button>
+      <div class="pjDone hide" id="sqRes"></div>
+      <button class="btn hide" id="sqNext"></button></div>`;
+    const el=ov.querySelector("#sq1"), s=el.querySelector(".slS");
+    let done=false;
+    const land=()=>{ const CH=s.firstElementChild.offsetHeight || 56; return -(12*2+idx-1)*CH; };
+    const fin=()=>{ if(done) return; done=true;
+      s.style.transition="none"; s.style.transform=`translateY(${land()}px)`;
+      el.classList.add("done");
+      if(ok && !p.tut && typeof hitAdd==="function") hitAdd(c.t);
+      recordProj(c, x.i, id, rate, ok);
+      const r=(S.proj.run||[]).find(q=>q.id===id);
+      el.querySelector(".slR").textContent = ok ? `成功 ${r?r.step:"?"}／${p.st}` : "失敗";
+      try{ navigator.vibrate && navigator.vibrate(ok?[18,40,22]:25); }catch(e){}
+      ov.querySelector("#sqStop").classList.add("hide");
+      const full = !!(r && r.step>=p.st), box=ov.querySelector("#sqRes");
+      box.innerHTML = (ok ? `成功！「${esc(p.n)}」が1段階進みました（${r?r.step:"?"}／${p.st}）`
+                          : `失敗。「${esc(p.n)}」は進みませんでした`)
+        + (full?`<button class="btn" data-fin="${id}">「${esc(p.n)}」が全段階そろいました → 完了の登録へ（コスト ${p.cost}）</button>`:"");
+      box.classList.remove("hide");
+      const fb=box.querySelector("[data-fin]");
+      if(fb) fb.onclick=()=>{ sel=null; shut(); openBig(id); };
+      const nx=ov.querySelector("#sqNext"), rest=pjQueue();
+      nx.textContent = rest.length ? `次の人へ（のこり${rest.length}人）→` : "全員おわり　とじる";
+      nx.classList.remove("hide");
+      nx.onclick=()=>{ AUTOSPIN=false; sel=null; refresh();
+        if(pjQueue().length) draw(); else shut(); };
+    };
+    const stop=()=>{ if(done) return;
+      if(rvRM()){ s.classList.remove("spin"); fin(); return; }
+      let cur=0; try{ cur=new DOMMatrixReadOnly(getComputedStyle(s).transform).m42; }catch(e){}
+      s.classList.remove("spin"); s.style.transform=`translateY(${cur}px)`; void s.offsetHeight;
+      s.style.transition="transform 1.1s cubic-bezier(.12,.75,.2,1)";
+      s.style.transform=`translateY(${land()}px)`;
+      setTimeout(fin, 1200);
+    };
+    el.onclick=stop;
+    ov.querySelector("#sqStop").onclick=stop;
+    if(rvRM()) stop(); else setTimeout(()=>{ if(!done) stop(); }, 5000);
+  };
+
   const draw=()=>{
-    const rest=sqRest();
+    const rest=pjQueue();
     if(!rest.length){ shut(); return; }
-    const x=rest[0], c=x.c, sum=mvOf(c.t), ss=sqList();
-    const total=S.chars.filter(y=>turnMvOK(y.t)).length;
-    ov.innerHTML=`<div class="sqIn">
-      <div class="sqH">コマを動かしましょう<small>${total-rest.length+1}人目／${total}人</small></div>
-      <div class="sqWho">
-        <img src="${cimg(c)}" alt="">
-        <div class="sqNm"><span>${plNoOf(x.i)}人目${c.pl?`　${esc(c.pl)}さん`:""}</span>
-          <b>${esc(cname(c))}</b></div>
-        <div class="sqSum"><b>${sum==null?"—":sum}</b><small>マスまで<br>動けます</small></div></div>
-      <p class="sqP">${ss.length
-        ? "コマを動かして、止まったマスを押してください。"
-        : "推進ボードにカードがないので、選べるマスがありません。"}</p>
-      <div class="sqG">${ss.map(s=>`<button class="sqB" data-sq="${s}">${sqName(s)}</button>`).join("")
-        }<button class="sqB other" data-sq="other">それ以外のマス</button></div>
-      <button class="sqLater" id="sqLater">あとで決める</button></div>`;
-    ov.classList.remove("hide");
-    ov.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{
-      turnSetSq(c.t, b.dataset.sq); draw(); });
-    ov.querySelector("#sqLater").onclick=shut;
+    const x=rest[0], c=x.c, tutM=isTut(S.year,monNow()), ss=sqList();
+    ov.className="";
+    /* その1 止まったマスを選ぶ */
+    if(!tutM && ss.length && sqOf(c.t)==null){
+      ov.innerHTML=`<div class="sqIn">${headHTML(x,"コマを動かしましょう")}
+        <p class="sqP">コマを動かして、止まったマスを押してください。</p>
+        <div class="sqG">${ss.map(s=>`<button class="sqB" data-sq="${s}">${sqName(s)}</button>`).join("")
+          }<button class="sqB other" data-sq="other">それ以外のマス</button></div>
+        <button class="sqLater" id="sqLater">あとで決める</button></div>`;
+      ov.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{
+        turnSetSq(c.t, b.dataset.sq); sel=null; draw(); });
+      ov.querySelector("#sqLater").onclick=shut;
+      return;
+    }
+    /* その2 推進するカードを選ぶ */
+    const cs=myCards(c), sq=sqOf(c.t);
+    if(sel==null && cs.length===1) sel=cs[0].id;   /* 1枚しかないときは選ぶ手間をはぶく */
+    ov.innerHTML=`<div class="sqIn">${headHTML(x,"推進しますか？")}
+      <p class="sqP">${cs.length
+        ? "進めるカードを1枚えらんで、回してください。"
+        : (sqList().length ? "止まったマスからは、進められるカードがありません。" : "推進ボードにカードがありません。")}${
+        (!tutM&&sq)?`<span class="sqNow">止まったマス：<b>${sq==="other"?"それ以外":sqName(sq)}</b><button class="sqRe" id="sqRe">選び直す</button></span>`:""}</p>
+      <div class="sqCs">${cs.map(r=>{ const p=PBY[r.id], rt=rateOf(c,p.f), st=isStrong(c,p.f),
+          sr=(typeof sureWin==="function") && !p.tut && sureWin(c);
+        return `<button class="sqC ${sel===r.id?"on":""}" data-id="${r.id}">
+          <i style="background:${FIELDS[p.f].c}"></i>
+          <b>${FIELDS[p.f].nm}　${esc(p.n)}</b>
+          <em>${sr?"必ず成功":rt+"%"}${st?" 得意":""}</em>
+          <small>いま ${r.step}／${p.st} 段階</small></button>`; }).join("")}</div>
+      <div class="sqBt"><button class="btn alt" id="sqPass">${cs.length?"今月は見送る":"見送って次の人へ"}</button>${
+        cs.length?`<button class="btn" id="sqGo"${sel==null?" disabled":""}>&#127919; 回す</button>`:""}</div></div>`;
+    ov.querySelectorAll(".sqC").forEach(b=>b.onclick=()=>{ sel=+b.dataset.id; draw(); });
+    const re=ov.querySelector("#sqRe");
+    if(re) re.onclick=()=>{ turnSetSq(c.t, null); sel=null; draw(); };
+    ov.querySelector("#sqPass").onclick=()=>{ turnSet(c.t, true, "pj"); sel=null; refresh();
+      if(pjQueue().length) draw(); else shut(); };
+    const go=ov.querySelector("#sqGo");
+    if(go) go.onclick=()=>{ if(sel!=null) roll(x, sel); };
   };
   draw();
 }
@@ -8046,8 +8208,8 @@ function stageBtnHTML(){
     case "board":  b=big("stBoard","カードを決めて、推進ボードにのせる");
                    alt=`<button class="stAlt" id="stMoveAlt">カードはのせずに移動へ（せーの）</button>`; break;
     case "move":   b=big("goSay","&#128227; せーの！（全員のルーレットを回す）"); break;
-    case "mvsq":   b=big("stSq",`コマを動かす（のこり${sqRest().length}人）`); break;
-    case "push":   b=big("pjAllGo",`&#127919; 推進をまとめて回す（${S.chars.filter(c=>!turnPjOK(c.t)).length}人）`); break;
+    case "mvsq":   b=big("stSq",`&#127919; 1人ずつ コマを動かして推進（のこり${pjQueue().length}人）`); break;
+    case "push":   b=big("stSq",`&#127919; 1人ずつ コマを動かして推進（のこり${pjQueue().length}人）`); break;
     case "board2": b=big("stBoard","推進するカードを、推進ボードにのせる");
                    alt=`<button class="stAlt" id="stNextAlt">今月は推進せず、次の月へ</button>`; break;
     case "finish": b=st.goal.map(r=>`<button class="gobig" data-fin="${r.id}">No.${r.id}「${esc(PBY[r.id].n)}」を完了する（コスト ${PBY[r.id].cost}）</button>`).join(""); break;
@@ -8705,6 +8867,60 @@ function evGateOK(g, riskN){
   if(g.meter!==undefined){ const v=mtrs()[g.meter]; return g.op==="lte" ? v<=g.n : v>=g.n; }
   return true;
 }
+/* ---- UM-16 イベントは紙芝居で ----------------------------------------
+   門川さんの指示（2026-12-30）：画面の中で完結するなら、カードである必要がない。
+   ちょっとした物語がセリフ付きで進んで、最後に発動条件が出る、という形に。
+   話し手は5人の登場人物（sales 若手営業／pr 中堅広報／plant 工場長／
+   proc ベテラン購買／exec 専務）。絵はいまはキャラの顔を使い、あとで差し替える。 */
+const EVSTORY = {
+ 1:[["pr","問い合わせフォーム、今月だけで先月の3倍です"],["sales","なんでまた急に"],["pr","環境の取組を見て、という方が多いんです。知らない会社から"]],
+ 2:[["exec","シンガポールの会社から、英語のメールが来ている"],["sales","迷惑メールじゃないですよね"],["exec","うちの開示資料を読んだそうだ。組みたい、と書いてある"]],
+ 3:[["sales","お客さんから『御社は環境どうしてるの』と聞かれました"],["pr","それ、前は聞かれなかったですよね"],["sales","答えられたんですよ。社内で習ったので"]],
+ 4:[["plant","外部の調査が入りました。排水のデータです"],["exec","……いつからだ"],["plant","記録が残っていないんです。それ自体が、問題でして"]],
+ 5:[["proc","出荷した製品、環境基準を満たしていない可能性があります"],["plant","どのロットだ"],["proc","特定できません。回収になります"]],
+ 6:[["pr","近隣から苦情が来ています。『においがする』と"],["plant","うちじゃない。……とは、言い切れないな"],["exec","取引先の工程まで含めて、洗い直せ"]],
+ 7:[["plant","例の省エネ設備、国の支援に申請していたんですが"],["exec","通ったのか"],["plant","認定されました。補助金も、低利の融資も使えます"]],
+ 8:[["proc","A社から追加の発注です。しかも増量で"],["sales","なにかしましたっけ"],["proc","排出量のデータを出し続けたのが、効いたようです"]],
+ 9:[["exec","主要取引先が、GX-ETSの対象になった"],["sales","うちは対象外ですよね"],["exec","対象外でも、求められるものは同じだ"]],
+ 10:[["proc","取引先から、うちの排出量データを出すように言われました"],["plant","うちの、というか、うちの仕入れ先のぶんも、ですか"],["proc","そうです。チェーンの端まで"]],
+ 11:[["plant","補助金の公募が始まりました。枠が去年より大きい"],["exec","いくらだ"],["plant","うちの申請なら、1億円まで"]],
+ 12:[["pr","広告の『環境にやさしい』、根拠を出せと言われました"],["sales","出せますよね？"],["pr","……数字で言えるかどうかが、分かれ目です"]],
+ 13:[["plant","再エネの電気を、長期契約で買う話が来ています"],["exec","設備を自前で建てずに済むのか"],["plant","初期費用はほぼゼロです。ただ、契約は20年"]],
+ 14:[["proc","大手から、部品のCO2排出量を出すように言われました"],["plant","出せるのか"],["proc","出せる会社に、発注が集まっていくと思います"]],
+ 15:[["sales","競合のB社が、2030年ゼロを宣言しました"],["pr","先を越されましたね"],["sales","お客さんから『御社は？』と聞かれ始めています"]],
+ 16:[["plant","ヒートポンプの新型、効率が一段上がりました"],["exec","回収は何年だ"],["plant","前の試算の、半分です"]],
+ 17:[["exec","GXの分かる人材、取り合いになっているそうだ"],["pr","国も育成に補助を出しています"],["exec","外から採るより、中で育てるほうが早いかもしれん"]],
+ 18:[["proc","排出量の集計、ツールで自動にできるようになりました"],["plant","あの表計算の手作業が？"],["proc","3日かかっていたのが、半日です"]],
+ 19:[["plant","蓄電池と組み合わせると、電気代も排出量も下がります"],["exec","両方か"],["plant","ピークを避けて使うだけで、だいぶ違います"]],
+ 20:[["pr","業界紙に、うちの取組が載りました"],["sales","見ました。写真、現場の人たちでしたね"],["pr","社員が自分の言葉で話せる会社だ、と書かれています"]],
+ 21:[["exec","新卒の応募が、去年の倍だ"],["pr","志望理由に『脱炭素』と書く学生が多いです"],["exec","そんな時代か"]],
+ 22:[["proc","大手のグリーン調達の基準が、改定されました"],["sales","うちは基準を満たしていますか"],["proc","満たしている会社に、発注が寄っていきます"]],
+ 23:[["sales","環境に配慮した商品、注文が増えています"],["pr","発信を続けてきた分ですね"],["sales","選ぶ基準が、変わってきたんだと思います"]]
+};
+function evStory(e, done){
+  const sc = EVSTORY[e.id];
+  if(!sc || !sc.length || AUTOSPIN){ done(); return; }
+  let ov=$("#evsOv");
+  if(!ov){ ov=document.createElement("div"); ov.id="evsOv"; document.body.appendChild(ov); }
+  let k=0, busy=false;
+  const who=t=>(S.chars||[]).find(c=>c.t===t) || {t:t, lv:1};
+  const step=()=>{
+    if(busy) return;
+    if(k>=sc.length){ ov.className="hide"; done(); return; }
+    const [t,s]=sc[k], c=who(t);
+    busy=true;
+    ov.className="";
+    ov.innerHTML=`<div class="evsIn">
+      <div class="evsH">イベント<small>${k+1}／${sc.length}</small></div>
+      <div class="evsFig"><img src="${cimg(c)}" alt=""></div>
+      <div class="evsBal"><b>${esc(cname(c))}</b><p>${esc(s)}</p></div>
+      <div class="evsTap">${k+1<sc.length?"タップでつづき":"タップで、何が起きたか"}</div></div>`;
+    k++;
+    setTimeout(()=>{ busy=false; }, 350);
+  };
+  ov.onclick=step;
+  step();
+}
 function drawEvent(){
   if(FXBUSY){ toast("いま反映の演出中です。終わってからもう一度引いてください。"); return; }
   const rest=EV.filter(e=>!evtDrawn(e.id));
@@ -8732,11 +8948,12 @@ function drawEvent(){
   }
   /* 説明文（desc）と、起きうる効果の一覧（fxl）も演出に渡す。
      判定前なので「起きるかどうか」は伏せ、効果の内容だけを見せる */
+  evStory(e, ()=>
   applyAndShow(e.n, ok===true?acts:[], {badge:"イベント発生", evid:e.id, skill:sk,
     ev:{cond:(e.cond?e.cond.t:null), marks:j.marks, ok:ok, strong:j.strong, note:j.note,
         desc:e.desc||"", pos:(evBad(e)?0:1),
         fxl:(e.fx||[]).map(x=>({t:x.t||"", c:x.c||"",
-                                b:(x.a||[]).some(a=>actGood(a)===false)?1:0}))}});
+                                b:(x.a||[]).some(a=>actGood(a)===false)?1:0}))}}));
 }
 
 /* ================= 振り返り =================
