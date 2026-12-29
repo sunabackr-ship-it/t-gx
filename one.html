@@ -61,6 +61,10 @@ select{background:#fff;border:none;border-radius:8px;padding:6px 8px;color:var(-
 .cav.tdone .plnm{opacity:.55}
 #pick{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #nsel{display:flex;gap:10px;margin:14px 0 12px}
+#pick.p1 #nsel{margin:30px 0 0}
+#nsel .nbtn.big{padding:58px 0;font-size:26px;border-radius:16px}
+#nsel .nback{flex:0 0 auto;padding:8px 15px;border:1px solid var(--line);border-radius:999px;
+ background:#fff;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer}
 #nsel .nbtn{flex:1;padding:13px 0;border:2px solid var(--line);border-radius:12px;background:#fff;
  font-size:16px;font-weight:800;color:var(--sub);cursor:pointer}
 #nsel .nbtn.on{border-color:var(--gd);background:var(--gd);color:#fff}
@@ -1276,6 +1280,29 @@ body.hsm .cav u{font-size:11px;padding:0 4px;top:-3px}
 
 header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-weight:800;background:#F4C542;color:#3A2E00;
  border-radius:99px;padding:2px 7px;vertical-align:middle}
+#sqOv{position:fixed;inset:0;z-index:96;background:rgba(30,36,24,.97);overflow:auto;
+ display:flex;align-items:center;justify-content:center}
+#sqOv.hide{display:none !important}
+#sqOv .sqIn{width:100%;max-width:560px;padding:14px 12px 18px;margin:auto}
+#sqOv .sqH{color:#fff;font-weight:800;font-size:17px;text-align:center;margin:0 0 12px;line-height:1.4}
+#sqOv .sqH small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-top:3px}
+.sqWho{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px}
+.sqWho img{width:58px;height:58px;object-fit:contain;object-position:bottom;flex:0 0 58px}
+.sqWho .sqNm{flex:1 1 auto;min-width:0}
+.sqWho .sqNm span{display:block;font-size:12px;font-weight:800;color:var(--sub)}
+.sqWho .sqNm b{display:block;font-size:19px;line-height:1.25}
+.sqWho .sqSum{flex:0 0 auto;text-align:center;background:var(--gd);color:#fff;
+ border-radius:12px;padding:7px 13px}
+.sqWho .sqSum b{display:block;font-size:28px;line-height:1}
+.sqWho .sqSum small{display:block;font-size:11.5px;font-weight:700;opacity:.9;margin-top:2px;line-height:1.25}
+#sqOv .sqP{color:#fff;font-size:14px;font-weight:700;margin:13px 2px 9px;text-align:center}
+.sqG{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sqG .sqB{flex:0 1 auto;padding:13px 17px;border:none;border-radius:11px;background:#fff;
+ font-size:15px;font-weight:800;color:var(--ink);cursor:pointer}
+.sqG .sqB.other{background:#4A553E;color:#fff}
+#sqOv .sqLater{display:block;margin:16px auto 0;padding:7px 15px;border:1px solid rgba(255,255,255,.4);
+ border-radius:999px;background:transparent;color:#fff;font-size:12px;font-weight:700;
+ opacity:.75;cursor:pointer}
 #pjOv{position:fixed;inset:0;z-index:96;background:rgba(30,36,24,.97);overflow:auto;display:flex;align-items:flex-start;justify-content:center}
 #pjOv .moIn{margin:auto}
 #pjOv.hide{display:none !important}
@@ -1480,9 +1507,8 @@ window.onerror=function(m,src,line,col){
 
 <!-- ============ キャラクター選択 ============ -->
 <div id="pick" class="pane hide">
-  <h3>参加される方を登録する</h3>
-  <p>この卓は何人ですか。<b>5つの役は、いつも全部使います。</b><br>
-     人数に合わせて、ひとりが2役を持つ形になります。お名前は空欄のままでも進められます。</p>
+  <h3 id="pickH">何人で遊びますか</h3>
+  <p id="pickP"></p>
   <div class="nsel" id="nsel"></div>
   <div class="phint" id="phint"></div>
   <div class="plist" id="plist"></div>
@@ -4663,14 +4689,30 @@ function drawPick(){
 const ASSIGN = { 5:[0,1,2,3,4], 4:[0,1,2,2,3], 3:[0,0,1,1,2] };
 let NPL = 5, PLN = ["","","","",""];
 const atq = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+let PSTEP = 1;   /* 1=人数を選ぶ　2=役わりとお名前 */
 drawPick = function(){
-  $("#nsel").innerHTML = [3,4,5].map(n=>
-    `<button class="nbtn${n===NPL?" on":""}" data-n="${n}">${n}人</button>`).join("");
-  $("#nsel").querySelectorAll("[data-n]").forEach(b=>
-    b.onclick=()=>{ NPL=+b.dataset.n; drawPick(); });
-  $("#phint").innerHTML = NPL===5 ? "5人なので <b>ひとり1役</b> です。"
-    : NPL===4 ? "4人なので <b>ひとりが2役</b> を持ちます。"
-    : "3人なので <b>ふたりが2役ずつ</b> を持ちます。";
+  $("#pick").classList.toggle("p1", PSTEP===1);
+  if(PSTEP===1){
+    $("#pickH").textContent = "何人で遊びますか";
+    $("#pickP").innerHTML = "この卓の人数を選んでください。<br>"
+      + "<b>5つの役は、いつも全部使います。</b>人数に合わせて、ひとりが2役を持つ形になります。";
+    $("#nsel").innerHTML = [3,4,5].map(n=>
+      `<button class="nbtn big" data-n="${n}">${n}人</button>`).join("");
+    $("#nsel").querySelectorAll("[data-n]").forEach(b=>
+      b.onclick=()=>{ NPL=+b.dataset.n; PSTEP=2; drawPick(); });
+    $("#phint").innerHTML = ""; $("#plist").innerHTML = "";
+    $("#pickGo").style.display = "none";
+    return;
+  }
+  $("#pickH").textContent = "役わりを決めましょう";
+  $("#pickP").innerHTML = (NPL===5 ? "<b>5人なので、ひとり1役です。</b>"
+    : NPL===4 ? "<b>4人なので、ひとりが2役を持ちます。</b>"
+    : "<b>3人なので、ふたりが2役ずつを持ちます。</b>")
+    + "<br>お名前は空欄のままでも進められます。";
+  $("#nsel").innerHTML = `<button class="nback" id="nBack">&#9664; 人数を選びなおす（いまは${NPL}人）</button>`;
+  $("#nBack").onclick = ()=>{ PSTEP=1; drawPick(); };
+  $("#phint").innerHTML = "";
+  $("#pickGo").style.display = "";
   const a = ASSIGN[NPL];
   $("#plist").innerHTML = Array.from({length:NPL}, (_,i)=>{
     const ts = CORDER.filter((t,j)=> a[j]===i);
@@ -7642,6 +7684,12 @@ function turnSet(t,on,kind){
 function turnSetMv(t,n){ const m=turnFix(); m.d[t]={n:n}; save();
   if(FB && FB.upd){ const o={"turn/k":m.k}; o[`turn/d/${t}`]={n:n}; FB.upd(o); } else pushTurn(); }
 const mvOf = t=>{ const v=turnD()[t]; return (v && typeof v==="object" && v.n!=null) ? v.n : null; };
+/* UM-13 止まったマスも手番に持たせる（月が変わると出目と一緒に自動で消える） */
+const sqOf = t=>{ const v=turnD()[t]; return (v && typeof v==="object" && v.sq!=null) ? v.sq : null; };
+function turnSetSq(t,s){ const m=turnFix(); const v=m.d[t];
+  m.d[t] = (v && typeof v==="object") ? Object.assign({}, v, {sq:s}) : {n:null, sq:s};
+  save();
+  if(FB && FB.upd){ const o={"turn/k":m.k}; o[`turn/${"d"}/${t}`]=m.d[t]; FB.upd(o); } else pushTurn(); }
 /* 「せーの」が必須の卓か：共有していて進行役が決まっていれば、移動は合図で回る。
    進行役とファシリだけは自分で回せる（合図が届かなかったときの逃げ道） */
 const goReq = ()=> !!(SHARED && S.wid && leaderOf() && !PROXY && !iamLeader());
@@ -7784,7 +7832,8 @@ function slotSpin(list){
   ov.querySelector("#moClose").onclick=()=>{
     ov.classList.add("hide"); AUTOSPIN=false;
     drawCStrip(); drawTurnBox(); drawGuide(); drawRollLog();
-    window.scrollTo(0,0);     /* 1台版：キャラ画面は開かず、主画面に戻る（つぎは「推進をまとめて回す」） */
+    window.scrollTo(0,0);     /* 1台版：キャラ画面は開かず、主画面に戻る */
+    sqPick();                 /* UM-13 つづけて、1人ずつ止まったマスを選ぶ */
   };
 }
 /* 推進の結果を記録する（doRoll の settle と同じ内容） */
@@ -7805,9 +7854,56 @@ function recordProj(c, i, id, rate, ok){
     {seq:Date.now(), dev:S.devId, t:c.t, col:t.move, rate:rate, base:rBase, r0:rZero, ang:rAng, mang:null}));
   turnSet(c.t, true, "pj");
 }
+/* ---- UM-13 コマを動かす：1人ずつ順番に、止まったマスを選ぶ ---- */
+/* 推進ボードにのっていて、まだ進められるカード */
+function sqCards(){ return (S.proj.run||[]).filter(r=>PBY[r.id]
+  && (r.step<PBY[r.id].st || (tutFix()!=null && PBY[r.id].tut))); }
+/* そのカードたちの行き先＝選べるマス */
+function sqList(){ const out=[]; sqCards().forEach(r=>destList(PBY[r.id]).forEach(d=>{
+  if(out.indexOf(d)<0) out.push(d); })); return out; }
+/* 参加メンバー登録の「何人目」。4人・3人のときは1人が2役を持つ */
+function plNoOf(i){ const a=(typeof ASSIGN!=="undefined") ? ASSIGN[S.npl||5] : null;
+  return (a && a[i]!=null) ? a[i]+1 : i+1; }
+/* 出目は出たが、まだ止まったマスを選んでいない人（キャラ順＝登録の順） */
+function sqRest(){ return S.chars.map((c,i)=>({c,i})).filter(x=>turnMvOK(x.c.t) && sqOf(x.c.t)==null); }
+function sqPick(){
+  if(isTut(S.year, monNow())) return;        /* チュートリアルの月はマスを合わせなくてよい */
+  if(!sqList().length || !sqRest().length) return;
+  let ov=$("#sqOv");
+  if(!ov){ ov=document.createElement("div"); ov.id="sqOv"; document.body.appendChild(ov); }
+  const refresh=()=>{ drawCStrip(); drawTurnBox(); drawGuide(); drawRollLog(); drawRun(); };
+  const shut=()=>{ ov.classList.add("hide"); refresh(); window.scrollTo(0,0); };
+  const draw=()=>{
+    const rest=sqRest();
+    if(!rest.length){ shut(); return; }
+    const x=rest[0], c=x.c, sum=mvOf(c.t), ss=sqList();
+    const total=S.chars.filter(y=>turnMvOK(y.t)).length;
+    ov.innerHTML=`<div class="sqIn">
+      <div class="sqH">コマを動かしましょう<small>${total-rest.length+1}人目／${total}人</small></div>
+      <div class="sqWho">
+        <img src="${cimg(c)}" alt="">
+        <div class="sqNm"><span>${plNoOf(x.i)}人目${c.pl?`　${esc(c.pl)}さん`:""}</span>
+          <b>${esc(cname(c))}</b></div>
+        <div class="sqSum"><b>${sum==null?"—":sum}</b><small>マスまで<br>動けます</small></div></div>
+      <p class="sqP">${ss.length
+        ? "コマを動かして、止まったマスを押してください。"
+        : "推進ボードにカードがないので、選べるマスがありません。"}</p>
+      <div class="sqG">${ss.map(s=>`<button class="sqB" data-sq="${s}">${sqName(s)}</button>`).join("")
+        }<button class="sqB other" data-sq="other">それ以外のマス</button></div>
+      <button class="sqLater" id="sqLater">あとで決める</button></div>`;
+    ov.classList.remove("hide");
+    ov.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{
+      turnSetSq(c.t, b.dataset.sq); draw(); });
+    ov.querySelector("#sqLater").onclick=shut;
+  };
+  draw();
+}
+
 /* 推進をまとめて：だれがどのカードを進めるかを1画面で決めて、全員ぶんを一度に回す */
 function pjAll(){
   if(AUTOSPIN) return;
+  /* UM-13 止まったマスが決まっていない人がいれば、先にそちらを済ませる */
+  if(!isTut(S.year, monNow()) && sqList().length && sqRest().length){ sqPick(); return; }
   const list=S.chars.map((c,i)=>({c,i})).filter(x=>!turnPjOK(x.c.t));
   if(!list.length) return;
   const cards=()=> (S.proj.run||[]).filter(r=>PBY[r.id]
@@ -7815,7 +7911,7 @@ function pjAll(){
   let ov=$("#pjOv");
   if(!ov){ ov=document.createElement("div"); ov.id="pjOv"; document.body.appendChild(ov); }
   const sel={}, sq={};                            /* キャラ種別 → カードid（null は見送り）／止まったマス */
-  list.forEach(x=>{ sel[x.c.t]=null; sq[x.c.t]=null; });
+  list.forEach(x=>{ sel[x.c.t]=null; sq[x.c.t]=sqOf(x.c.t); });   /* UM-13 マスは移動のときに選んである */
   const tutM = isTut(S.year, monNow());           /* 4月はマスを合わせなくてよい */
   const squares=cs=>{ const out=[]; cs.forEach(r=>destList(PBY[r.id]).forEach(d=>{ if(out.indexOf(d)<0) out.push(d); })); return out; };
   const okOn=(p,s)=>{ const d=destList(p); return !d.length || (s!=null && s!=="other" && d.indexOf(s)>=0); };
@@ -7840,7 +7936,9 @@ function pjAll(){
     ov.querySelectorAll(".pjOpt").forEach(b=>b.onclick=()=>{ if(b.disabled) return; const t=b.dataset.t, id=b.dataset.id?+b.dataset.id:null;
       if(id!=null && !tutM && sq[t]==null){ toast("先に、コマが止まっているマスを押してください"); return; }
       sel[t]=id; pick(); });
-    ov.querySelectorAll(".pjSqB").forEach(b=>b.onclick=()=>{ const t=b.dataset.t; sq[t]=b.dataset.sq; sel[t]=null; pick(); });
+    ov.querySelectorAll(".pjSqB").forEach(b=>b.onclick=()=>{ const t=b.dataset.t; sq[t]=b.dataset.sq; sel[t]=null;
+    turnSetSq(t, b.dataset.sq);   /* UM-13 ここで選び直したぶんも残す */
+    pick(); });
     ov.querySelector("#pjNo").onclick=()=>ov.classList.add("hide");
     ov.querySelector("#pjGo").onclick=spin;
   };
@@ -7933,6 +8031,7 @@ function oneStage(){
   if(tutM && f && !isDone(f) && !run.some(r=>r.id===f)) return {k:"tut",n:0,f};
   if(!tutM && !live && !goal.length && !moved) return {k:"board",n:0};
   if(mv) return {k:"move",n:1};
+  if(!tutM && sqList().length && sqRest().length) return {k:"mvsq",n:1};   /* UM-13 止まったマスがまだ決まっていない */
   if(pj) return {k:"push",n:2};
   if(!tutM && !live && !goal.length && waiting) return {k:"board2",n:0};
   if(goal.length) return {k:"finish",n:3,goal};
@@ -7947,6 +8046,7 @@ function stageBtnHTML(){
     case "board":  b=big("stBoard","カードを決めて、推進ボードにのせる");
                    alt=`<button class="stAlt" id="stMoveAlt">カードはのせずに移動へ（せーの）</button>`; break;
     case "move":   b=big("goSay","&#128227; せーの！（全員のルーレットを回す）"); break;
+    case "mvsq":   b=big("stSq",`コマを動かす（のこり${sqRest().length}人）`); break;
     case "push":   b=big("pjAllGo",`&#127919; 推進をまとめて回す（${S.chars.filter(c=>!turnPjOK(c.t)).length}人）`); break;
     case "board2": b=big("stBoard","推進するカードを、推進ボードにのせる");
                    alt=`<button class="stAlt" id="stNextAlt">今月は推進せず、次の月へ</button>`; break;
@@ -7959,6 +8059,7 @@ function stageBtnHTML(){
 function bindStage(box){
   const on=(sel,fn)=>{ const el=box.querySelector(sel); if(el) el.onclick=fn; };
   on("#stTut",()=>toCards("tut","all"));
+  on("#stSq",sqPick);
   on("#stBoard",()=>toCards(yrDeck()===1?"y1":"all","all"));
   on("#stMoveAlt",goSend); on("#stNextAlt",monTry); on("#stNext",monTry);
   on("#stYear",()=>$("#endYear").onclick());
@@ -8434,7 +8535,7 @@ function drawGuide(){ setTimeout(nowBarSync, 0);
     const mePj = me && ph==="pj" && !turnPjOK(me.t);
     const items=[
       ["相談","カードを決める",0,false],
-      ["移動",n?`${rolled}／${n}`:"ルーレット",1,meMv],
+      ["移動",n?((sqList().length&&sqRest().length)?`マス ${n-sqRest().length}／${n}`:`${rolled}／${n}`):"ルーレット",1,meMv],
       ["推進",can?(n?`${pushed}／${n}`:"ルーレット"):"対象外",2,mePj],
       ["登録",goal?`No.${(S.proj.run||[]).filter(x=>PBY[x.id]&&x.step>=PBY[x.id].st).map(x=>x.id).join("・")}`:"完了したら",3,goal&&roleOK("reg")],
       ["月送り",p.last?"年度末へ":"次の月へ",4,stage===4&&roleOK("mon")]];
