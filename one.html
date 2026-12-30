@@ -1441,7 +1441,8 @@ header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-w
 #sqOv .sqC b{font-size:14px;font-weight:800;line-height:1.3}
 #sqOv .sqC em{font-style:normal;font-size:13px;font-weight:900;white-space:nowrap}
 #sqOv .sqC small{grid-column:2/4;font-size:11px;opacity:.7}
-#sqOv .sqBt{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px}
+#sqOv .sqMv{display:block;margin-top:8px;font-weight:700;color:#2f3a22}
+.sqBt{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px}
 #sqOv .sqBt .btn{width:auto;flex:0 1 auto;margin:0;padding:14px 24px;min-width:150px;cursor:pointer}
 #sqOv .sqBt .btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);
  font-size:14px;font-weight:700;min-width:130px}
@@ -1639,8 +1640,45 @@ body.pc #scard .tot div{padding:4px 4px}
 .fsr .fsmb em.on{opacity:1;transform:none}
 .fsr .fsmb em.up{background:#F4C542;box-shadow:0 0 8px rgba(244,197,66,.95)}
 .fsr .fsmb em.dn{background:#C9704F;box-shadow:0 0 6px rgba(201,112,79,.8)}
-.fsr .fsmb u{position:absolute;top:-4px;width:2px;height:18px;z-index:3;border-radius:1px;
- background:#B4553A;opacity:.8}
+.fsr .fsmb i{transition:width .62s cubic-bezier(.22,.95,.25,1)}
+/* 目盛りは色のついた部分の上にも出す（白い線で抜く） */
+.fsr .fsmb::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:99px;
+ background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.6px),
+   rgba(255,255,255,.72) calc(10% - 1.6px) 10%)}
+.fsr .fsmb u{position:absolute;top:-5px;width:2.5px;height:20px;z-index:5;border-radius:2px;
+ background:#A8402A;opacity:1;box-shadow:0 0 0 1.5px rgba(255,255,255,.8)}
+/* ---- UM-31 ふりかえりの紙芝居で、絵の代わりに出す数字 ---- */
+#evsOv .ysBig{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:10px;padding:18px 22px;text-align:center;color:#F2EFE3;
+ background:radial-gradient(120% 100% at 50% 0%,#33402A 0%,#1C2417 100%)}
+#evsOv .ysN{display:flex;align-items:baseline;gap:12px;font-weight:900;line-height:1}
+#evsOv .ysN em{font-style:normal;font-size:40px;opacity:.55}
+#evsOv .ysN i{font-style:normal;font-size:28px;opacity:.65}
+#evsOv .ysN b{font-size:66px;color:#F2EFE3}
+#evsOv .ysN.gd b{color:#F4C542}
+#evsOv .ysSub{font-size:16px;font-weight:700;opacity:.9}
+#evsOv .ysSub b{color:#F4C542;font-size:20px}
+#evsOv .ysLv{display:flex;flex-direction:column;align-items:center;gap:6px}
+#evsOv .ysLv b{font-size:54px;font-weight:900;color:#F4C542;line-height:1}
+#evsOv .ysLv small{font-size:20px;font-weight:800}
+#evsOv .ysLk,#evsOv .ysQ{margin:0;padding:0 0 0 1.1em;text-align:left;max-width:92%}
+#evsOv .ysLk li,#evsOv .ysQ li{font-size:17px;font-weight:700;line-height:1.6;margin:5px 0}
+#evsOv .ysLk{list-style:disc}
+@media (max-width:520px){
+  #evsOv .ysN b{font-size:48px} #evsOv .ysN em{font-size:30px}
+  #evsOv .ysLv b{font-size:42px} #evsOv .ysLk li,#evsOv .ysQ li{font-size:15px}
+}
+/* ---- UM-30 覚醒の画面 ---- */
+#awshow .awSk{display:block;margin-top:14px;padding:12px 14px;border-radius:14px;
+ background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);text-align:left}
+#awshow .awSk u{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;
+ text-decoration:none;opacity:.75;margin-bottom:4px}
+#awshow .awSk b{display:block;font-size:20px;line-height:1.3}
+#awshow .awSk small{display:block;font-size:14px;font-weight:700;line-height:1.55;margin-top:4px}
+#awshow .awSk i{display:block;font-size:12px;font-style:normal;font-weight:700;opacity:.7;margin-top:8px}
+#awshow .awBt{appearance:none;border:0;cursor:pointer;margin-top:4px;
+ padding:13px 30px;border-radius:99px;font-size:16px;font-weight:800;
+ background:#fff;color:#223018;box-shadow:0 4px 14px rgba(0,0,0,.28)}
 .fsr .fv .fcut{display:block;font-size:11px;font-weight:800;color:#2E4A22;background:#DCEBC6;
  border-radius:99px;padding:1px 7px;margin-top:4px;white-space:nowrap;letter-spacing:.02em}
 /* よい変化の行は、反映の瞬間に光がすっと流れる */
@@ -1652,6 +1690,7 @@ body.pc #scard .tot div{padding:4px 4px}
 .fsr.gd.hit .fv b{animation:fsNum .5s ease-out}
 @keyframes fsNum{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){
+  .fsr .fsmb i{transition:none}
   .fsr .fsmb em{transition:none}
   .fsr.gd.hit::after{animation:none;opacity:0}
   .fsr.gd.hit .fv b{animation:none}
@@ -5745,7 +5784,7 @@ $("#endYear").onclick=()=>{
      };
      $("#ysGo").insertAdjacentElement("afterend", q);
    }}
-  $("#ysheet").classList.remove("hide");
+  storyRun(ysCuts(t, nb, nx, {bg, net, d, pct}), ()=>{ $("#ysheet").classList.remove("hide"); });
 };
 let STOPHERE=false;   /* 進行役が「ここで終える」を押したか */
 let ENDING=false;   /* 年度を終える処理中。この間は受信で年を動かさない */
@@ -7089,7 +7128,8 @@ function hitEnt(i,e,rm,per){
   row.classList.add("on"); row.classList.remove("hit"); void row.offsetWidth; row.classList.add("hit");
   sndPikon(i);
   const bar=$(`[data-fbar="${i}"]`);
-  if(bar) bar.style.width=Math.min(100, e.to/MHI*100)+"%";
+  if(bar){ void bar.offsetWidth;   /* 先に今の幅を確定させてから変えると、グイーンと伸びる */
+    bar.style.width=Math.min(100, e.to/MHI*100)+"%"; }
   /* 今回動いた区間は、バーが伸びきったころに合わせて出す */
   const gn=$(`[data-fgain="${i}"]`);
   if(gn) FXT.push(setTimeout(()=>gn.classList.add("on"), rm?0:140));
@@ -7184,11 +7224,15 @@ function awReveal(it){
         ? `<span class="awGot">${strongLv(it.t,1).length?"得意分野が増えた":"得意分野を得た"}`
           + `　<b>${esc(fnames(gainOf(it.t)))}</b></span><br>`
         : "")
-    + `覚醒スキル <b>${esc(C.s2)}</b>`;
-  $("#awHint").textContent = (AWI+1<AWQ.length)
-    ? `タップで次の覚醒へ（${AWI+1}／${AWQ.length}人目）` : "タップでとじる";
+    + `<span class="awSk"><u>これができるようになります</u>`
+      + `<b>${esc((C.s2.match(/【.+?】/)||["【覚醒スキル】"])[0])}</b>`
+      + `<small>${esc(C.s2.replace(/^【.+?】/,""))}</small>`
+      + `<i>1年に1回つかえます（カードの画面の「覚醒スキルを使う」から）</i></span>`;
+  $("#awHint").innerHTML = (AWI+1<AWQ.length)
+    ? `<button class="awBt">次の覚醒へ（${AWI+1}／${AWQ.length}人目）</button>`
+    : `<button class="awBt">とじる</button>`;
   sndAwake();
-  AWT.push(setTimeout(()=>{ AWI++; awPlay(); }, rm?900:1700));
+  /* UM-30 かってに閉じない。タップか「とじる」で次へ進む */
 }
 function awEnd(){
   awClear(); AWQ=[]; AWI=0; AWPH=0;
@@ -8343,7 +8387,8 @@ function sqPick(){
     ov.innerHTML=`<div class="sqIn">${headHTML(x,"推進しますか？")}
       <p class="sqP">${cs.length
         ? "進めるカードを1枚えらんで、回してください。"
-        : (sqList().length ? "止まったマスからは、進められるカードがありません。" : "推進ボードにカードがありません。")}${
+        : (sqList().length ? "止まったマスからは、進められるカードがありません。" : "推進ボードに、まだカードがありません。")
+          + `<span class="sqMv">コマは${mvOf(c.t)==null?"":mvOf(c.t)+"マスまで"}動かせます。${RT("盤上で","リモート卓のボードで")}動かすか、その場にとどまるかを決めてから、次の人へ進んでください。</span>`}${
         (!tutM&&sq)?`<span class="sqNow">止まったマス：<b>${sq==="other"?"それ以外":sqName(sq)}</b><button class="sqRe" id="sqRe">選び直す</button></span>`:""}</p>
       <div class="sqCs">${cs.map(r=>{ const p=PBY[r.id], rt=rateOf(c,p.f), st=isStrong(c,p.f),
           sr=(typeof sureWin==="function") && !p.tut && sureWin(c);
@@ -8352,13 +8397,16 @@ function sqPick(){
           <b>${FIELDS[p.f].nm}　${esc(p.n)}</b>
           <em>${sr?"必ず成功":rt+"%"}${st?" 得意":""}</em>
           <small>いま ${r.step}／${p.st} 段階</small></button>`; }).join("")}</div>
-      <div class="sqBt"><button class="btn alt" id="sqPass">${cs.length?"今月は見送る":"見送って次の人へ"}</button>${
-        cs.length?`<button class="btn" id="sqGo"${sel==null?" disabled":""}>&#127919; 回す</button>`:""}</div></div>`;
+      <div class="sqBt">${cs.length
+        ? `<button class="btn alt" id="sqPass">今月は見送る</button><button class="btn" id="sqGo"${sel==null?" disabled":""}>&#127919; 回す</button>`
+        : `<button class="btn alt" id="sqPass">動かさずに次の人へ</button><button class="btn" id="sqMoved">コマを動かした　次の人へ</button>`}</div></div>`;
     ov.querySelectorAll(".sqC").forEach(b=>b.onclick=()=>{ sel=+b.dataset.id; draw(); });
     const re=ov.querySelector("#sqRe");
     if(re) re.onclick=()=>{ turnSetSq(c.t, null); sel=null; draw(); };
-    ov.querySelector("#sqPass").onclick=()=>{ turnSet(c.t, true, "pj"); sel=null; refresh();
+    const _pass=()=>{ turnSet(c.t, true, "pj"); sel=null; refresh();
       if(pjQueue().length) draw(); else shut(); };
+    ov.querySelector("#sqPass").onclick=_pass;
+    const _mv=ov.querySelector("#sqMoved"); if(_mv) _mv.onclick=_pass;
     const go=ov.querySelector("#sqGo");
     if(go) go.onclick=()=>{ if(sel!=null) roll(x, sel); };
   };
@@ -8538,6 +8586,113 @@ function subBtnsHTML(){
   return `<button id="gCards">カードを探す・のせる</button>`
        + `<button id="gEv" class="${(!p.ev||evGot())?"done":""}"${!p.ev?" disabled":""}>${evTxt}</button>`
        + `<button id="gNext"${p.last?" disabled":""}>${p.last?"これが最後の月です":"次の月へ →"}</button>`;
+}
+/* UM-31 汎用の紙芝居。コマの配列を渡すと、1コマずつ見せて、もどれる。
+   cuts: [{who, h, s, img, big, last}] */
+function storyRun(cuts, done){
+  if(!cuts || !cuts.length || AUTOSPIN){ done && done(); return; }
+  let ov=$("#evsOv");
+  if(!ov){ ov=document.createElement("div"); ov.id="evsOv"; document.body.appendChild(ov); }
+  let k=0, busy=false;
+  const who=t=>(S.chars||[]).find(c=>c.t===t) || {t:t, lv:1};
+  const step=()=>{
+    if(busy) return;
+    if(k>=cuts.length){ ov.className="hide"; ov.onclick=null; done && done(); return; }
+    const q=cuts[k], c=who(q.who||"exec");
+    busy=true; ov.className="";
+    ov.innerHTML=`<div class="evsIn">
+      <div class="evsH">${esc(q.h||"ふりかえり")}<small>${k+1}／${cuts.length}</small></div>
+      <div class="evsStage">${q.big
+        ? `<div class="ysBig">${q.big}</div>`
+        : `<img class="evsBg" src="${q.img||""}" alt="" onerror="this.style.visibility='hidden'">`}
+        <span class="evsFace"><img src="${cimg(c)}" alt=""></span></div>
+      <div class="evsBal"><b>${esc(cname(c))}</b><p>${esc(q.s||"")}</p></div>
+      <div class="evsNav">${k>0?`<button class="evsBack" id="evsBack">&#8592; もどる</button>`:`<span></span>`}
+        <span class="evsTap">${k+1<cuts.length?"タップでつづき":(q.last||"タップで明細へ")}</span>
+        <span></span></div></div>`;
+    k++;
+    const bk=ov.querySelector("#evsBack");
+    if(bk) bk.onclick=(e)=>{ e.stopPropagation(); busy=false; k=Math.max(0,k-2); step(); };
+    setTimeout(()=>{ busy=false; }, 320);
+  };
+  ov.onclick=step; step();
+}
+/* UM-31 年度末のコマを組み立てる。数字は ysBodyONE と同じ見方 */
+const YSIMG={hr:["ev/end_17_hit.jpg","ev/end_15_hit.jpg"],
+             tech:["ev/end_16_hit.jpg","ev/end_14_hit.jpg"],
+             supply:["ev/end_8_hit.jpg","ev/end_23_hit.jpg"],
+             pr:["ev/end_21_hit.jpg","ev/end_9_hit.jpg"],
+             fin:["ev/end_18_hit.jpg","ev/end_12_hit.jpg"]};
+function ysCuts(t, nb, nx, x){
+  const n=yrNo(), cuts=[];
+  let mine=doneList().filter(r=>r.year===S.year).map(r=>({r,p:PBY[r.id]})).filter(q=>q.p);
+  if(!mine.length) mine=doneList().filter(r=>!r.year).map(r=>({r,p:PBY[r.id]})).filter(q=>q.p);
+  const eff=q=>{ let co2=0, mt=[];
+    (q.p.fx||[]).forEach(e=>(e.a||[]).forEach(a=>{
+      if(a.kind==="row"&&a.d<0) co2+=-a.d;
+      if(a.kind==="meter"&&a.d>0) mt.push(`${MNAME[a.k]||a.k}が${a.d}上がりました`); }));
+    return {co2:r2(co2), mt}; };
+  const ranked=mine.map(q=>Object.assign({},q,eff(q)))
+    .sort((a,b)=>(b.co2-a.co2)||(b.mt.length-a.mt.length)).slice(0,3);
+  const lack=[]; if(t.need) t.need.lack.forEach(s=>lack.push(s));
+  const zero=FORDER.filter(f=>!mine.some(q=>q.p.f===f));
+  if(mine.length && zero.length) lack.push(`手をつけていない分野：${zero.map(f=>FIELDS[f].nm).join("・")}`);
+  const flat=METERS.filter(m=>t.m[m.k]<=M0);
+  if(flat.length && flat.length<METERS.length) lack.push(`はじめのままの数値：${flat.map(m=>m.n).join("・")}`);
+
+  cuts.push({who:"exec", h:`${n}年目がおわりました`, img:"ev/end_19_hit.jpg",
+    s:`${n}年目が終わりました。この1年でどこまで来たのか、いっしょに見てまいりましょう。`});
+
+  cuts.push({who:"exec", h:"CO2の排出量", big:
+    `<span class="ysN ${t.red>0?"gd":""}"><em>${x.bg}</em><i>&#8594;</i><b>${x.net}</b></span>`
+    + `<span class="ysSub">${t.red>0?`この1年で <b>${t.red}</b> 減らしました`:"この1年では減っていません"}</span>`,
+    s: t.red>0
+      ? `排出量は ${x.bg} から ${x.net} になりました。この1年で ${t.red} 減らせています。`
+      : `排出量は ${x.bg} のままです。この1年では減らせませんでした。`});
+
+  if(ranked.length){
+    ranked.forEach((q,i)=>{
+      const kk=["いちばん効いた施策","次に効いた施策","3番目に効いた施策"][i]||"効いた施策";
+      const d=[q.co2?`排出を ${q.co2} 減らしました`:"", q.mt.join("、")].filter(Boolean).join("。");
+      cuts.push({who:"plant", h:kk, img:(YSIMG[q.p.f]||["ev/end_16_hit.jpg"])[i%2],
+        big:null,
+        s:`${kk}は「${q.p.n}」です。${d||"数値の上での効果はありませんでした"}。`});
+    });
+  } else {
+    cuts.push({who:"plant", h:"効いた施策", img:"ev/end_11_hit.jpg",
+      s:"この1年に完了したカードはありませんでした。来年はまず1枚、動かしてみましょう。"});
+  }
+
+  cuts.push({who:"exec", h:"会社のレベル", big:
+    `<span class="ysLv"><b>Lv${t.lv}</b><small>${esc(t.lvName)}</small></span>`,
+    s:`いまの当社は Lv${t.lv}、${t.lvName} です。`});
+
+  if(lack.length){
+    cuts.push({who:"pr", h:`${t.need?t.need.to:"次の段階"}まで、足りなかったもの`, big:
+      `<ul class="ysLk">${lack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`,
+      s:(lack.length<=1
+        ? `${t.need?t.need.to:"次の段階"}まで、あと少しでした。どこが足りなかったのか、見ておきましょう。`
+        : `${t.need?t.need.to:"次の段階"}には、まだ届きませんでした。足りなかったところを見ておきましょう。`)});
+  }
+
+  if(nx){
+    const budS=`繰越${t.carry}＋12＋削減${t.red}${t.be?"＋設備5":""}${t.bs?"＋市場5":""}${t.cb?"＋カード"+t.cb:""}`;
+    const bp=[`前の年からの繰越が ${t.carry}`, "毎年の 12", `削減したぶんが ${t.red}`];
+    if(t.be) bp.push("設備充実度のボーナスが 5");
+    if(t.bs) bp.push("市場評価のボーナスが 5");
+    if(t.cb) bp.push(`カードの効果で ${t.cb}`);
+    cuts.push({who:"proc", h:`${nx}につかえる予算`, big:
+      `<span class="ysN gd"><b>${nb}</b></span><span class="ysSub">${esc(budS)}</span>`,
+      s:`${nx}につかえる予算は ${nb} です。内訳は、${bp.join("、")} です。`});
+  }
+
+  cuts.push({who:"exec", h:"卓で話すこと", big:
+    `<ol class="ysQ"><li>いちばん効いた施策は、なぜそれを選びましたか？</li>`
+    + `<li>選ばなかったカードで、惜しかったのはどれですか？</li>`
+    + `<li>自分の会社なら、何が障壁になりますか？</li></ol>`,
+    s:"最後に、この3つを卓で話してみてください。ここがいちばん大事なところです。",
+    last:"タップで明細へ"});
+  return cuts;
 }
 /* 年度末シートの本体（1台版）。山場なので、まず数字3つ。明細は折りたたみ */
 function ysBodyONE(t, nb, nx, x){
