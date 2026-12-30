@@ -2017,6 +2017,7 @@ window.onerror=function(m,src,line,col){
     <button class="btn alt" id="snap">いまの数字を記録に残す</button>
     <button class="btn alt" id="mRec">年度別の記録・振り返りを見る</button>
     <button class="btn alt" id="mQR">このチームのQRを出す（画面を閉じた人に）</button>
+    <button class="btn alt" id="mNew" style="color:#9a3b2f;border-color:#d8b5ae">はじめからやり直す（次の卓で使う）</button>
     <button class="btn alt" id="mEndYear">年度を途中で終える（時間切れのとき）</button>
     <button class="btn alt" id="repick">キャラクターを選び直す</button>
     <button class="btn alt" id="menuClose" style="margin-top:18px">閉じる</button>
@@ -5890,6 +5891,11 @@ function endYear(){
 }
 $("#v1").onclick=()=>{S.view="single";save();drawTeam();};
 $("#v2").onclick=()=>{S.view="all";save();drawTeam();};
+$("#mNew") && ($("#mNew").onclick=()=>{
+  if(!confirm("いまの卓の記録を消して、人数えらびからやり直します。\n次のグループがこのパソコンを使うときに押してください。\n\nよろしいですか？")) return;
+  try{ localStorage.removeItem(KEY); localStorage.removeItem(BASE+":last"); }catch(e){}
+  location.href = location.pathname;
+});
 $("#mQR") && ($("#mQR").onclick=()=>{
   $("#menu").classList.add("hide");
   if(!S.wid || !S.team){ alert("同期していないので、QRは作れません。ワークショップのURLから開いてください。"); return; }
