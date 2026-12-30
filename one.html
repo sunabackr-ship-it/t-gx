@@ -1805,17 +1805,20 @@ body.tutlock .navb{pointer-events:none;opacity:.34;filter:grayscale(.6)}
 <div id="landing" class="pane hide">
   <h3>T!GX スコアシート</h3>
   <p style="margin:0 0 14px;font-size:13px;color:var(--sub)">トライ！グリーントランスフォーメーション</p>
-  <p>ワークショップに参加するか、進行役として新しい回を始めます。</p>
-  <label>ワークショップID</label>
-  <input id="inW" class="inp" placeholder="例：20260901-4f2a" autocapitalize="off" autocomplete="off">
-  <label>チーム名</label>
-  <input id="inT" class="inp" placeholder="例：A" autocapitalize="off" autocomplete="off">
-  <button class="btn" id="goJoin">参加する</button>
-  <button class="btn alt" id="goAdmin">進行役の画面へ</button>
-  <button class="btn alt" id="goSolo">テストで開く（この端末だけ・同期なし）</button>
-  <p class="note" style="text-align:center">
-    ファイルをそのまま開いた状態でも、キャラクター選択からスコアシートまで一通り試せます。<br>
-    端末をまたぐ共有だけは、公開したURLからでないと動きません。</p>
+  <p>このパソコン1台を囲んで進めます。</p>
+  <button class="btn" id="goSolo" style="font-size:19px;padding:16px">はじめる</button>
+  <p class="note" style="text-align:center;margin-top:10px">
+    人数えらび → 役割分担 → 4月の練習、と順に案内します。</p>
+  <details style="margin-top:26px">
+    <summary class="note" style="cursor:pointer;text-align:center">スマホを1人1台ずつ使うとき</summary>
+    <label>ワークショップID</label>
+    <input id="inW" class="inp" placeholder="例：20260901-4f2a" autocapitalize="off" autocomplete="off">
+    <label>チーム名</label>
+    <input id="inT" class="inp" placeholder="例：A" autocapitalize="off" autocomplete="off">
+    <button class="btn alt" id="goJoin">参加する</button>
+    <button class="btn alt" id="goAdmin">進行役の画面へ</button>
+    <p class="note" style="text-align:center">端末をまたぐ共有は、公開したURLからでないと動きません。</p>
+  </details>
 </div>
 
 <div id="errbar" style="display:none;position:fixed;left:0;right:0;top:0;z-index:200;
