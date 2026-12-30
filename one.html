@@ -1342,7 +1342,6 @@ body.hsm .cav u{font-size:11px;padding:0 4px;top:-3px}
  background:#F4F2E8}
 .slCol.done .slP i{opacity:1;line-height:1.35}
 .slP i.off{opacity:.15;background:#E6E3D6;color:#8E8E84}
-.slP i u{display:block;font-size:8px;line-height:1;margin-top:-2px;text-decoration:none;font-weight:800;opacity:.85}
 .slCol.done .slP i.hit{background:var(--c);color:#fff;opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--c)}
 .slR{display:block;font-size:12.5px;font-weight:900;color:var(--gd);min-height:1.4em;margin-top:5px}
 .slot #slAll{margin-top:12px;width:100%;background:#F5C518;color:#1A1A1A;border:0;font-weight:900}
@@ -1498,6 +1497,23 @@ header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-w
  .pjOpt{width:auto;flex:1 1 170px;font-size:16px;padding:11px 12px} .pjOpt em{font-size:16px} .pjOpt.pass{flex:0 0 132px;padding:11px 10px;font-size:14px}
  .pjRow .pjC{flex-wrap:nowrap}
  #pjOv .pjBtns .btn{font-size:20px;padding:16px} .slBar i{height:11px} .slK{font-size:13px} #pjOv .pjDone{font-size:18px}
+ /* UM-20（2026-12-30）マス選びの画面も、PC幅では大きく出す */
+ #sqOv .sqIn{max-width:920px;padding:22px 18px 26px}
+ #sqOv .sqH{font-size:28px;margin-bottom:20px} #sqOv .sqH small{font-size:16px;margin-top:6px}
+ .sqWho{gap:20px;border-radius:20px;padding:18px 22px}
+ .sqWho img{width:100px;height:100px;flex:0 0 100px}
+ .sqWho .sqNm span{font-size:16px} .sqWho .sqNm b{font-size:32px}
+ .sqWho .sqSum{border-radius:18px;padding:12px 22px}
+ .sqWho .sqSum b{font-size:48px} .sqWho .sqSum small{font-size:13px}
+ #sqOv .sqP{font-size:20px;margin:22px 2px 16px}
+ .sqG{gap:13px} .sqG .sqB{padding:19px 27px;font-size:21px;border-radius:15px}
+ #sqOv .sqLater{font-size:15px;padding:11px 24px;margin-top:22px}
+ /* UM-21 イベントの窓も、PC幅では紙芝居と同じくらい大きく */
+ #fxshow .fsIn{max-width:720px;padding:26px 24px 20px}
+ #fxshow.evd .fsName{font-size:27px} #fxshow.evd .evDesc{font-size:19px;line-height:1.85}
+ #fxshow.evd .evSec{font-size:17px} #fxshow.evd .evTame{font-size:22px}
+ #fxshow.evd .evHint{font-size:14px} #fxshow.evd .evBack{font-size:14px;padding:9px 19px}
+ #fxshow.evd .evdStage{max-width:none}
 }
 
 /* 1台版では「あなた」という言い方をしない。1人ずつの推進ボタンは「まとめて回す」に一本化 */
@@ -1543,7 +1559,8 @@ body.pc .cav{flex:1 1 0;width:auto;background:#F4F2E8;border-radius:12px;padding
 body.pc .cav i{width:54px;height:54px}
 body.pc .cav i img{opacity:1}
 body.pc .cav s{color:var(--ink);font-size:13px;font-weight:800;opacity:1}
-body.pc .cav u{font-size:19px;left:6px;top:5px;padding:1px 9px}
+body.pc .cav{display:flex;flex-direction:column;align-items:center}   /* 上から 移動の札→絵→名前→済。顔にかぶせない（2026-12-30） */
+body.pc .cav u{position:static;order:-1;font-size:17px;padding:1px 10px;margin:0 0 4px;width:max-content;line-height:1.25}
 body.pc .cav u::before{content:"移動 ";font-size:11.5px;font-weight:700}
 body.pc .cav.on::after,body.pc .cav.tnow::before{display:none}
 body.pc .cav em.tflag{font-size:11px;width:max-content;margin:3px auto 0;padding:1px 8px}
@@ -1610,6 +1627,76 @@ body.pc #scard .tot div{padding:4px 4px}
 .pjOpt b{flex:1 1 0;min-width:0}
 @media (min-width:760px) and (min-height:620px){ .pjSqB{font-size:14px;padding:6px 12px} .pjSq>span{font-size:13px} .pjOpt small{font-size:12px}
  .pjRow .pjC{flex-wrap:wrap !important} .pjSq{flex:1 1 100%;margin-bottom:4px} .pjOpt{flex:1 1 220px} .pjOpt.pass{flex:0 0 140px} }
+/* ---- UM-20 実行完了の画面（目盛り・動いた区間・よい変化のきらめき） ---- */
+.fsr .fsmb{position:relative;height:10px;border-radius:99px;margin-top:6px;background:none}
+.fsr .fsmb::before{content:"";position:absolute;inset:0;border-radius:99px;background:#EFEDE0;
+ background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.5px),
+   rgba(0,0,0,.17) calc(10% - 1.5px) 10%)}
+.fsr .fsmb i{position:relative;z-index:1;border-radius:99px}
+.fsr .fsmb em{position:absolute;top:0;height:100%;z-index:2;border-radius:4px;opacity:0;
+ transform:scaleX(.15);transform-origin:left;
+ transition:opacity .22s ease-out,transform .32s cubic-bezier(.2,1.35,.3,1)}
+.fsr .fsmb em.on{opacity:1;transform:none}
+.fsr .fsmb em.up{background:#F4C542;box-shadow:0 0 8px rgba(244,197,66,.95)}
+.fsr .fsmb em.dn{background:#C9704F;box-shadow:0 0 6px rgba(201,112,79,.8)}
+.fsr .fsmb u{position:absolute;top:-4px;width:2px;height:18px;z-index:3;border-radius:1px;
+ background:#B4553A;opacity:.8}
+.fsr .fv .fcut{display:block;font-size:11px;font-weight:800;color:#2E4A22;background:#DCEBC6;
+ border-radius:99px;padding:1px 7px;margin-top:4px;white-space:nowrap;letter-spacing:.02em}
+/* よい変化の行は、反映の瞬間に光がすっと流れる */
+.fsr{position:relative;overflow:hidden}
+.fsr.gd.hit::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+ background:linear-gradient(100deg,transparent 28%,rgba(255,243,200,.9) 47%,transparent 64%);
+ animation:fsShine .72s .06s ease-out both}
+@keyframes fsShine{from{transform:translateX(-125%)}to{transform:translateX(125%)}}
+.fsr.gd.hit .fv b{animation:fsNum .5s ease-out}
+@keyframes fsNum{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){
+  .fsr .fsmb em{transition:none}
+  .fsr.gd.hit::after{animation:none;opacity:0}
+  .fsr.gd.hit .fv b{animation:none}
+}
+/* ---- UM-21 イベントの画面を1コマずつにする ---- */
+.evoff{display:none !important}
+.evNav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.evBack{background:#F0EEE3;border:1px solid var(--line);color:var(--sub);border-radius:999px;
+ padding:7px 15px;font-size:12px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.evBack.hide{display:none}
+#evsOv .evsNav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+#evsOv .evsNav>span:last-child{flex:0 0 76px}
+#evsOv .evsBack{flex:0 0 auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);
+ color:#fff;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer}
+#evsOv .evsNav .evsTap{flex:1 1 auto}
+@media (max-width:420px){ #evsOv .evsNav>span:last-child{flex:0 0 0} }
+/* ---- UM-22 イベント発生も紙芝居と同じ舞台に ---- */
+#fxshow.evd{background:linear-gradient(180deg,#14233A 0%,#0B1626 100%)}
+#fxshow.evd .fsIn{max-width:640px;background:none;border:0;box-shadow:none;padding:8px 2px 0}
+#fxshow.evd .fsIn,#fxshow.evd .fsIn *{color:#fff;border-color:rgba(255,255,255,.22)}
+#fxshow.evd .evDesc{text-align:center}
+#fxshow.evd .evSec{background:rgba(255,255,255,.08)}
+#fxshow.evd .evSec.cond{background:rgba(244,197,66,.12)}
+#fxshow.evd .evEf s{color:#FFB4A6} #fxshow.evd .evEf:not(.bad) s{color:#BFE59A}
+#fxshow.evd .evTame{color:#F4C542}
+#fxshow.evd .evHint{color:rgba(255,255,255,.72)}
+#fxshow.evd .evBack{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#fff}
+#fxshow.evd .evdStage{max-width:none;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+#fxshow.evd #fsClose{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+#fxshow.evd .evck{background:rgba(255,255,255,.07)}
+@media (min-width:900px){ #fxshow.evd .fsIn{max-width:720px} }
+/* ---- UM-25 推進のカットイン ---- */
+#cutOv{position:fixed;inset:0;z-index:9800;display:flex;align-items:center;justify-content:center;
+ pointer-events:none;opacity:0;transition:opacity .18s ease-out}
+#cutOv.on{opacity:1}
+#cutOv img{width:min(92vw,820px);max-height:72vh;object-fit:cover;border-radius:18px;
+ box-shadow:0 22px 60px rgba(0,0,0,.5);transform:translateX(28px) scale(.97);
+ transition:transform .42s cubic-bezier(.16,1.1,.3,1)}
+#cutOv.on img{transform:none}
+#cutOv b{position:absolute;font-size:clamp(34px,7vw,74px);font-weight:900;letter-spacing:.06em;
+ color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.65);transform:rotate(-6deg) scale(.8);opacity:0;
+ transition:transform .3s .1s cubic-bezier(.16,1.4,.3,1),opacity .2s .1s}
+#cutOv.on b{transform:rotate(-6deg) scale(1);opacity:1}
+#cutOv.ok b{color:#FFE9A8} #cutOv.ng b{color:#D9E3EC}
+@media (prefers-reduced-motion: reduce){ #cutOv{display:none} }
 </style>
 </head>
 <body>
@@ -6427,20 +6514,48 @@ function beep(f, at, dur, type, vol, bend){
     o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.03);
   }catch(e){}
 }
-const sndStart = ()=>{ [523.25,698.46,880].forEach((f,i)=>beep(f,i*.055,.24,"triangle",.15,1)); };
+/* UM-26 録った効果音。se/<名前>.mp3 を鳴らす。鳴らせない環境では黙って何もしない */
+const SEV={start:.34,pikon:.30,end:.46,awake:.50,ok:.55,ng:.50,evgood:.50,evbad:.50,evmiss:.45,kira:.45,page:.32,tame:.40};
+const SEC={};
+/* いま引いているイベントカード（evStage の meta.ev はカードではない） */
+function evNow(){ try{ return (typeof EV!=="undefined" && S.evt) ? EV.find(x=>x.id===S.evt.last) : null; }
+  catch(err){ return null; } }
+/* このイベントが悪い知らせか：メーターや予算が下がる、排出が増える効果が1つでもあるか */
+function evIsBad(e){ try{ return ((e && e.fx) || []).some(f=>(f.a||[]).some(a=>
+  a && a.d!=null && (a.kind==="row" ? a.d>0 : a.d<0) )); }catch(err){ return false; } }
+let BGM=null, BGMK=null, BGMT=null;
+function bgmPlay(k){ try{
+  if(BGMK===k && BGM && !BGM.paused) return;
+  bgmStop(true);
+  const a=new Audio("bgm/"+k+".mp3"); BGM=a; BGMK=k; a.loop=true; a.volume=0;
+  a.play().then(()=>{ let v=0; clearInterval(BGMT);
+    BGMT=setInterval(()=>{ if(BGM!==a){ clearInterval(BGMT); return; }
+      v=Math.min(.30,v+.03); a.volume=v;
+      if(v>=.30){ clearInterval(BGMT); BGMT=null; } }, 70);
+  }).catch(()=>{});
+}catch(e){} }
+function bgmStop(now){ try{ clearInterval(BGMT); BGMT=null;
+  const a=BGM; BGM=null; BGMK=null; if(!a) return;
+  if(now){ a.pause(); return; }
+  let v=a.volume;
+  BGMT=setInterval(()=>{ v-=.035;
+    if(v<=0){ clearInterval(BGMT); BGMT=null; try{ a.pause(); }catch(e){} }
+    else a.volume=v; }, 55);
+}catch(e){} }
+let EVBAD=false, SETAME=null;
+function SE(k){ try{ const v=SEV[k]; if(v==null) return;
+  let a=SEC[k]; if(!a){ a=SEC[k]=new Audio("se/"+k+".mp3"); a.preload="auto"; }
+  const n=a.cloneNode(); n.volume=v; n.play().catch(()=>{}); return n;
+}catch(e){ return null; } }
+const sndStart = ()=>{ SE("start"); };
 /* 「ピコン」…短い上がり音。効果が進むごとに半音ずつ上げる */
-const sndPikon = i=>{ const f=880*Math.pow(2,Math.min(i,9)/12);
-  beep(f,0,.17,"triangle",.19,1.5); beep(f*2,.006,.09,"sine",.07,1.5); };
-const sndEnd   = ()=>{ [880,1108.73,1318.51,1760].forEach((f,i)=>beep(f,i*.045,.55,"sine",.12,1)); };
+const sndPikon = i=>{ SE("pikon"); };
+const sndEnd   = ()=>{ SE("end"); bgmStop(); };
 /* 覚醒：ため（低くゆっくり・少しうなる）→ 明滅の小さな音 → 閃光と華やかな上昇 */
 const sndOmen  = ()=>{ beep(146.83,0,.6,"sine",.13,1); beep(148.6,0,.6,"sine",.10,1);
                        beep(110,.45,.8,"sine",.14,1);  beep(111.4,.45,.8,"sine",.11,1); };
 const sndTick  = i=> beep(520+Math.min(i,10)*48, 0, .04, "square", .045, 1);
-const sndAwake = ()=>{
-  beep(220,0,.34,"sawtooth",.10,7);                                  // 上昇スイープ
-  [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>beep(f,.12+i*.075,.5,"triangle",.155,1));
-  [523.25,659.25,783.99,1046.5].forEach(f=>beep(f,.50,1.6,"sine",.10,1));
-};
+const sndAwake = ()=>{ SE("awake"); };
 /* コスト支払いの「シャリーン」。ピコン（三角波・上がり音）と混ざらないように、
    高めの正弦波を非整数倍の倍音で重ねて金属質の響きにする。上がり下がりはしない */
 const sndCoin = i=>{
@@ -6644,15 +6759,16 @@ function runShow2(title, ents, meta){
   $("#fsEnd").className="fsEnd"; $("#fsEnd").innerHTML="";
   $("#fsList").innerHTML = ents.length ? ents.map((e,i)=>{
     const ic=entIcon(e);
-    return `<div class="fsr" data-fs="${i}">
+    return `<div class="fsr ${e.t!=="unlock"&&e.from!==e.to?(entGood(e)?"gd":"bd"):""}" data-fs="${i}">
       <div class="fk" style="background:${ic.c}">${ic.l}</div>
       <div class="fb"><div class="fn2">${esc(e.n)}</div>
         <div class="fs2">${esc(e.s||"")}</div>
-        ${e.t==="meter"?`<div class="fsmb"><i data-fbar="${i}" style="width:${Math.min(100,e.from/MHI*100)}%;background:${ic.c}"></i></div>`:""}
+        ${e.t==="meter"?`<div class="fsmb"><i data-fbar="${i}" style="width:${Math.min(100,e.from/MHI*100)}%;background:${ic.c}"></i><em data-fgain="${i}" class="${e.to>e.from?"up":"dn"}" style="left:${Math.min(e.from,e.to)/MHI*100}%;width:${Math.abs(e.to-e.from)/MHI*100}%"></em><u style="left:${AWAKE/MHI*100}%"></u></div>`:""}
       </div>
       <div class="fv">${e.t==="unlock"
         ? `<s class="good">解放</s>`
-        : `<b data-fnum="${i}">${entShow(e,e.from)}</b><s class="${entGood(e)?"good":"bad"}">${entDelta(e)}</s>`}</div>
+        : `<b data-fnum="${i}">${entShow(e,e.from)}</b><s class="${entGood(e)?"good":"bad"}">${entDelta(e)}</s>${
+          e.t==="row"&&e.k!=="off"&&e.to<e.from?`<span class="fcut">排出が減った</span>`:""}`}</div>
     </div>`;}).join("")
     : `<div class="fsNone">${meta.none||"数値の変更はありません。<br>ルールの読み替えとして扱ってください。"}</div>`;
   box.classList.remove("hide"); box.classList.remove("go");
@@ -6761,6 +6877,16 @@ function evScrollTo(sel){
 }
 /* 長い発動条件を「前置き」「見出し」「補足（かっこ書き）」に分ける。
    当てはまらない書き方のときは、全文をそのまま見出しにするので破綻しない */
+let EVPH=1;
+/* UM-21 いまの段だけを見せる。前の段は隠す（紙芝居と同じ、1コマずつの送り） */
+function evOnly(ph){
+  const only={1:"evDesc",2:"evEff",3:"evTame",4:"evCondB",5:"evJd"}[ph];
+  ["evDesc","evEff","evTame","evCondB","evJd"].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.classList.toggle("evoff", id!==only);
+  });
+  const bk=document.getElementById("evBack");
+  if(bk) bk.classList.toggle("hide", !(ph>1 && ph<5));
+}
 function evCondParts(cond, hasMarks){
   let s=String(cond==null?"":cond).trim(), chip="", note="";
   if(!s) return {chip:"", head:"なし（かならず発動）", note:""};
@@ -6806,7 +6932,7 @@ function evDrama(box, title, ents, meta, rm){
          <div id="evCkL"></div>
          <div class="evCondN hide" id="evCondN"></div></div>
        <div id="evJd"></div>
-       <div class="evHint" id="evHint">タップで次へ</div>
+       <div class="evNav"><button class="evBack hide" id="evBack">&#8592; もどる</button><span class="evHint" id="evHint">タップで次へ</span></div>
      </div>`;
   const cb=$("#fsClose"); if(cb){ cb.disabled=true; cb.style.opacity=.35; }
   /* カードの中のどこをタップしても次の段へ。
@@ -6818,10 +6944,14 @@ function evDrama(box, title, ents, meta, rm){
   box.classList.remove("hide"); box.classList.remove("go");
   void box.offsetWidth; box.classList.add("go");
   sndStart();
+  const bk0=$("#evBack");
+  if(bk0) bk0.onclick=(e)=>{ e.stopPropagation();
+    if(EVPH>1 && EVPH<5) evStage(EVPH-1, title, ents, meta, rm); };
   evStage(1, title, ents, meta, rm);
 }
 function evStage(ph, title, ents, meta, rm){
   const fin=EVFIN; EVFIN=null;
+  EVPH=ph; evOnly(ph);
   fxClear();                            /* 前の段のタイマーとタップ受けを外す */
   if(fin) fin();                        /* 打ちかけの説明文は一気に出しきる */
   const ev=meta.ev;
@@ -6844,6 +6974,7 @@ function evStage(ph, title, ents, meta, rm){
     const b=$("#evEff"), L=$("#evEffL"), fl=(ev.fxl||[]).filter(x=>x.t);
     if(!b||!L||!fl.length){ nx(); return; }
     b.classList.remove("hide");
+    EVBAD = evIsBad(evNow()); bgmPlay(EVBAD?"bad":"good");
     L.innerHTML=fl.map((x,i)=>`<div class="evEf${x.b?" bad":""}" data-eve="${i}">`
       +`<s>${x.b?"マイナス":"プラス"}</s><span>${esc(x.t)}`
       +(x.c?`<em>${esc(x.c)}のとき</em>`:"")+`</span></div>`).join("");
@@ -6929,13 +7060,17 @@ function evStage(ph, title, ents, meta, rm){
       jd.innerHTML=`<div class="evjudge on hit">効果発動‼</div>`
         +(ev.strong?`<div class="evjn strong">すべて該当：効果が強まる</div>`:"");
       evScroll(); sndAwake();
-      const go=()=>{ fxClear(); meta._evj=1; runShow(title, ents, meta); };
+      SE(EVBAD?"evbad":"evgood");
+      const go=()=>{ fxClear();
+        evEnd(evNow(),"hit",()=>{ meta._evj=1; runShow(title, ents, meta); }); };
       EVSKIP=go; FXT.push(setTimeout(go, rm?400:2600));
     }else{
       jd.innerHTML = ev.ok==="warn"
         ? `<div class="evjudge warn hit">警告</div><div class="evjn">${esc(ev.note||"")}</div>`
         : `<div class="evjudge off drop">効果発動せず</div><div class="evjn">${esc(ev.note||"条件を満たしていません")}</div>`;
       evScroll(); sndEnd();
+      if(ev.ok!=="warn"){ SE("evmiss");
+        FXT.push(setTimeout(()=>evEnd(evNow(),"miss",()=>{}), rm?250:900)); }
       $("#fsEnd").innerHTML="このイベントの効果はありません";
       $("#fsEnd").classList.add("on");
       FXDONE=true; const c2=$("#fsClose"); if(c2){ c2.disabled=false; c2.style.opacity=""; }
@@ -6955,6 +7090,9 @@ function hitEnt(i,e,rm,per){
   sndPikon(i);
   const bar=$(`[data-fbar="${i}"]`);
   if(bar) bar.style.width=Math.min(100, e.to/MHI*100)+"%";
+  /* 今回動いた区間は、バーが伸びきったころに合わせて出す */
+  const gn=$(`[data-fgain="${i}"]`);
+  if(gn) FXT.push(setTimeout(()=>gn.classList.add("on"), rm?0:140));
   const num=$(`[data-fnum="${i}"]`); if(!num) return;
   if(rm || e.from===e.to){ num.textContent=entShow(e,e.to); return; }
   const dur=Math.max(180, Math.min(300, per*.6)), s0=performance.now();
@@ -7952,7 +8090,7 @@ let GOAT=0, GOTM=null, GODONE=0;
    そろって回したときは「次は◯◯さんの番」ではなく「そろうまで待つ」と出す */
 let GOTAP=false;
 function goSend(){
-  const at = nowS()+3000;   /* 3・2・1 の3秒 */
+  const at = nowS();   /* UM-24 1台でまわすので、3・2・1 の数えはしない */
   if(FB) FB.set("go", {k:turnKey(), at});
   goStart(at);
 }
@@ -7974,7 +8112,7 @@ function goStart(at){
     num.textContent = "！";
     /* 同期のたびに goStart が呼び直されるので、ここで「このかけ声は処理済み」にしてから進む（二重に回さない） */
     GODONE=GOAT;
-    if(mine.length){ txt.textContent="せーの！　ルーレットが回ります"; setTimeout(goAuto, 350); }
+    if(mine.length){ txt.textContent="ルーレットを回します"; setTimeout(goAuto, 120); }
     else { txt.textContent = "あなたはもう回し終わっています"; setTimeout(goClose, 1500); }
     try{ navigator.vibrate && navigator.vibrate([20,40,20]); }catch(e){}
   };
@@ -8007,14 +8145,14 @@ function slotSpin(list){
     return {c,i,t,idx,ang:mvLand(idx),sum:DICE[t.move].f[idx],F:DICE[t.move].f,col:DICE[t.move].c}; });
   ov.className="slot";
   ov.innerHTML=`<div class="moIn">
-    <div class="moH">せーの！<small>列をタップすると止まります。押さなくても左から順に止まります</small></div>
+    <div class="moH">コマを動かします<small>列をタップすると止まります。押さなくても左から順に止まります</small></div>
     <div class="slG">${items.map((x,k)=>`<button class="slCol" data-k="${k}" style="--c:${x.col}">
        <span class="slF"><img src="${cimg(x.c)}" alt=""></span>
        <span class="slN">${esc(cname(x.c))}</span>
        <span class="slW"><span class="slS spin">${Array.from({length:6*REP},(_,j)=>`<b>${x.F[j%6]}</b>`).join("")}</span></span>
        <span class="slPh">出る数字</span>
        <span class="slP">${Array.from({length:9},(_,j)=>{ const n=j+1, cnt=x.F.filter(v=>v===n).length;
-         return `<i data-n="${n}" class="${cnt?"on":"off"}">${n}${cnt>1?`<u>&times;${cnt}</u>`:""}</i>`; }).join("")}</span>
+         return `<i data-n="${n}" class="${cnt?"on":"off"}">${n}</i>`; }).join("")}</span>
        <span class="slR"></span></button>`).join("")}</div>
     <button class="btn" id="slAll">全部止める</button>
     <button class="btn hide" id="moClose">とじる（盤上でコマを動かす）</button></div>`;
@@ -8083,6 +8221,19 @@ function plNoOf(i){ const a=(typeof ASSIGN!=="undefined") ? ASSIGN[S.npl||5] : n
 /* 出目は出たが、まだ止まったマスを選んでいない人（キャラ順＝登録の順） */
 function sqRest(){ return S.chars.map((c,i)=>({c,i})).filter(x=>turnMvOK(x.c.t) && sqOf(x.c.t)==null); }
 /* UM-15 移動は済んだが、まだ推進が済んでいない人。この順に1人ずつ進める */
+/* UM-25 推進の結果に合わせて、その人の絵を一瞬だけ大きく出す */
+let CUTT=null;
+function cutIn(c, ok){
+  if(!c || RMOTION()) return;
+  let d=document.getElementById("cutOv");
+  if(!d){ d=document.createElement("div"); d.id="cutOv"; document.body.appendChild(d); }
+  clearTimeout(CUTT);
+  d.className=ok?"ok":"ng";
+  d.innerHTML=`<img src="ev/cut_${c.t}_${ok?"ok":"ng"}.jpg" alt="" onerror="this.style.display='none'">`
+             +`<b>${ok?"成功！":"失敗…"}</b>`;
+  void d.offsetWidth; d.classList.add("on");
+  CUTT=setTimeout(()=>{ d.classList.remove("on"); }, 1050);
+}
 function pjQueue(){ return S.chars.map((c,i)=>({c,i})).filter(x=>turnMvOK(x.c.t) && !turnPjOK(x.c.t)); }
 
 function sqPick(){
@@ -8140,6 +8291,7 @@ function sqPick(){
       recordProj(c, x.i, id, rate, ok);
       const r=(S.proj.run||[]).find(q=>q.id===id);
       el.querySelector(".slR").textContent = ok ? `成功 ${r?r.step:"?"}／${p.st}` : "失敗";
+      cutIn(c, ok); SE(ok?"ok":"ng");
       try{ navigator.vibrate && navigator.vibrate(ok?[18,40,22]:25); }catch(e){}
       ov.querySelector("#sqStop").classList.add("hide");
       const full = !!(r && r.step>=p.st), box=ov.querySelector("#sqRes");
@@ -8179,10 +8331,10 @@ function sqPick(){
         <p class="sqP">コマを動かして、止まったマスを押してください。</p>
         <div class="sqG">${ss.map(s=>`<button class="sqB" data-sq="${s}">${sqName(s)}</button>`).join("")
           }<button class="sqB other" data-sq="other">それ以外のマス</button></div>
-        <button class="sqLater" id="sqLater">あとで決める</button></div>`;
+        </div>`;
       ov.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{
         turnSetSq(c.t, b.dataset.sq); sel=null; draw(); });
-      ov.querySelector("#sqLater").onclick=shut;
+      const _l=ov.querySelector("#sqLater"); if(_l) _l.onclick=shut;
       return;
     }
     /* その2 推進するカードを選ぶ */
@@ -8358,8 +8510,8 @@ function stageBtnHTML(){
   switch(st.k){
     case "tut":    b=big("stTut","チュートリアルのカードを見る"); break;
     case "board":  b=big("stBoard","カードを決めて、推進ボードにのせる");
-                   alt=`<button class="stAlt" id="stMoveAlt">カードはのせずに移動へ（せーの）</button>`; break;
-    case "move":   b=big("goSay","&#128227; せーの！（全員のルーレットを回す）"); break;
+                   alt=`<button class="stAlt" id="stMoveAlt">カードはのせずに、コマを動かす</button>`; break;
+    case "move":   b=big("goSay","&#127922; 全員のコマを動かす（ルーレットを回す）"); break;
     case "mvsq":   b=big("stSq",`&#127919; 1人ずつ コマを動かして推進（のこり${pjQueue().length}人）`); break;
     case "push":   b=big("stSq",`&#127919; 1人ずつ コマを動かして推進（のこり${pjQueue().length}人）`); break;
     case "board2": b=big("stBoard","推進するカードを、推進ボードにのせる");
@@ -9030,30 +9182,86 @@ const EVBG = "ev/";
 const evbg = (id,n) => `${EVBG}ev_${id}_${n}.jpg`;
 const evbgNG = im => { im.parentNode.classList.add("noimg"); im.remove(); };
 const EVSTORY = {
- 1:[["pr","問い合わせフォーム、今月だけで先月の3倍です"],["sales","なぜ急に増えたんでしょう"],["pr","環境の取組を見て、という方が多いんです。知らない会社から"]],
- 2:[["exec","シンガポールの会社から、英語のメールが来ています"],["sales","迷惑メールじゃないですよね"],["exec","うちの開示資料を読んだそうです。組みたい、と書いてあります"]],
- 3:[["sales","お客さんから『御社は環境どうしてるの』と聞かれました"],["pr","それ、前は聞かれなかったですよね"],["sales","答えられたんですよ。社内で習ったので"]],
- 4:[["plant","外部の調査が入りました。排水のデータです"],["exec","……いつからのことでしょう"],["plant","記録が残っていないんです。それ自体が、問題でして"]],
- 5:[["proc","出荷した製品、環境基準を満たしていない可能性があります"],["plant","どのロットですか"],["proc","特定できません。回収になります"]],
- 6:[["pr","近隣から苦情が来ています。『においがする』と"],["plant","うちではない……とは、言い切れませんね"],["exec","取引先の工程まで含めて、洗い直しましょう"]],
- 7:[["plant","例の省エネ設備、国の支援に申請していたんですが"],["exec","通ったのですか"],["plant","認定されました。補助金も、低利の融資も使えます"]],
- 8:[["proc","A社から追加の発注です。しかも増量で"],["sales","なにかしましたでしょうか"],["proc","排出量のデータを出し続けたのが、効いたようです"]],
- 9:[["exec","主要取引先が、GX-ETSの対象になりました"],["sales","うちは対象外ですよね"],["exec","対象外でも、求められるものは同じです"]],
- 10:[["proc","取引先から、うちの排出量データを出すように言われました"],["plant","うちの、というか、うちの仕入れ先のぶんも、ですか"],["proc","そうです。チェーンの端まで"]],
- 11:[["plant","補助金の公募が始まりました。枠が去年より大きくなっています"],["exec","いくらですか"],["plant","うちの申請なら、1億円まで"]],
- 12:[["pr","広告の『環境にやさしい』、根拠を出せと言われました"],["sales","出せますよね？"],["pr","……数字で言えるかどうかが、分かれ目です"]],
- 13:[["plant","再エネの電気を、長期契約で買う話が来ています"],["exec","設備を自前で建てずに済むのですか"],["plant","初期費用はほぼゼロです。ただ、契約は20年"]],
- 14:[["proc","大手から、部品のCO2排出量を出すように言われました"],["plant","出せるのですか"],["proc","出せる会社に、発注が集まっていくと思います"]],
- 15:[["sales","競合のB社が、2030年ゼロを宣言しました"],["pr","先を越されましたね"],["sales","お客さんから『御社は？』と聞かれ始めています"]],
- 16:[["plant","ヒートポンプの新型、効率が一段上がりました"],["exec","回収は何年ですか"],["plant","前の試算の、半分です"]],
- 17:[["exec","GXの分かる人材、取り合いになっているそうです"],["pr","国も育成に補助を出しています"],["exec","外から採るより、中で育てるほうが早いかもしれませんね"]],
- 18:[["proc","排出量の集計、ツールで自動にできるようになりました"],["plant","あの表計算の手作業が、ですか"],["proc","3日かかっていたのが、半日です"]],
- 19:[["plant","蓄電池と組み合わせると、電気代も排出量も下がります"],["exec","両方ですか"],["plant","ピークを避けて使うだけで、だいぶ違います"]],
- 20:[["pr","業界紙に、うちの取組が載りました"],["sales","見ました。写真、現場の人たちでしたね"],["pr","社員が自分の言葉で話せる会社だ、と書かれています"]],
- 21:[["exec","新卒の応募が、去年の倍です"],["pr","志望理由に『脱炭素』と書く学生が多いです"],["exec","そんな時代ですね"]],
- 22:[["proc","大手のグリーン調達の基準が、改定されました"],["sales","うちは基準を満たしていますか"],["proc","満たしている会社に、発注が寄っていきます"]],
- 23:[["sales","環境に配慮した商品、注文が増えています"],["pr","発信を続けてきた分ですね"],["sales","選ぶ基準が、変わってきたんだと思います"]]
+ 1:[["pr","ホームページからの問い合わせが、先月の3倍に増えました"],["sales","どうして急に増えたのでしょうか"],["pr","環境の取り組みを見て連絡した、という方が多いんです。取引のない会社からも来ています"]],
+ 2:[["exec","シンガポールの会社から、提携したいというメールが届きました"],["sales","迷惑メールではないのですか"],["exec","うちが公開している排出量の資料を読んだそうです。本気の打診です"]],
+ 3:[["sales","お客様から『御社は環境にどう取り組んでいますか』と聞かれました"],["pr","去年までなら、答えられませんでしたよね"],["sales","社内の研修で習ったので、その場で説明できました"]],
+ 4:[["plant","外部の調査が入り、違法な排出が見つかりました"],["exec","いつから続いていたのですか"],["plant","排出の記録が残っていないので分かりません。記録が無いこと自体が、法令違反にあたります"]],
+ 5:[["proc","出荷した製品が、環境基準を満たしていない可能性があります"],["plant","どのロットですか"],["proc","工程の記録が足りず、特定できません。出荷した全量を回収することになります"]],
+ 6:[["pr","近所の方から『工場のにおいがする』と苦情が来ています"],["plant","うちの工程ではない、とは言い切れません"],["exec","取引先の工程まで含めて、洗い直しましょう"]],
+ 7:[["plant","省エネ設備の計画が、国の認定を受けました"],["exec","補助は出るのですか"],["plant","補助金に加えて、低い金利の融資も使えます"]],
+ 8:[["proc","A社から追加の発注が来ました。しかも量を増やして、です"],["sales","こちらから営業をかけたわけでもないのに、なぜでしょう"],["proc","排出量のデータを出し続けたことが、評価されたようです"]],
+ 9:[["exec","主要な取引先が、国の排出量取引（GX-ETS）の対象になりました"],["sales","うちは規模が小さいので、対象外ですよね"],["exec","対象外でも、取引先から同じ水準の管理を求められます"]],
+ 10:[["proc","取引先から、うちの排出量のデータを出すように言われました"],["plant","うちが使った分だけでなく、仕入れ先のぶんもですか"],["proc","そうです。取引のつながりの、端まで出せと言われています"]],
+ 11:[["plant","省エネ設備の補助金の公募が始まりました。枠が去年より大きいです"],["exec","うちだと、いくらまで出るのですか"],["plant","うちの規模の申請なら、1億円までです"]],
+ 12:[["pr","広告に書いた『環境にやさしい』について、根拠を示すよう求められました"],["sales","数字で示せますよね"],["pr","示せなければ、誇大広告（グリーンウォッシュ）と見なされます"]],
+ 13:[["plant","再生可能エネルギーの電気を、20年の長期契約で買う話が来ています"],["exec","発電設備を自前で建てずに済むのですか"],["plant","初期費用はほぼゼロです。ただし20年間、買い続ける約束になります"]],
+ 14:[["proc","大手の取引先から、部品1つごとのCO2排出量を出すよう言われました"],["plant","うちは、部品ごとに出せるのですか"],["proc","いまは出せません。出せる会社に、発注が集まっていきます"]],
+ 15:[["sales","競合のB社が、2030年に排出ゼロにすると宣言しました"],["pr","先を越されましたね"],["sales","お客様から『御社はどうするのですか』と聞かれ始めています"]],
+ 16:[["plant","ヒートポンプの新型が出て、エネルギーの効率が一段上がりました"],["exec","投資したお金を回収するのに、何年かかりますか"],["plant","前の試算の、半分の年数で回収できます"]],
+ 17:[["exec","脱炭素に詳しい人材の取り合いが、業界で起きているそうです"],["pr","国も、社内で育てるための補助を出しています"],["exec","外から採るより、いまいる社員を育てるほうが早いかもしれません"]],
+ 18:[["proc","排出量の集計を、ツールで自動にできるようになりました"],["plant","あの表計算の手作業が、ですか"],["proc","3日かかっていた集計が、半日で終わります"]],
+ 19:[["plant","蓄電池と再生可能エネルギーを組み合わせると、電気代も排出量も下がります"],["exec","両方とも下がるのですか"],["plant","電気の使用が集中する時間を避けて使うだけで、だいぶ違います"]],
+ 20:[["pr","うちの脱炭素の取り組みが、業界紙に載りました"],["sales","読みました。写真は、現場の人たちでしたね"],["pr","社員が自分の言葉で話せる会社だ、と書かれています"]],
+ 21:[["exec","新卒の応募が、去年の倍になりました"],["pr","志望理由に『脱炭素』と書く学生が、何人もいます"],["exec","会社の選び方が、変わってきたのですね"]],
+ 22:[["proc","大手の取引先が、グリーン調達の基準を厳しく改定しました"],["sales","うちは、その基準を満たしていますか"],["proc","満たしている会社に、発注が寄っていきます"]],
+ 23:[["sales","環境に配慮した商品の注文が増えています"],["pr","発信を続けてきた分が、返ってきていますね"],["sales","お客様が商品を選ぶ基準そのものが、変わってきたのだと思います"]]
 };
+const EVEND = {
+ 1:{hit:["pr","新しいお客様からの引き合いが続いています。市場評価の高さが、取引のない会社にまで届きました"],
+    miss:["pr","問い合わせの数は、いつもどおりでした。市場評価が7まで上がっていれば、新しいお客様が動いていたはずです"]},
+ 2:{hit:["exec","提携が正式に決まりました。排出量を開示し続けてきたことが、海外でも通じました"],
+    miss:["exec","先方は、ほかの会社と組むことにしたそうです。市場評価が8に届いていませんでした"]},
+ 3:{hit:["sales","どの社員に聞いても同じ説明ができる会社になりました。お客様は、そこを見ています"],
+    miss:["sales","説明できる社員が、まだ足りませんでした。社員理解度が5に届いていません"]},
+ 4:{hit:["plant","違法排出として行政に報告し、公表することになりました。会社の信用が大きく下がります"],
+    miss:["plant","調べ直したところ、違法な排出はありませんでした。社員理解度が保たれ、排出量の算定も済んでいたからです"]},
+ 5:{hit:["proc","製品の回収が決まりました。工程の記録が残っていなかったことが原因です"],
+    miss:["proc","調べたところ、環境基準は満たしていました。サプライヤー理解度が保たれ、工程の標準化も進んでいたからです"]},
+ 6:{hit:["pr","公害問題として説明会を開くことになりました。会社の信用が大きく下がります"],
+    miss:["pr","調査の結果、うちの工程にも取引先にも問題はありませんでした。日ごろ地域と対話を続けてきたことが効きました"]},
+ 7:{hit:["plant","補助金が下りました。排出量を下げる取り組みを積み上げてきた実績が、認められました"],
+    miss:["plant","補助金は採択されませんでした。排出量を下げるカードの完了が、3枚に届いていません"]},
+ 8:{hit:["proc","追加の発注が決まりました。市場評価の高さと、仕入れ先まで整った体制が決め手です"],
+    miss:["proc","追加の発注は見送られました。市場評価7以上と、サプライヤー理解度6以上の両方が必要でした"]},
+ 9:{hit:["exec","取引先が排出量取引の対象になりました。うちにも、同じ水準の排出量管理が求められます"]},
+ 10:{hit:["proc","仕入れ先のぶんまで含めた排出量を、出すことになりました"]},
+ 11:{hit:["plant","補助金の公募が始まりました。申請するかどうか、決める必要があります"]},
+ 12:{hit:["pr","環境表示の基準が厳しくなりました。根拠の数字が無い『環境にやさしい』は、もう使えません"]},
+ 13:{hit:["plant","再生可能エネルギーの長期契約が、現実的な選択肢になってきました"]},
+ 14:{hit:["proc","部品ごとの排出量の提出を求められました。出せるようにしないと、発注が減ります"]},
+ 15:{hit:["sales","競合が先に宣言しました。お客様の目が、こちらの方針にも向いています"]},
+ 16:{hit:["plant","省エネ設備の性能が上がり、値段も下がりました。同じ投資でも、回収が早くなります"]},
+ 17:{hit:["exec","脱炭素に詳しい人材の価値が上がっています。外から採るか、社内で育てるかの判断が要ります"]},
+ 18:{hit:["proc","集計がツールでできるようになりました。手作業にあてていた時間を、別の仕事に回せます"]},
+ 19:{hit:["plant","蓄電池と再エネを組み合わせれば、電気代と排出量を同時に下げられます"]},
+ 20:{hit:["pr","脱炭素の取り組みで、業界にうちの名前が知られるようになりました。社員理解度の高さが評価されています"],
+    miss:["pr","業界紙には取り上げられませんでした。社員理解度が7に届いていません"]},
+ 21:{hit:["exec","応募が去年の倍になりました。市場評価の高さが、学生にも届いています"],
+    miss:["exec","応募数は例年どおりでした。市場評価が6に届いていません"]},
+ 22:{hit:["proc","新しい基準を満たしていたので、取引は続きます。サプライヤー理解度を上げてきたおかげです"],
+    miss:["proc","新しい基準に届かず、発注が他社に回りました。サプライヤー理解度が5に届いていません"]},
+ 23:{hit:["sales","環境に配慮した商品の売上が伸びました。市場評価の高さが、注文につながっています"],
+    miss:["sales","注文は伸びませんでした。市場評価が5に届いていません"]}
+};
+const evendImg = (id,k)=>`ev/end_${id}_${k}.jpg`;
+/* UM-23 判定のあとの「その後」を、紙芝居と同じ形で1コマ見せる */
+function evEnd(e, kind, done){
+  const sc=e&&EVEND[e.id], row=sc ? (kind==="hit"?sc.hit:sc.miss) : null;
+  if(!row || AUTOSPIN){ done(); return; }
+  let ov=$("#evsOv");
+  if(!ov){ ov=document.createElement("div"); ov.id="evsOv"; document.body.appendChild(ov); }
+  const c=(S.chars||[]).find(q=>q.t===row[0]) || {t:row[0], lv:1};
+  ov.className="";
+  ov.innerHTML=`<div class="evsIn">
+    <div class="evsH">${kind==="hit"?"そして":"その後"}</div>
+    <div class="evsStage"><img class="evsBg" src="${evendImg(e.id,kind)}" alt=""
+       onerror="this.onerror=null;this.src='${evbg(e.id,3)}'">
+      <span class="evsFace"><img src="${cimg(c)}" alt=""></span></div>
+    <div class="evsBal"><b>${esc(cname(c))}</b><p>${esc(row[1])}</p></div>
+    <div class="evsNav"><span></span><span class="evsTap">タップで、何が変わったか</span><span></span></div></div>`;
+  let gone=false;
+  ov.onclick=()=>{ if(gone) return; gone=true; ov.className="hide"; done(); };
+}
 function evStory(e, done){
   const sc = EVSTORY[e.id];
   if(!sc || !sc.length || AUTOSPIN){ done(); return; }
@@ -9073,8 +9281,12 @@ function evStory(e, done){
          onerror="evbgNG(this)">
         <span class="evsFace"><img src="${cimg(c)}" alt=""></span></div>
       <div class="evsBal"><b>${esc(cname(c))}</b><p>${esc(s)}</p></div>
-      <div class="evsTap">${k+1<sc.length?"タップでつづき":"タップで、何が起きたか"}</div></div>`;
+      <div class="evsNav">${k>0?`<button class="evsBack" id="evsBack">&#8592; もどる</button>`:`<span></span>`}
+        <span class="evsTap">${k+1<sc.length?"タップでつづき":"タップで、何が起きたか"}</span>
+        <span></span></div></div>`;
     k++;
+    const bk=ov.querySelector("#evsBack");
+    if(bk) bk.onclick=(e)=>{ e.stopPropagation(); busy=false; k=Math.max(0,k-2); step(); };
     if(k<sc.length){ const im=new Image(); im.src=evbg(e.id,k+1); }
     setTimeout(()=>{ busy=false; }, 350);
   };
