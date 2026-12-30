@@ -1652,12 +1652,15 @@ body.pc #scard .tot div{padding:4px 4px}
  border-radius:18px;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .slDone b{font-size:44px;font-weight:900;color:#fff;line-height:1}
 /* ---- UM-33 チュートリアルの手ほどき ---- */
-body.tutlock #guide .gbt button,
-body.tutlock #runCard button,
+/* 先へ進んでしまうものだけ止める。見る・戻る・番号を入れるは押せるままにする */
+body.tutlock #gEv,
+body.tutlock #gNext,
 body.tutlock .tbtg,
 body.tutlock .tbb,
 body.tutlock .navb{pointer-events:none;opacity:.34;filter:grayscale(.6)}
-.tutTip{display:flex;align-items:center;gap:9px;margin:12px 0 7px;padding:10px 14px;
+.tutTip em{flex:0 0 100%;font-style:normal;font-weight:700;font-size:12.5px;line-height:1.5;
+ color:#4A4330;background:rgba(255,255,255,.62);border-radius:9px;padding:6px 10px;margin-top:3px}
+.tutTip{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:12px 0 7px;padding:10px 14px;
  background:#F4C542;color:#23301A;border-radius:13px;font-weight:800;font-size:15px;
  line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.18);animation:tutIn .36s ease both}
 .tutTip b{font-size:20px;line-height:1;animation:tutPoint 1.1s ease-in-out infinite}
@@ -1927,9 +1930,9 @@ window.onerror=function(m,src,line,col){
   </div>
   <div id="cardsV" class="hide">
     <div class="card" id="numCard">
-      <div class="hcol"><h2 style="margin:0">カード番号で完了を登録</h2>
+      <div class="hcol"><h2 style="margin:0">カード番号を入れる</h2>
         <button class="sndTg" data-snd="1">効果音 オン</button></div>
-      <p class="note" style="margin:6px 2px 9px" id="numNote">アプリの操作は<b>専務</b>がまとめて行います。カードに刷ってある番号を入れてください。</p>
+      <p class="note" style="margin:6px 2px 9px" id="numNote">カードに刷ってある番号を入れてください。</p>
       <div class="nrow">
         <span class="nno">No.</span>
         <input id="numIn" type="tel" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="15">
@@ -8580,7 +8583,7 @@ function stageBtnHTML(){
   const st=oneStage(); let b="", alt="";
   const big=(id,txt)=>`<button class="gobig" id="${id}">${txt}</button>`;
   switch(st.k){
-    case "tut":    b=big("stTut","チュートリアルのカードを見る"); break;
+    case "tut":    b=big("stTut",`&#9000; お手元のカード「No.${st.f}」の番号を入れる`); break;
     case "board":  b=big("stBoard","カードを決めて、推進ボードにのせる");
                    alt=`<button class="stAlt" id="stMoveAlt">カードはのせずに、コマを動かす</button>`; break;
     case "move":   b=big("goSay","&#127922; 全員のコマを動かす（ルーレットを回す）"); break;
@@ -8596,7 +8599,10 @@ function stageBtnHTML(){
 }
 function bindStage(box){
   const on=(sel,fn)=>{ const el=box.querySelector(sel); if(el) el.onclick=fn; };
-  on("#stTut",()=>toCards("tut","all"));
+  on("#stTut",()=>{ S.view="cards"; save(); drawTeam(); window.scrollTo(0,0);
+    setTimeout(()=>{ const el=$("#numIn");
+      if(el){ el.focus(); try{ el.scrollIntoView({block:"center"}); }catch(e){} }
+      tutGuide(); }, 90); });
   on("#stSq",sqPick);
   on("#stBoard",()=>toCards(yrDeck()===1?"y1":"all","all"));
   on("#stMoveAlt",goSend); on("#stNextAlt",monTry); on("#stNext",monTry);
@@ -8797,8 +8803,20 @@ function goClose(){ clearInterval(GOTM); GOTM=null; GODONE=GOAT;
   const ov=$("#goOv"); if(ov) ov.classList.add("hide"); }
 /* UM-33 チュートリアル中（1年目の4月・5月）は、いま押すところだけを押せるようにして、
    そこに指をさす。ほかのボタンは薄くして押せなくする */
+/* 本番の遊び方とのつながりを見せる一言 */
+const TUTSUB={
+  tut:   "本番でも、実行に移すカードを決めたら、こうして番号を入れて登録します",
+  move:  "本番でも、毎月のはじめに全員でコマを動かします",
+  mvsq:  "止まったマスの数字が、そのカードを推進できる確率になります",
+  push:  "止まったマスの数字が、そのカードを推進できる確率になります",
+  board: "推進ボードにのっているカードが、いま社内で動いている施策です",
+  board2:"推進ボードにのっているカードが、いま社内で動いている施策です",
+  finish:"本番でも、やりきったカードはここで完了にします",
+  next:  "本番でも、全員の番がすんだらここで月を送ります",
+  year:  "1年が終わると、CO2と利益の決算が出ます"
+};
 const TUTTIP={
-  tut:   "チュートリアルのカード「No.90」を、みんなで見ます",
+  tut:   "配られたカードの番号を、アプリに入れます",
   move:  "ひとりずつ、コマを動かします（スロットを止めます）",
   mvsq:  "止まったマスを決めて、推進のルーレットを回します",
   push:  "止まったマスを決めて、推進のルーレットを回します",
@@ -8820,19 +8838,28 @@ function tutGuide(){
   const lq=document.querySelector(".ldrq .row");
   /* カードの一覧が出ていれば、今月のカードを示す */
   let tf=null; try{ tf=tutFix(); }catch(e){}
+  const nr=document.querySelector("#numCard .nrow");
   const pl=document.querySelector("#pjList"), cb=(tf&&pl)?pl.querySelector(`[data-pj="${tf}"]`):null;
-  if(cb && cb.offsetParent){ el=cb; msg="このカードをひらいて、推進ボードにのせます"; }
-  else if(lq){ el=lq; msg="この画面を操作する人を、1人えらんで押してください"; }
+  let sub="";
+  if(tf && nr && nr.offsetParent){
+    el=nr; msg=`お手元のカード「No.${tf}」に刷ってある番号を、ここに入れてください`;
+    sub=TUTSUB.tut; }
+  else if(cb && cb.offsetParent){ el=cb; msg="このカードをひらいて、推進ボードにのせます";
+    sub="本番でも、番号を入れて出てきたカードを、推進ボードにのせます"; }
+  else if(lq){ el=lq; msg="この画面を操作する人を、1人えらんで押してください";
+    sub="本番でも、1人がパソコンを受け持ちます。コマを動かすスロットは、自分の番で自分が止めます"; }
   else {
     el=document.querySelector(".stBox .gobig");
     let k=""; try{ k=oneStage().k; }catch(e){}
     msg=TUTTIP[k]||"ここを押してすすみます";
+    sub=TUTSUB[k]||"";
   }
   if(!el) return;
   el.classList.add("tutHere");
   const tip=document.createElement("div");
   tip.className="tutTip";
-  tip.innerHTML=`<b>&#128071;</b><span>${esc(msg)}</span>`;
+  tip.innerHTML=`<b>&#128071;</b><span>${esc(msg)}</span>`
+    + (sub?`<em>${esc(sub)}</em>`:"");
   el.insertAdjacentElement("beforebegin", tip);
 }
 function drawTurnBox(){
