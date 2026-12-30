@@ -8694,7 +8694,7 @@ function bindStage(box){
 /* 主ボタンの下に置く、場所の決まった3つ：カード／イベント／次の月 */
 function subBtnsHTML(){
   const p=phase();
-  const evTxt = !p.ev ? "イベントの月ではありません" : (evGot()?"イベント引き済み":"イベントカードを引く");
+  const evTxt = !p.ev ? "イベントなし" : (evGot()?"イベント引き済み":"イベントカードを引く");
   return `<button id="gCards">カードを探す・のせる</button>`
        + `<button id="gEv" class="${(!p.ev||evGot())?"done":""}"${!p.ev?" disabled":""}>${evTxt}</button>`
        + `<button id="gNext"${p.last?" disabled":""}>${p.last?"これが最後の月です":"次の月へ →"}</button>`;
