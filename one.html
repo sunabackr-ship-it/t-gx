@@ -1150,6 +1150,81 @@ body.manual .budman{display:flex}
   .evjc .evck{transition:none;opacity:1;transform:none}
 }
 
+/* ---- イベント発生の画面＝紙芝居の続き ---- */
+#fxshow.evd .fsEvW{display:none}
+.evdStage{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 12px;
+ border-radius:11px;overflow:hidden;background:#E8DCBA;
+ box-shadow:0 5px 16px rgba(0,0,0,.28)}
+.evdStage.noimg{display:none}
+.evdBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.evdStage.sw .evdBg{animation:evdSw .44s ease both}
+@keyframes evdSw{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.evdVeil{position:absolute;inset:0;background:transparent;transition:background .4s ease}
+.evdRay{position:absolute;inset:-45%;opacity:0;pointer-events:none;
+ background:conic-gradient(from 0deg,
+  rgba(255,255,255,.85) 0deg 7deg, transparent 7deg 45deg,
+  rgba(255,255,255,.7) 45deg 51deg, transparent 51deg 90deg,
+  rgba(255,255,255,.85) 90deg 97deg, transparent 97deg 135deg,
+  rgba(255,255,255,.7) 135deg 141deg, transparent 141deg 180deg,
+  rgba(255,255,255,.85) 180deg 187deg, transparent 187deg 225deg,
+  rgba(255,255,255,.7) 225deg 231deg, transparent 231deg 270deg,
+  rgba(255,255,255,.85) 270deg 277deg, transparent 277deg 315deg,
+  rgba(255,255,255,.7) 315deg 321deg, transparent 321deg 360deg)}
+.evdSeal{position:absolute;left:50%;top:50%;opacity:0;
+ transform:translate(-50%,-50%) scale(.4);
+ font-size:30px;font-weight:900;letter-spacing:.14em;color:#fff;
+ padding:9px 22px;border-radius:12px;white-space:nowrap;
+ text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.evdStage.fire .evdSeal{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* ためのひと呼吸 */
+.evdStage.roll .evdBg{animation:evdRoll .88s ease-in-out both}
+@keyframes evdRoll{
+  0%{filter:none;transform:none}
+  18%{filter:brightness(1.6)}
+  30%{filter:brightness(.6)}
+  48%{filter:brightness(1.8)}
+  58%{filter:brightness(.55)}
+  74%{filter:brightness(2);transform:scale(1.03)}
+  84%{filter:brightness(.5)}
+  100%{filter:brightness(.78);transform:scale(1.04)}}
+/* 発動 */
+.evdStage.hit.fire .evdBg{animation:evdHit .95s cubic-bezier(.16,1,.3,1) both}
+@keyframes evdHit{0%{filter:brightness(2.8) saturate(.2);transform:scale(1.1)}
+ 28%{filter:brightness(1.3) saturate(1.3)}
+ 100%{filter:brightness(1.06) saturate(1.15);transform:none}}
+.evdStage.hit.fire .evdVeil{background:radial-gradient(circle at 50% 50%,
+ rgba(255,236,170,0) 36%, rgba(255,198,74,.45) 100%)}
+.evdStage.hit.fire .evdRay{animation:evdRay 1.15s ease-out both}
+@keyframes evdRay{0%{opacity:0;transform:rotate(0) scale(.55)}
+ 16%{opacity:.8}100%{opacity:0;transform:rotate(48deg) scale(1.3)}}
+.evdStage.hit.fire .evdSeal{background:linear-gradient(100deg,#F2B134,#C0661B);
+ animation:evdSeal .58s cubic-bezier(.16,1.6,.3,1) both}
+@keyframes evdSeal{0%{opacity:0;transform:translate(-50%,-50%) scale(2) rotate(-9deg)}
+ 60%{opacity:1;transform:translate(-50%,-50%) scale(.93) rotate(-3deg)}
+ 100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}}
+/* 1年目の警告 */
+.evdStage.warn.fire .evdVeil{background:rgba(217,154,43,.32)}
+.evdStage.warn.fire .evdSeal{background:linear-gradient(100deg,#D99A2B,#A6501C);
+ animation:evdSeal .58s cubic-bezier(.16,1.6,.3,1) both}
+/* 不発 */
+.evdStage.miss.fire .evdBg{animation:evdMiss .85s ease both}
+@keyframes evdMiss{0%{filter:brightness(.78)}100%{filter:grayscale(.75) brightness(.52)}}
+.evdStage.miss.fire .evdVeil{background:rgba(38,52,68,.44)}
+.evdStage.miss.fire .evdSeal{background:rgba(66,76,88,.92);font-size:26px;
+ animation:evdSealN .75s ease both}
+@keyframes evdSealN{0%{opacity:0;transform:translate(-50%,-85%) scale(1.15)}
+ 100%{opacity:.95;transform:translate(-50%,-50%) scale(1)}}
+/* 下の判定の札も、結果に合わせて出し方を変える */
+.evjudge.hit{animation:evjHit .5s cubic-bezier(.16,1.6,.3,1) both}
+@keyframes evjHit{0%{opacity:0;transform:scale(1.5)}100%{opacity:1;transform:none}}
+.evjudge.drop{animation:evjDrop .55s ease both}
+@keyframes evjDrop{0%{opacity:0;transform:translateY(-12px)}100%{opacity:1;transform:none}}
+@media (min-width:900px){ .evdStage{max-width:520px;margin:4px auto 12px} }
+@media (max-width:360px){ .evdSeal{font-size:24px;padding:7px 16px} }
+@media (prefers-reduced-motion: reduce){
+  .evdStage .evdBg,.evdStage .evdRay,.evdSeal,.evjudge.hit,.evjudge.drop{animation:none}
+}
+
 /* ---- 推進ルーレット ---- */
 .rvWrap{display:flex;flex-direction:column;align-items:center;gap:7px;margin-bottom:9px}
 .rvSvg{display:block;margin:0 auto;width:100%;max-width:260px;height:auto}
@@ -6645,6 +6720,29 @@ const EVCONDK = {1:"market",2:"market",3:"staff",4:"miss",5:"miss",6:"miss",
                  7:"cards",8:"market",20:"staff",21:"market",22:"supply",23:"market"};
 const evcond = id => `ev/cond_${EVCONDK[id]||"none"}.jpg`;
 const evcondNG = im => { const w=im.parentNode; if(w) w.remove(); };
+/* UM-19（2026-12-30）：イベント発生の画面にも、紙芝居と同じ 16:9 の絵の舞台を置く。
+   説明〜ためどころ＝そのイベントの3枚目の絵、発動条件＝「会社の状態」の絵。
+   絵が無いときは舞台ごと消えて、これまでどおりの見た目に戻る */
+const evdPic = id => `ev/ev_${id}_3.jpg`;
+const evdNG  = im => { const st=document.getElementById("evdStage");
+                       if(st) st.classList.add("noimg"); im.remove(); };
+/* 舞台を、いま見せたい段のすぐ上へ動かす。
+   画面の狭いときに「絵は上、話は下」で両方見えなくなるのを防ぐ */
+function evdMove(sel){
+  const st=$("#evdStage"), t=document.querySelector(sel);
+  if(!st || !t || !t.parentNode || st.classList.contains("noimg")) return;
+  if(st.nextElementSibling!==t) t.parentNode.insertBefore(st, t);
+}
+/* 舞台の絵を差し替える。読み終わってから入れ替えるので、途中で白く抜けない */
+function evdSwap(src, cls){
+  const st=$("#evdStage"), im=$("#evdBg");
+  if(!st || !im || st.classList.contains("noimg")) return;
+  st.className = "evdStage " + (cls||"");
+  const nx=new Image();
+  nx.onload = ()=>{ im.src=src; st.classList.add("sw");
+                    FXT.push(setTimeout(()=>st.classList.remove("sw"), 440)); };
+  nx.src=src;
+}
 /* タップをうながす指の絵（外部読み込みなしで済むよう、その場に描く） */
 const EVTAPSVG='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"'
   +' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -6682,6 +6780,13 @@ function evDrama(box, title, ents, meta, rm){
   $("#fsEnd").className="fsEnd"; $("#fsEnd").innerHTML="";
   $("#fsList").innerHTML =
     `<div class="evjc" id="evjc">
+       <div class="evdStage" id="evdStage">
+         <img class="evdBg" id="evdBg" src="${evdPic(meta.evid)}" alt=""
+            onerror="evdNG(this)">
+         <span class="evdVeil"></span>
+         <span class="evdRay" aria-hidden="true"></span>
+         <span class="evdSeal" id="evdSeal"></span>
+       </div>
        <div class="evDesc" id="evDesc"></div>
        <div class="evSec hide" id="evEff"><b>${ev.pos?"うまくいくと、こんな効果があります"
                                                :"もし発動すると、こんなことが起きます"}</b>
@@ -6695,8 +6800,6 @@ function evDrama(box, title, ents, meta, rm){
          </button>
        </div>
        <div class="evSec cond hide" id="evCondB">
-         <div class="evCondPic"><img src="${evcond(meta.evid)}" alt=""
-            onerror="evcondNG(this)"></div>
          <div class="evCondH"><span class="evCondBadge">発動条件</span>
            <span class="evCondChip hide" id="evCondChip"></span></div>
          <div class="evCondT" id="evCondT"></div>
@@ -6771,6 +6874,8 @@ function evStage(ph, title, ents, meta, rm){
     const mk=(ev.marks&&ev.marks.length>1)?ev.marks:[];
     const cp=evCondParts(ev.cond, mk.length>0);
     b.classList.remove("hide");
+    evdMove("#evCondB");                  /* 絵と条件が同時に見えるように並べ替える */
+    evdSwap(evcond(meta.evid), "cond");   /* 舞台の絵を「会社の状態」に切り替える */
     const ct=$("#evCondT");
     if(ct){ ct.textContent=cp.head;
             ct.className="evCondT "+(cp.head.length>34?"lng":cp.head.length>18?"mid":""); }
@@ -6782,7 +6887,7 @@ function evStage(ph, title, ents, meta, rm){
     if(L) L.innerHTML = mk.map((m,i)=>
       `<div class="evck" data-evckr="${i}"><s data-evck="${i}">…</s><span>${esc(m.t)}</span>`
       + `<i class="evckw" data-evckw="${i}"></i></div>`).join("");
-    evScrollTo("#evCondB");
+    evScrollTo("#evdStage");
     const t0=rm?60:700, per=rm?40:420;
     mk.forEach((m,i)=>FXT.push(setTimeout(()=>{
       const el=document.querySelector(`[data-evck="${i}"]`);
@@ -6808,21 +6913,41 @@ function evStage(ph, title, ents, meta, rm){
     if(rw) rw.classList.add("on", m.ok?"y":"n"); });
   const hint=$("#evHint"); if(hint) hint.classList.add("hide");
   const jd=$("#evJd"); if(!jd) return;
-  if(ev.ok===true){
-    jd.innerHTML=`<div class="evjudge on">効果発動‼</div>`
-      +(ev.strong?`<div class="evjn strong">すべて該当：効果が強まる</div>`:"");
-    evScroll(); sndAwake();
-    const go=()=>{ fxClear(); meta._evj=1; runShow(title, ents, meta); };
-    EVSKIP=go; FXT.push(setTimeout(go, rm?400:2600));
-  }else{
-    jd.innerHTML = ev.ok==="warn"
-      ? `<div class="evjudge warn">警告</div><div class="evjn">${esc(ev.note||"")}</div>`
-      : `<div class="evjudge off">効果発動せず</div><div class="evjn">${esc(ev.note||"条件を満たしていません")}</div>`;
-    evScroll(); sndEnd();
-    $("#fsEnd").innerHTML="このイベントの効果はありません";
-    $("#fsEnd").classList.add("on");
-    FXDONE=true; const c2=$("#fsClose"); if(c2){ c2.disabled=false; c2.style.opacity=""; }
-  }
+  /* ---- 結果の演出（UM-19）。判定そのもの（ev.ok）はもう決まっていて、
+          ここで変えているのは見せ方だけ。
+          ためのひと呼吸 → 発動＝金色に弾ける／不発＝青く沈む／1年目＝黄色の警告 ---- */
+  const kind = ev.ok===true ? "hit" : ev.ok==="warn" ? "warn" : "miss";
+  evdMove("#evJd");                      /* 絵と結果が同時に見えるように並べ替える */
+  const sl=$("#evdSeal");
+  if(sl) sl.textContent = kind==="hit" ? "発動" : kind==="warn" ? "警告" : "不発";
+  const reveal = ()=>{
+    const st=$("#evdStage");
+    if(st && !st.classList.contains("noimg")){
+      st.classList.remove("roll"); st.classList.add(kind); st.classList.add("fire");
+    }
+    if(ev.ok===true){
+      jd.innerHTML=`<div class="evjudge on hit">効果発動‼</div>`
+        +(ev.strong?`<div class="evjn strong">すべて該当：効果が強まる</div>`:"");
+      evScroll(); sndAwake();
+      const go=()=>{ fxClear(); meta._evj=1; runShow(title, ents, meta); };
+      EVSKIP=go; FXT.push(setTimeout(go, rm?400:2600));
+    }else{
+      jd.innerHTML = ev.ok==="warn"
+        ? `<div class="evjudge warn hit">警告</div><div class="evjn">${esc(ev.note||"")}</div>`
+        : `<div class="evjudge off drop">効果発動せず</div><div class="evjn">${esc(ev.note||"条件を満たしていません")}</div>`;
+      evScroll(); sndEnd();
+      $("#fsEnd").innerHTML="このイベントの効果はありません";
+      $("#fsEnd").classList.add("on");
+      FXDONE=true; const c2=$("#fsClose"); if(c2){ c2.disabled=false; c2.style.opacity=""; }
+    }
+  };
+  const st0=$("#evdStage");
+  if(rm || !st0 || st0.classList.contains("noimg")){ reveal(); return; }
+  evScrollTo("#evdStage");
+  st0.classList.add("roll");                 /* 絵が3回またたいて、だんだん速くなる */
+  [0,340,600].forEach((d,i)=>FXT.push(setTimeout(()=>sndPikon(i), d)));
+  EVSKIP = ()=>{ fxClear(); reveal(); };     /* 待ちきれなければタップで結果へ */
+  FXT.push(setTimeout(reveal, 880));
 }
 function hitEnt(i,e,rm,per){
   const row=$(`[data-fs="${i}"]`); if(!row) return;
