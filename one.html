@@ -1449,7 +1449,8 @@ header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-w
  margin:0 2px 12px;padding:12px 14px;border-radius:13px;background:rgba(244,197,66,.17);
  border:2px solid rgba(244,197,66,.75);color:#FBEFD2;font-size:14px;line-height:1.6;text-align:left}
 #sqOv .sqTx{flex:1;min-width:180px}
-#sqOv .sqCard{position:relative;flex:0 0 132px;margin:0}
+#sqOv .sqCard{position:relative;flex:0 0 118px;margin:0}
+.gobig small{display:block;font-size:12.5px;font-weight:800;opacity:.88;margin-top:3px}
 #sqOv .sqCard img{width:100%;display:block;border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #sqOv .sqCard>span{position:absolute;left:0.4%;top:28.0%;width:99%;height:12.0%;
  border:3px solid #E0453A;border-radius:5px;box-shadow:0 0 0 2px rgba(255,255,255,.6);
@@ -5216,7 +5217,7 @@ const FSIMPLE=[["hr","人材"],["fin","制度"],["pr","広報"],["supply","調�
 function openPjPick(){
   const c=S.chars[CI];
   const rs=(S.proj.run||[]).filter(r=>PBY[r.id]
-    && (r.step<PBY[r.id].st || (tutFix()!=null && PBY[r.id].tut)));   /* チュートリアルは全員が回すまで残す */
+    && (r.step<PBY[r.id].st || (isTut(S.year,monNow()) && PBY[r.id].tut)));   /* チュートリアルは全員が回すまで残す */
   $("#fmT") && ($("#fmT").textContent = "どのプロジェクトを推進しますか？");
   $("#fmS") && ($("#fmS").innerHTML = "推進ボードにのっているカードが全部出ます。<br>" + "<b>いま止まっているマスの分野</b>のカードを選んでください（分野は各行に書いてあります）。");
   if(!rs.length){
@@ -6010,12 +6011,20 @@ const EVMON=[6,10,2];
 const isTut=(y,m)=> y===YEARS[0] && m===4;
 const isEvM=(y,m)=> EVMON.includes(m);   /* 1年目5月＝チュートリアル中でも引く */
 /* チュートリアルで進めるカード（月の並び順→カード番号）。3枚は見せるが選ばせない */
-const TUTFIX = 90;   /* 社内の照明をすべてLED化。定番の第一歩・SCOPE2 */
-const tutFix = ()=> isTut(S.year, monNow()) ? TUTFIX : null;
+const TUTIDS = [90, 91];   /* UM-42 練習で配る2枚。4月に両方とも推進ボードにのせる */
+const TUTFIX = TUTIDS[0];
+const onTut  = ()=> (S.proj.run||[]).filter(r=>TUTIDS.indexOf(r.id)>=0).map(r=>r.id);
+/* まだのせていない次の1枚。2枚とものせたら null */
+const tutNext= ()=>{ const on=onTut();
+  for(let i=0;i<TUTIDS.length;i++) if(on.indexOf(TUTIDS[i])<0) return TUTIDS[i];
+  return null; };
+const tutFix = ()=> isTut(S.year, monNow()) ? tutNext() : null;
 /* チュートリアル中、今月のカード以外は「見るだけ」。ふさいでいる相手を返す */
 function tutBlock(id){
-  const f=tutFix(), p=PBY[id];
-  return (f && p && p.tut && id!==f) ? PBY[f] : null;
+  if(!isTut(S.year, monNow())) return null;
+  const p=PBY[id]; if(!p || !p.tut) return null;
+  /* UM-42 練習の2枚はどちらものせられる。残りの練習カードは見るだけ */
+  return (TUTIDS.indexOf(id)>=0) ? null : (PBY[tutNext()] || PBY[TUTIDS[0]]);
 }
 function drawMon(){
   const ms=MONTHS[S.year]||[]; if(!$("#monV")||!ms.length) return;
@@ -6038,7 +6047,7 @@ function monMove(d){
 /* ---- 予算（アプリ管理。完了確定で自動支払い） ---- */
 /* 標準の年度予算（スライド準拠：1年目は 本番25＝2500万円 ＋ チュートリアル3＝300万円。
    2年目は決算の計算式で自動セット） */
-const BUD0={"1年目":18};   /* 6ターン制の値（余りが3前後になる額。チュートリアルの1枚 No.90 のコスト込み） */
+const BUD0={"1年目":20};   /* UM-42 6ターン制の値。練習の2枚（No.90 コスト3＋No.91 コスト2）のぶん込み */
 /* 決算：削減量・会社レベル・来年度予算
    会社レベル（削減量が主・メーターが足切り）
      Lv1 GX着手企業／Lv2 GX推進企業＝削減15以上かつ全メーター5以上
@@ -6109,7 +6118,8 @@ function drawBud(){
   else if(c.bud0!=null){
     li.push(`年度はじめ ${c.bud0}／使った ${r2(c.bud0-v)}`);
     /* 1年目は「本番ぶん＋チュートリアルの1枚」で渡している。内わけを出しておく */
-    const tc = (YEARS.indexOf(S.year)===0 && PBY[TUTFIX]) ? PBY[TUTFIX].cost : 0;
+    const tc = (YEARS.indexOf(S.year)===0)
+      ? TUTIDS.reduce((a,i)=>a+((PBY[i]&&PBY[i].cost)||0),0) : 0;   /* UM-42 練習の2枚ぶん */
     if(tc && c.bud0===BUD0[S.year])
       li.push(`内わけ：本番 ${r2(c.bud0-tc)}　＋　チュートリアル ${tc}`);
   }
@@ -6179,6 +6189,8 @@ const pushProj = ()=> FB && FB.set("proj", S.proj);
 const onBoard = ()=> (S.proj.run||[]).filter(r=>PBY[r.id] && !isDone(r.id));
 function laneBusy(id){
   const p=PBY[id]; if(!p) return null;
+  /* UM-42 練習の2枚は、同じ「低」の道に並べて置いて進める */
+  if(isTut(S.year, monNow()) && TUTIDS.indexOf(id)>=0) return null;
   const r=onBoard().find(x=>x.id!==id && PBY[x.id].d===p.d);
   return r ? PBY[r.id] : null;
 }
@@ -6254,7 +6266,7 @@ function drawPjList(){
     if(PF.f!=="all" && p.f!==PF.f) return false;
     if(PF.d==="ext") return !!p.ext;                 // 拡張タブ：拡張だけ
     if(p.ext) return false;                          // 通常表示は基本セットのみ
-    if(PF.d==="tut") return !!p.tut && (!tutFix() || p.id===tutFix());  // 今月やる1枚だけ
+    if(PF.d==="tut") return !!p.tut && (!isTut(S.year,monNow()) || TUTIDS.indexOf(p.id)>=0);  // UM-42 練習で配る2枚だけ
     if(p.tut) return false;
     if(PF.d==="mine"){                               // 自分の担当分野（2年目は1年目の使い残しも）
       if(!myFields().includes(p.f)) return false;
@@ -6285,10 +6297,13 @@ function drawPjList(){
   $("#pjList").innerHTML = list.map(p=>{
     const done=isDone(p.id), ok=canStart(p);
     const tf=tutFix();
-    const tmark = (tf && p.tut)
-      ? (p.id===tf ? `<span class="tutnow">今月のカード</span>`
-                   : `<span class="tutsee">見るだけ</span>`) : "";
-    const tag = done?"実行済":((tf && p.tut && p.id!==tf) ? "" : (ok?"":"条件未達"));
+    const tutM2 = isTut(S.year, monNow());
+    const tmark = (tutM2 && p.tut)
+      ? (onTut().indexOf(p.id)>=0 ? `<span class="tutnow">登録ずみ</span>`
+        : (p.id===tf ? `<span class="tutnow">つぎに登録</span>`
+          : (TUTIDS.indexOf(p.id)>=0 ? `<span class="tutnow">このあと登録</span>`
+                                     : `<span class="tutsee">見るだけ</span>`))) : "";
+    const tag = done?"実行済":((tutM2 && p.tut && TUTIDS.indexOf(p.id)<0) ? "" : (ok?"":"条件未達"));
     return `<button class="pcd ${(!ok&&!done)?"lock":""}" data-pj="${p.id}">
       <div class="pi" style="background:${DCOLOR[p.d]}">${p.d}</div>
       <div class="pb"><div class="t">${pjIco(p.id,"pjIcoS")}${p.n}</div>
@@ -6438,7 +6453,7 @@ function openPjBtns(id){
     const bud=cell0().bud, short=(bud!=null && bud<pv.cost);
     /* turnPjRest は「まだ進められるカードがある」ときしか返さない。
        満タンになった直後がまさに知りたい場面なので、ここは直接かぞえる */
-    const tutWait = (p.tut && tutFix()!=null)
+    const tutWait = (p.tut && isTut(S.year, monNow()))
       ? roster().filter(t=>!turnPjOK(t)) : [];
     $("#pAct").innerHTML =
       (tutWait.length
@@ -7718,12 +7733,11 @@ function numOpen(){
   const inp=$("#numIn"); if(!inp) return;
   const id=parseInt((inp.value||"").replace(/[^0-9]/g,""),10);
   if(!PBY[id]){ numHint(); inp.focus(); return; }
-  /* UM-38 チュートリアルの月は、練習用のカード以外は開かない */
-  const tf=tutFix();
-  if(tf!=null && id!==tf){
+  /* UM-38/42 チュートリアルの月は、練習用の2枚いがいは開かない */
+  if(isTut(S.year,monNow()) && TUTIDS.indexOf(id)<0){
     const el=$("#numHint");
     if(el) el.innerHTML=`<div class="numNg"><b>&#9888;</b><span>いまは練習の月です。`
-      + `お手元の練習用カード「<b>No.${tf}</b>」の番号を入れてください。`
+      + `お手元の練習用カード（<b>No.${TUTIDS.join("</b>・<b>No.")}</b>）の番号を入れてください。`
       + `<i>ほかのカードは、5月から使えます。</i></span></div>`;
     inp.value=""; inp.focus();
     try{ sndNg && sndNg(); }catch(e){}
@@ -8331,7 +8345,7 @@ function recordProj(c, i, id, rate, ok){
 /* ---- UM-13/15 1人ずつ：コマを動かして、そのまま推進まで済ませる ---- */
 /* 推進ボードにのっていて、まだ進められるカード */
 function sqCards(){ return (S.proj.run||[]).filter(r=>PBY[r.id]
-  && (r.step<PBY[r.id].st || (tutFix()!=null && PBY[r.id].tut))); }
+  && (r.step<PBY[r.id].st || (isTut(S.year,monNow()) && PBY[r.id].tut))); }
 /* そのカードたちの行き先＝選べるマス */
 function sqList(){ const out=[]; sqCards().forEach(r=>destList(PBY[r.id]).forEach(d=>{
   if(out.indexOf(d)<0) out.push(d); })); return out; }
@@ -8447,15 +8461,16 @@ function sqPick(){
     ov.className="";
     /* その1 止まったマスを選ぶ */
     if(ss.length && sqOf(c.t)==null){
-      const tf=tutFix(), tp=(tf!=null&&PBY[tf])?PBY[tf]:null;
+      const ton=isTut(S.year,monNow())?onTut():[], tf=(ton.length?ton[0]:null),
+            tp=(tf!=null&&PBY[tf])?PBY[tf]:null;
       ov.innerHTML=`<div class="sqIn">${headHTML(x,"コマを動かしましょう")}
         <p class="sqP">盤でコマを動かして、止まったマスを押してください。</p>
         ${tp?`<div class="sqTut">
-          <figure class="sqCard"><img src="card/tut_${tf}.jpg" alt="練習のカード"
-            onerror="this.parentNode.style.display='none'"><span></span></figure>
-          <div class="sqTx"><b>&#128161; お手元のカード「No.${tf}」の<u>ここ</u>を見ます</b>
-          <span>「行き先」の欄が <u>${destList(tp).map(sqName).join("</u> と <u>")}</u> です。
-          そのどちらかのマスに止まったときだけ、推進にチャレンジできます。</span>
+          ${ton.map(i=>`<figure class="sqCard"><img src="card/tut_${i}.jpg" alt="練習のカード"
+            onerror="this.parentNode.style.display='none'"><span></span></figure>`).join("")}
+          <div class="sqTx"><b>&#128161; お手元のカードの<u>ここ</u>を見ます</b>
+          <span>${ton.map(i=>`「No.${i}」の行き先は <u>${destList(PBY[i]).map(sqName).join("</u>・<u>")}</u>`).join("、")}。
+          そのどれかのマスに止まったときだけ、推進にチャレンジできます。</span>
           <i>止まらなかったときは「それ以外のマス」を押して、次の人へ進みます。</i></div></div>`:""}
         <div class="sqG">${ss.map(s=>`<button class="sqB" data-sq="${s}">${sqName(s)}</button>`).join("")
           }<button class="sqB other" data-sq="other">それ以外のマス</button></div>
@@ -8505,7 +8520,7 @@ function pjAll(){
   const list=S.chars.map((c,i)=>({c,i})).filter(x=>!turnPjOK(x.c.t));
   if(!list.length) return;
   const cards=()=> (S.proj.run||[]).filter(r=>PBY[r.id]
-    && (r.step<PBY[r.id].st || (tutFix()!=null && PBY[r.id].tut)));   /* チュートリアルは全員が回すまで残す */
+    && (r.step<PBY[r.id].st || (isTut(S.year,monNow()) && PBY[r.id].tut)));   /* チュートリアルは全員が回すまで残す */
   let ov=$("#pjOv");
   if(!ov){ ov=document.createElement("div"); ov.id="pjOv"; document.body.appendChild(ov); }
   const sel={}, sq={};                            /* キャラ種別 → カードid（null は見送り）／止まったマス */
@@ -8640,7 +8655,8 @@ function stageBtnHTML(){
   const st=oneStage(); let b="", alt="";
   const big=(id,txt)=>`<button class="gobig" id="${id}">${txt}</button>`;
   switch(st.k){
-    case "tut":    b=big("stTut",`&#9000; お手元のカード「No.${st.f}」の番号を入れる`); break;
+    case "tut":    b=big("stTut",`&#9000; お手元のカード「No.${st.f}」の番号を入れる`
+                     + `<small>${onTut().length+1}枚目／${TUTIDS.length}枚</small>`); break;
     case "board":  b=big("stBoard","カードを決めて、推進ボードにのせる");
                    alt=`<button class="stAlt" id="stMoveAlt">カードはのせずに、コマを動かす</button>`; break;
     case "move":   b=big("goSay","&#127922; 全員のコマを動かす（ルーレットを回す）"); break;
@@ -8681,7 +8697,8 @@ const BDSPOT={1:{l:41.9,t:1.0,w:16.1,h:32.3,n:"低",st:"1段階"},
 function boardPut(p){
   const s=BDSPOT[p.d]||BDSPOT[1];
   storyRun([{who:"exec", h:"盤にもカードを置きましょう",
-    s:`「No.${p.id}」は むずかしさ ${s.n}（${s.st}）のカードです。盤の「難度${s.n}」の道の、いちばん左の枠に置いてください。`,
+    s:`「No.${p.id}」は むずかしさ ${s.n}（${s.st}）のカードです。盤の「難度${s.n}」の道の、いちばん左の枠に置いてください。`
+      + ((isTut(S.year,monNow()) && onTut().length>1) ? "　練習の月なので、さきほどのカードと並べて置きます。" : ""),
     big:`<div class="bdPut"><img src="card/board.jpg" alt="プロジェクトボード"
            onerror="this.style.visibility='hidden'"><span style="left:${s.l}%;top:${s.t}%;width:${s.w}%;height:${s.h}%"></span></div>`,
     last:"タップでとじる"}]);
