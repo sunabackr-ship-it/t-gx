@@ -1126,6 +1126,14 @@ body.manual .budman{display:flex}
 .evjc .evck s{flex:0 0 26px;width:26px;height:26px;font-size:15px;border-radius:8px}
 .evjc .evck>span{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
 .evHint{margin-top:12px;font-size:11.5px;color:#8A876F}
+.evNav:has(.evGo){flex-direction:column-reverse;gap:14px;align-items:stretch}
+.evNav:has(.evGo) .evBack{align-self:center}
+.evGo{margin-top:16px;text-align:center;width:100%}
+.evGoB{background:#2E4A2A;color:#fff;border:0;border-radius:13px;padding:15px 30px;
+  font-size:16.5px;font-weight:800;letter-spacing:.02em;cursor:pointer;
+  box-shadow:0 2px 0 rgba(0,0,0,.2);max-width:min(94%,560px)}
+.evGoB.rdy{animation:evGoP 1.7s ease-in-out infinite}
+@keyframes evGoP{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .evHint::before{content:"";display:inline-block;width:7px;height:7px;border-radius:99px;
  background:#B9B59C;margin-right:6px;vertical-align:middle;
  animation:evHintD 1.2s ease-in-out infinite}
@@ -1359,6 +1367,35 @@ body.hsm .cav u{font-size:11px;padding:0 4px;top:-3px}
 
 header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-weight:800;background:#F4C542;color:#3A2E00;
  border-radius:99px;padding:2px 7px;vertical-align:middle}
+#dzOv{position:fixed;inset:0;z-index:97;background:rgba(26,32,21,.985);overflow:auto;
+  display:flex;align-items:center;justify-content:center}
+#dzOv.hide{display:none !important}
+.dzIn{width:100%;max-width:660px;padding:20px 14px 26px;margin:auto}
+.dzH{color:#fff;font-weight:800;font-size:19px;text-align:center;margin:0 0 20px;line-height:1.5}
+.dzH u{text-decoration:none;background:#F5C518;color:#2A2A1E;border-radius:6px;padding:2px 8px}
+.dzRow{margin:0 0 22px;opacity:0;animation:dzIn .5s ease-out var(--d) forwards}
+.dzNo{color:#F5C518;font-weight:900;font-size:13px;letter-spacing:.05em;margin:0 0 6px}
+.dzPair{display:flex;align-items:center;gap:10px}
+.dzMini{position:relative;flex:0 0 84px;margin:0}
+.dzMini img{width:100%;display:block;border-radius:6px}
+.dzMini>span{position:absolute;left:0;top:27.63%;width:100%;height:12.5%;box-sizing:border-box;
+  border:2.5px solid #E24C3B;border-radius:4px;animation:dzBl 1.3s ease-in-out infinite}
+.dzArrow{color:#F5C518;font-size:17px;flex:0 0 auto}
+.dzWrap{position:relative;flex:1;min-width:0;aspect-ratio:5.4737;overflow:hidden;
+  border-radius:10px;border:4px solid #E24C3B;background:#fff;box-shadow:0 4px 15px rgba(0,0,0,.5)}
+.dzWrap img{position:absolute;width:100%;left:0;top:0;display:block;
+  transform:translateY(-27.632%)}   /* 画像じたいの高さの27.6%ぶん上へ＝行き先の欄が出る */
+.dzTx{color:#fff;font-size:15px;font-weight:700;line-height:1.7;margin:11px 2px 0}
+.dzTx b{background:#F5C518;color:#2A2A1E;border-radius:6px;padding:2px 9px;font-weight:900;
+  display:inline-block;margin:2px 1px}
+.dzNote{color:rgba(255,255,255,.72);font-size:13px;font-weight:600;text-align:center;margin:18px 2px 0}
+.dzGo{display:block;margin:22px auto 0;background:#2E4A2A;color:#fff;border:0;border-radius:13px;
+  padding:15px 30px;font-size:16.5px;font-weight:800;cursor:pointer;
+  box-shadow:0 2px 0 rgba(0,0,0,.2)}
+@keyframes dzIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes dzBl{0%,100%{opacity:1}50%{opacity:.3}}
+@media (max-width:520px){ .dzMini{flex:0 0 62px} .dzH{font-size:17px} .dzTx{font-size:14px} }
+@media (prefers-reduced-motion: reduce){ .dzRow{animation:none;opacity:1} .dzMini>span{animation:none} }
 #sqOv{position:fixed;inset:0;z-index:96;background:rgba(30,36,24,.97);overflow:auto;
  display:flex;align-items:center;justify-content:center}
 #sqOv.hide{display:none !important}
@@ -6948,7 +6985,7 @@ function evType(el, txt, rm, done){
   const step=()=>{
     el.textContent=a.slice(0,++i).join("");
     if(i%4===0) sndTick(i/4);
-    if(i<a.length) FXT.push(setTimeout(step, 26));
+    if(i<a.length) FXT.push(setTimeout(step, 44));
     else { EVFIN=null; done&&done(); }
   };
   FXT.push(setTimeout(step, 60));
@@ -7082,7 +7119,26 @@ function evStage(ph, title, ents, meta, rm){
   if(fin) fin();                        /* 打ちかけの説明文は一気に出しきる */
   const ev=meta.ev;
   const nx  = ()=>evStage(ph+1, title, ents, meta, rm);
-  const arm = ms=>{ EVSKIP=nx; FXT.push(setTimeout(nx, ms)); };
+  /* 段が変わったら、前の段に出したボタンは消しておく */
+  { const h0=$("#evHint"); if(h0){ h0.className="evHint hide"; h0.innerHTML=""; } }
+  const EVLBL={1:"どんな効果があるのか見る", 2:"このイベントが発動する条件は？",
+               3:"条件を確かめる", 4:"結果を見る"};
+  const goNext=(e)=>{ if(e) e.stopPropagation(); fxClear(); nx(); };
+  const arm = ms=>{
+    EVSKIP=null;                       /* 画面のどこを触っても進まない。ボタンだけ */
+    /* ためどころの段は、もともとある「タップして確かめる」をそのまま使う */
+    if(ph===3){ const tb=$("#evTapBtn");
+      if(tb){ tb.onclick=goNext; return; } }
+    const h=$("#evHint");
+    if(!h){ FXT.push(setTimeout(nx, ms)); return; }
+    h.className="evGo"; h.innerHTML="";
+    const b=document.createElement("button");
+    b.type="button"; b.className="evGoB"; b.textContent=EVLBL[ph]||"つづき →";
+    b.onclick=goNext;
+    h.appendChild(b);
+    FXT.push(setTimeout(()=>{ b.classList.add("rdy"); evScrollTo("#evHint"); },
+                        Math.min(ms, 900)));
+  };
   /* 先へ飛ばされたときは、出そろっていない効果の行をここで出しきる */
   if(ph>2) Array.prototype.forEach.call(
     document.querySelectorAll("#evEffL .evEf"), r=>r.classList.add("on"));
@@ -7091,7 +7147,7 @@ function evStage(ph, title, ents, meta, rm){
             const tm=$("#evTame");   if(tm) tm.classList.add("done"); }
   /* ---- 2 説明文を1文字ずつ ---- */
   if(ph===1){
-    EVSKIP=nx;                          /* 打っている最中でもタップで先へ */
+    EVSKIP=()=>{ if(EVFIN) EVFIN(); };  /* 打っている最中のタップは、全文を出すだけ */
     evType($("#evDesc"), ev.desc||"", rm, ()=>{ evScroll(); arm(rm?300:2200); });
     return;
   }
@@ -7105,7 +7161,7 @@ function evStage(ph, title, ents, meta, rm){
       +`<s>${x.b?"マイナス":"プラス"}</s><span>${esc(x.t)}`
       +(x.c?`<em>${esc(x.c)}のとき</em>`:"")+`</span></div>`).join("");
     evScroll();
-    const per=rm?60:240;
+    const per=rm?60:420;
     fl.forEach((x,i)=>FXT.push(setTimeout(()=>{
       const r=document.querySelector(`[data-eve="${i}"]`); if(r) r.classList.add("on");
       sndPikon(i);
@@ -7740,6 +7796,9 @@ function numHint(){
 }
 function numOpen(){
   const inp=$("#numIn"); if(!inp) return;
+  /* 全角で打たれていたら、その場で半角に直す */
+  inp.value = String(inp.value||"").replace(/[０-９]/g,
+                c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
   const id=parseInt((inp.value||"").replace(/[^0-9]/g,""),10);
   if(!PBY[id]){ numHint(); inp.focus(); return; }
   /* UM-38/42 チュートリアルの月は、練習用の2枚いがいは開かない */
@@ -8379,9 +8438,41 @@ function cutIn(c, ok){
 }
 function pjQueue(){ return S.chars.map((c,i)=>({c,i})).filter(x=>turnMvOK(x.c.t) && !turnPjOK(x.c.t)); }
 
+let SQZOOMED=0;
+/* カードの「行き先」の欄だけを大きく出す場面 */
+function destZoom(){
+  const ids=onTut().filter(id=>PBY[id]);
+  if(!ids.length){ SQZOOMED=1; sqPick(); return; }
+  let ov=$("#dzOv");
+  if(!ov){ ov=document.createElement("div"); ov.id="dzOv"; document.body.appendChild(ov); }
+  ov.className="";
+  ov.innerHTML = `<div class="dzIn">
+    <div class="dzH">まず、お手元のカードの<u>「行き先」</u>を見ます</div>
+    ${ids.map((id,k)=>{ const ds=destList(PBY[id]).map(sqName);
+      return `<div class="dzRow" style="--d:${(k*0.55).toFixed(2)}s">
+        <div class="dzNo">No.${id}</div>
+        <div class="dzPair">
+          <figure class="dzMini"><img src="card/tut_${id}.jpg" alt=""
+            onerror="this.parentNode.style.display='none'"><span></span></figure>
+          <div class="dzArrow">&#9654;</div>
+          <div class="dzWrap"><img src="card/tut_${id}.jpg" alt="行き先の欄"
+            onerror="this.parentNode.style.visibility='hidden'"></div>
+        </div>
+        <div class="dzTx">このカードは <b>${ds.join("</b> か <b>")}</b>
+          のマスに止まったときだけ、推進にチャレンジできます。</div>
+      </div>`; }).join("")}
+    <div class="dzNote">どのマスにも止まらなかったときは「それ以外のマス」を押して、次の人へ進みます。</div>
+    <button type="button" class="dzGo" id="dzGo">わかりました（マスを選ぶ）</button>
+  </div>`;
+  const g=$("#dzGo");
+  if(g) g.onclick=()=>{ ov.className="hide"; SQZOOMED=1; sqPick(); };
+  window.scrollTo(0,0);
+}
 function sqPick(){
   if(AUTOSPIN) return;
   if(!pjQueue().length) return;
+  /* 練習の月は、はじめの1回だけ行き先の説明をはさむ */
+  if(isTut(S.year,monNow()) && !SQZOOMED && onTut().length){ destZoom(); return; }
   let ov=$("#sqOv");
   if(!ov){ ov=document.createElement("div"); ov.id="sqOv"; document.body.appendChild(ov); }
   const refresh=()=>{ drawCStrip(); drawTurnBox(); drawGuide(); drawRollLog(); drawRun(); };
