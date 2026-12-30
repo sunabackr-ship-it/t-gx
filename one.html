@@ -1647,6 +1647,27 @@ body.pc #scard .tot div{padding:4px 4px}
    rgba(255,255,255,.72) calc(10% - 1.6px) 10%)}
 .fsr .fsmb u{position:absolute;top:-5px;width:2.5px;height:20px;z-index:5;border-radius:2px;
  background:#A8402A;opacity:1;box-shadow:0 0 0 1.5px rgba(255,255,255,.8)}
+/* ---- UM-34 前に出た目。スロットの結果と同じ見た目 ---- */
+.slDone{display:flex;align-items:center;justify-content:center;width:84px;height:84px;margin:0 auto 6px;
+ border-radius:18px;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.slDone b{font-size:44px;font-weight:900;color:#fff;line-height:1}
+/* ---- UM-33 チュートリアルの手ほどき ---- */
+body.tutlock #guide .gbt button,
+body.tutlock #runCard button,
+body.tutlock .tbtg,
+body.tutlock .tbb,
+body.tutlock .navb{pointer-events:none;opacity:.34;filter:grayscale(.6)}
+.tutTip{display:flex;align-items:center;gap:9px;margin:12px 0 7px;padding:10px 14px;
+ background:#F4C542;color:#23301A;border-radius:13px;font-weight:800;font-size:15px;
+ line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.18);animation:tutIn .36s ease both}
+.tutTip b{font-size:20px;line-height:1;animation:tutPoint 1.1s ease-in-out infinite}
+@keyframes tutIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+@keyframes tutPoint{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.tutHere{position:relative;border-radius:14px;outline:3px solid #F4C542;outline-offset:3px;
+ animation:tutRing 1.7s ease-in-out infinite}
+@keyframes tutRing{0%,100%{box-shadow:0 0 0 0 rgba(244,197,66,.5)}
+ 50%{box-shadow:0 0 0 11px rgba(244,197,66,0)}}
+@media (prefers-reduced-motion: reduce){ .tutTip,.tutTip b,.tutHere{animation:none} }
 /* ---- UM-31 ふりかえりの紙芝居で、絵の代わりに出す数字 ---- */
 #evsOv .ysBig{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
  justify-content:center;gap:10px;padding:18px 22px;text-align:center;color:#F2EFE3;
@@ -5257,7 +5278,7 @@ function doRoll(kind, opt){
       AUTOSPIN=true;
       /* せーの！：回り続ける。各自が「ストップ」を押すか、時間切れで止まる */
       box.innerHTML = mvHTML(t.move, 0)
-                    + `<div class="rres rolling">せーの！　回っています…</div>`
+                    + `<div class="rres rolling">回っています…</div>`
                     + `<button class="btn" id="rollStop">ストップ！</button>`;
       mvSpinHold(box, mAng, buzz, settle, {timeout:6000});
     } else {
@@ -5570,8 +5591,8 @@ function showLast(){
   box.classList.remove("hide");
   box.innerHTML = (L.kind==="proj" && L.rate
       ? rvHTML(L.rate, L.base, L.r0, {ang:(L.ang==null?0:L.ang)})
-      : (L.kind==="move" && L.mang!=null
-          ? mvHTML(L.faces[0].c, L.mang, {hit:Math.floor(L.mang/60)})
+      : (L.kind==="move"
+          ? `<div class="slDone" style="--c:${(DICE[L.faces[0].c]||{}).c||"#4A6FA5"}"><b>${L.sum}</b></div>`
           : faceHTML(L.faces, L.kind, ""))) +
     `<div class="rres">${L.kind==="move"
       ? `${L.sum} マスまで移動できる`
@@ -5591,9 +5612,10 @@ function drawRollBtns(){
   const mv=turnMvOK(me.t), pj=turnPjOK(me.t), can=canPush();
   const set=(b,txt,cls,fn)=>{ b.textContent=txt; b.className="btn"+(cls?" "+cls:""); b.style.margin="0";
     b.disabled=(cls==="done"); b.onclick=fn||null; };
-  if(!mv){ if(goReq()) set(mb,"進行役の「せーの」で回ります","done"); else set(mb,"移動",null,()=>doRoll("move")); }
+  if(!mv){ if(goReq()) set(mb,"進行役がまとめて回します","done");
+           else set(mb,"&#127922; コマを動かす",null,()=>slotSpin([{c:me,i:CI}])); }
   else set(mb,"移動済み","done");
-  if(!mv)     set(pb,"推進（移動のあと）","done");
+  if(!mv)     set(pb,"推進（コマを動かしてから）","done");
   else if(pj) set(pb, can?"推進済み":"今月の推進は見送り","done");
   else if(!can) set(pb,"推進（カードをのせてから）","done");   /* 推進ボードに進められるカードが無い */
   else {
@@ -5609,9 +5631,10 @@ function drawRollBtnsSafe(){
   const mv=turnMvOK(me.t), pj=turnPjOK(me.t), can=canPush();
   const set=(b,txt,cls,fn)=>{ b.textContent=txt; b.className="btn"+(cls?" "+cls:""); b.style.margin="0";
     b.disabled=(cls==="done"); b.onclick=fn||null; };
-  if(!mv){ if(goReq()) set(mb,"進行役の「せーの」で回ります","done"); else set(mb,"移動",null,()=>doRoll("move")); }
+  if(!mv){ if(goReq()) set(mb,"進行役がまとめて回します","done");
+           else set(mb,"&#127922; コマを動かす",null,()=>slotSpin([{c:me,i:CI}])); }
   else set(mb,"移動済み","done");
-  if(!mv)     set(pb,"推進（移動のあと）","done");
+  if(!mv)     set(pb,"推進（コマを動かしてから）","done");
   else if(pj) set(pb, can?"推進済み":"今月の推進は見送り","done");
   else if(!can) set(pb,"推進（カードをのせてから）","done");
   else        set(pb,"今月は推進せず見送る","alt",passTurn);
@@ -6234,6 +6257,7 @@ function drawPjList(){
       <div class="pr">${tag}</div></button>`;}).join("")
     || `<p class="note" style="margin:0">該当するカードがありません。</p>`;
   $("#pjList").querySelectorAll("[data-pj]").forEach(b=>b.onclick=()=>openBig(+b.dataset.pj));
+  setTimeout(tutGuide, 0);   /* UM-33c 一覧を描き直したら手ほどきも出し直す */
 }
 function drawRun(){
   if(!$("#runList")) return;
@@ -8737,7 +8761,7 @@ function multiSpin(list){
   const items=list.map(({c,i})=>{ const t=CTYPE[c.t], idx=Math.floor(Math.random()*6);
     return {c,i,t,idx,ang:mvLand(idx),sum:DICE[t.move].f[idx]}; });
   ov.innerHTML=`<div class="moIn">
-    <div class="moH">せーの！　それぞれ「ストップ！」を押してください<small>押さなくても6秒で止まります</small></div>
+    <div class="moH">それぞれ「ストップ！」を押してください<small>押さなくても6秒で止まります</small></div>
     <div class="moG">${items.map((x,k)=>`<div class="moB" data-k="${k}">
        <div class="moN">${esc(cname(x.c))}</div><div class="moW">${mvHTML(x.t.move,0)}</div>
        <button class="btn rollStop">ストップ！</button><div class="moR"></div></div>`).join("")}</div>
@@ -8767,14 +8791,50 @@ function goAuto(){
   if(AUTOSPIN) return;
   /* この端末に回していない人が2人以上いれば、全員ぶんの輪を一画面に並べて同時に回す */
   const mine=S.chars.map((c,i)=>({c,i})).filter(x=>!turnMvOK(x.c.t));
-  if(mine.length>=2){ slotSpin(mine); return; }
-  const i=S.chars.findIndex(c=>!turnMvOK(c.t)); if(i<0) return;
-  CI=i; GOTAP=true;
-  openChar(); $("#csheet").classList.remove("hide");
-  doRoll("move",{auto:true});
+  if(mine.length){ slotSpin(mine); return; }   /* UM-34 1人でもスロットで回す */
 }
 function goClose(){ clearInterval(GOTM); GOTM=null; GODONE=GOAT;
   const ov=$("#goOv"); if(ov) ov.classList.add("hide"); }
+/* UM-33 チュートリアル中（1年目の4月・5月）は、いま押すところだけを押せるようにして、
+   そこに指をさす。ほかのボタンは薄くして押せなくする */
+const TUTTIP={
+  tut:   "チュートリアルのカード「No.90」を、みんなで見ます",
+  move:  "ひとりずつ、コマを動かします（スロットを止めます）",
+  mvsq:  "止まったマスを決めて、推進のルーレットを回します",
+  push:  "止まったマスを決めて、推進のルーレットを回します",
+  board: "今月やるカードを決めて、推進ボードにのせます",
+  board2:"推進するカードを、推進ボードにのせます",
+  finish:"やりきったカードを、ここで完了にします",
+  next:  "この月を終えて、次の月へ進みます",
+  year:  "1年目を終わらせて、決算を見ます"
+};
+function inTut(){ try{ return S.year===YEARS[0] && (monNow()===4 || monNow()===5); }
+  catch(e){ return false; } }
+function tutGuide(){
+  document.querySelectorAll(".tutTip").forEach(e=>e.remove());
+  document.querySelectorAll(".tutHere").forEach(e=>e.classList.remove("tutHere"));
+  const on=inTut();
+  document.body.classList.toggle("tutlock", !!on);
+  if(!on) return;
+  let el=null, msg="";
+  const lq=document.querySelector(".ldrq .row");
+  /* カードの一覧が出ていれば、今月のカードを示す */
+  let tf=null; try{ tf=tutFix(); }catch(e){}
+  const pl=document.querySelector("#pjList"), cb=(tf&&pl)?pl.querySelector(`[data-pj="${tf}"]`):null;
+  if(cb && cb.offsetParent){ el=cb; msg="このカードをひらいて、推進ボードにのせます"; }
+  else if(lq){ el=lq; msg="この画面を操作する人を、1人えらんで押してください"; }
+  else {
+    el=document.querySelector(".stBox .gobig");
+    let k=""; try{ k=oneStage().k; }catch(e){}
+    msg=TUTTIP[k]||"ここを押してすすみます";
+  }
+  if(!el) return;
+  el.classList.add("tutHere");
+  const tip=document.createElement("div");
+  tip.className="tutTip";
+  tip.innerHTML=`<b>&#128071;</b><span>${esc(msg)}</span>`;
+  el.insertAdjacentElement("beforebegin", tip);
+}
 function drawTurnBox(){
   const box=$("#turnBox"); if(!box) return;
   const r=roster();
@@ -8787,8 +8847,8 @@ function drawTurnBox(){
          <button id="ldrCh">変えたいとき</button></div>`
     : `<div class="ldrq">
          <h5>&#128681; はじめに、進行役を決めましょう</h5>
-         <p>「せーの」の合図をかけて、月を送る役です。話し合って1人を選び、その人を押してください。
-            カードの完了登録は専務のままです。</p>
+         <p>この画面を操作して、月を送っていく係です。話し合って1人を選び、その人を押してください。
+            ほかの人も、自分の番では自分で回します。カードの完了登録は専務のままです。</p>
          <div class="row">${r.map(t=>
            `<button data-ldr="${t}">${esc(tname(t))}</button>`).join("")}</div>
        </div>`;
@@ -8837,6 +8897,7 @@ function drawTurnBox(){
   if(lc) lc.onclick=()=>{ if(confirm("進行役を決め直しますか？")) setLeader(null); };
   const gs=$("#goSay"); if(gs) gs.onclick=goSend;
   {const pa=$("#pjAllGo"); if(pa) pa.onclick=pjAll; bindStage(box);}
+  setTimeout(tutGuide, 0);   /* UM-33 描き直したあとに、いま押すところを示す */
   box.querySelectorAll("[data-ldr]").forEach(b=>b.onclick=()=>setLeader(b.dataset.ldr));
   box.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{
     const t=b.dataset.tt, ph=b.dataset.tp;
@@ -9185,6 +9246,7 @@ function drawGuide(){ setTimeout(nowBarSync, 0);
     turnSet(me.t, true, "pj");
     drawCStrip(); drawTurnBox(); drawGuide();
     toast(`${cname(me)} は今月の推進を見送りました。`); });
+  tutGuide();   /* UM-33 いま押すところを示す */
 }
 
 /* いまの会社レベル（決算の判定を年度の途中でも見せる） */

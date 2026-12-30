@@ -4768,7 +4768,7 @@ function doRoll(kind, opt){
       AUTOSPIN=true;
       /* せーの！：回り続ける。各自が「ストップ」を押すか、時間切れで止まる */
       box.innerHTML = mvHTML(t.move, 0)
-                    + `<div class="rres rolling">せーの！　回っています…</div>`
+                    + `<div class="rres rolling">回っています…</div>`
                     + `<button class="btn" id="rollStop">ストップ！</button>`;
       mvSpinHold(box, mAng, buzz, settle, {timeout:6000});
     } else {
@@ -7632,7 +7632,7 @@ function multiSpin(list){
   const items=list.map(({c,i})=>{ const t=CTYPE[c.t], idx=Math.floor(Math.random()*6);
     return {c,i,t,idx,ang:mvLand(idx),sum:DICE[t.move].f[idx]}; });
   ov.innerHTML=`<div class="moIn">
-    <div class="moH">せーの！　それぞれ「ストップ！」を押してください<small>押さなくても6秒で止まります</small></div>
+    <div class="moH">それぞれ「ストップ！」を押してください<small>押さなくても6秒で止まります</small></div>
     <div class="moG">${items.map((x,k)=>`<div class="moB" data-k="${k}">
        <div class="moN">${esc(cname(x.c))}</div><div class="moW">${mvHTML(x.t.move,0)}</div>
        <button class="btn rollStop">ストップ！</button><div class="moR"></div></div>`).join("")}</div>
@@ -7682,8 +7682,8 @@ function drawTurnBox(){
          <button id="ldrCh">変えたいとき</button></div>`
     : `<div class="ldrq">
          <h5>&#128681; はじめに、進行役を決めましょう</h5>
-         <p>「せーの」の合図をかけて、月を送る役です。話し合って1人を選び、その人を押してください。
-            カードの完了登録は専務のままです。</p>
+         <p>この画面を操作して、月を送っていく係です。話し合って1人を選び、その人を押してください。
+            ほかの人も、自分の番では自分で回します。カードの完了登録は専務のままです。</p>
          <div class="row">${r.map(t=>
            `<button data-ldr="${t}">${esc(tname(t))}</button>`).join("")}</div>
        </div>`;
