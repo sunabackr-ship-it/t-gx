@@ -1658,6 +1658,14 @@ body.tutlock #gNext,
 body.tutlock .tbtg,
 body.tutlock .tbb,
 body.tutlock .navb{pointer-events:none;opacity:.34;filter:grayscale(.6)}
+.tutTip>span u{text-decoration:none;background:#fff;border-radius:5px;padding:0 5px;margin:0 1px}
+.tutTip>span{flex:1;min-width:150px}
+.tutCard{position:relative;flex:0 0 126px;margin:0 0 0 6px}
+.tutCard img{width:100%;display:block;border-radius:7px;box-shadow:0 2px 7px rgba(0,0,0,.33)}
+.tutCardNo{position:absolute;left:2.5%;bottom:1%;width:30%;height:8.6%;
+ border:3px solid #E0453A;border-radius:7px;box-shadow:0 0 0 2px rgba(255,255,255,.65);
+ animation:tutNoP 1.4s ease-in-out infinite}
+@keyframes tutNoP{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.09);opacity:.68}}
 .tutTip em{flex:0 0 100%;font-style:normal;font-weight:700;font-size:12.5px;line-height:1.5;
  color:#4A4330;background:rgba(255,255,255,.62);border-radius:9px;padding:6px 10px;margin-top:3px}
 .tutTip{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:12px 0 7px;padding:10px 14px;
@@ -8840,10 +8848,10 @@ function tutGuide(){
   let tf=null; try{ tf=tutFix(); }catch(e){}
   const nr=document.querySelector("#numCard .nrow");
   const pl=document.querySelector("#pjList"), cb=(tf&&pl)?pl.querySelector(`[data-pj="${tf}"]`):null;
-  let sub="";
+  let sub="", pic="";
   if(tf && nr && nr.offsetParent){
-    el=nr; msg=`お手元のカード「No.${tf}」に刷ってある番号を、ここに入れてください`;
-    sub=TUTSUB.tut; }
+    el=nr; msg=`お手元のカード「No.${tf}」の<u>左下</u>に刷ってある番号を、ここに入れてください`;
+    sub=TUTSUB.tut; pic=tf; }
   else if(cb && cb.offsetParent){ el=cb; msg="このカードをひらいて、推進ボードにのせます";
     sub="本番でも、番号を入れて出てきたカードを、推進ボードにのせます"; }
   else if(lq){ el=lq; msg="この画面を操作する人を、1人えらんで押してください";
@@ -8853,12 +8861,15 @@ function tutGuide(){
     let k=""; try{ k=oneStage().k; }catch(e){}
     msg=TUTTIP[k]||"ここを押してすすみます";
     sub=TUTSUB[k]||"";
+    if(k==="tut" && tf) pic=tf;
   }
   if(!el) return;
   el.classList.add("tutHere");
   const tip=document.createElement("div");
   tip.className="tutTip";
-  tip.innerHTML=`<b>&#128071;</b><span>${esc(msg)}</span>`
+  tip.innerHTML=`<b>&#128071;</b><span>${msg}</span>`
+    + (pic?`<figure class="tutCard"><img src="card/tut_${pic}.jpg" alt="チュートリアルのカード"
+         onerror="this.parentNode.style.display='none'"><span class="tutCardNo"></span></figure>`:"")
     + (sub?`<em>${esc(sub)}</em>`:"");
   el.insertAdjacentElement("beforebegin", tip);
 }
