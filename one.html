@@ -1445,9 +1445,17 @@ header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-w
  font-size:11.5px;font-weight:800;color:#3A4430;background:#E8E3D2;border-radius:999px;padding:4px 11px}
 #sqOv .sqC.on::after{content:"\2713 えらんだ";background:#F5C518;color:#23301A}
 #sqOv .sqMv{display:block;margin-top:8px;font-weight:700;color:#2f3a22}
-#sqOv .sqTut{margin:0 2px 12px;padding:12px 14px;border-radius:13px;background:rgba(244,197,66,.17);
+#sqOv .sqTut{display:flex;gap:13px;align-items:flex-start;
+ margin:0 2px 12px;padding:12px 14px;border-radius:13px;background:rgba(244,197,66,.17);
  border:2px solid rgba(244,197,66,.75);color:#FBEFD2;font-size:14px;line-height:1.6;text-align:left}
+#sqOv .sqTx{flex:1;min-width:180px}
+#sqOv .sqCard{position:relative;flex:0 0 132px;margin:0}
+#sqOv .sqCard img{width:100%;display:block;border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#sqOv .sqCard>span{position:absolute;left:0.4%;top:28.0%;width:99%;height:12.0%;
+ border:3px solid #E0453A;border-radius:5px;box-shadow:0 0 0 2px rgba(255,255,255,.6);
+ animation:tutNoP 1.4s ease-in-out infinite}
 #sqOv .sqTut b{display:block;color:#F4C542;font-size:14.5px;margin-bottom:4px}
+#sqOv .sqTut b u{text-decoration:none;background:#E0453A;color:#fff;border-radius:5px;padding:0 6px}
 #sqOv .sqTut u{text-decoration:none;background:#F4C542;color:#23301A;border-radius:6px;padding:1px 7px;font-weight:900}
 #sqOv .sqTut i{display:block;font-style:normal;font-size:12.5px;opacity:.82;margin-top:6px}
 /* UM-39 盤にもカードを置く案内 */
@@ -8442,10 +8450,13 @@ function sqPick(){
       const tf=tutFix(), tp=(tf!=null&&PBY[tf])?PBY[tf]:null;
       ov.innerHTML=`<div class="sqIn">${headHTML(x,"コマを動かしましょう")}
         <p class="sqP">盤でコマを動かして、止まったマスを押してください。</p>
-        ${tp?`<div class="sqTut"><b>&#128161; 練習のカード「No.${tf}」</b>
-          <span>行き先は <u>${destList(tp).map(sqName).join("</u> か <u>")}</u> です。
+        ${tp?`<div class="sqTut">
+          <figure class="sqCard"><img src="card/tut_${tf}.jpg" alt="練習のカード"
+            onerror="this.parentNode.style.display='none'"><span></span></figure>
+          <div class="sqTx"><b>&#128161; お手元のカード「No.${tf}」の<u>ここ</u>を見ます</b>
+          <span>「行き先」の欄が <u>${destList(tp).map(sqName).join("</u> と <u>")}</u> です。
           そのどちらかのマスに止まったときだけ、推進にチャレンジできます。</span>
-          <i>止まらなかったときは「それ以外のマス」を押して、次の人へ進みます。</i></div>`:""}
+          <i>止まらなかったときは「それ以外のマス」を押して、次の人へ進みます。</i></div></div>`:""}
         <div class="sqG">${ss.map(s=>`<button class="sqB" data-sq="${s}">${sqName(s)}</button>`).join("")
           }<button class="sqB other" data-sq="other">それ以外のマス</button></div>
         </div>`;
