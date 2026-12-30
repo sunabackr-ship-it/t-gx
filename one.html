@@ -1125,7 +1125,12 @@ body.manual .budman{display:flex}
 .evjc .evck.y{background:#F6FBEF;border-color:#BFD79B}
 .evjc .evck s{flex:0 0 26px;width:26px;height:26px;font-size:15px;border-radius:8px}
 .evjc .evck>span{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.evjn{white-space:pre-line;text-align:left;max-width:600px;margin:12px auto 0;
+  font-size:13.5px;line-height:1.9}
 .evHint{margin-top:12px;font-size:11.5px;color:#8A876F}
+.evLn{opacity:0;animation:evLnIn .5s ease-out forwards}
+@keyframes evLnIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .evLn{animation:none;opacity:1} }
 .evNav:has(.evGo){flex-direction:column-reverse;gap:14px;align-items:stretch}
 .evNav:has(.evGo) .evBack{align-self:center}
 .evGo{margin-top:16px;text-align:center;width:100%}
@@ -5257,8 +5262,9 @@ const FSIMPLE=[["hr","人材"],["fin","制度"],["pr","広報"],["supply","調�
    分野はカードが持っているので、ここで分野を聞く必要はもうない */
 function openPjPick(){
   const c=S.chars[CI];
+  tutSteps();
   const rs=(S.proj.run||[]).filter(r=>PBY[r.id]
-    && (r.step<PBY[r.id].st || (isTut(S.year,monNow()) && PBY[r.id].tut)));   /* チュートリアルは全員が回すまで残す */
+    && r.step<PBY[r.id].st);   /* UM-50 達成した札は、練習の月でももう出さない */
   $("#fmT") && ($("#fmT").textContent = "どのプロジェクトを推進しますか？");
   $("#fmS") && ($("#fmS").innerHTML = "推進ボードにのっているカードが全部出ます。<br>" + "<b>いま止まっているマスの分野</b>のカードを選んでください（分野は各行に書いてあります）。");
   if(!rs.length){
@@ -6422,7 +6428,7 @@ function openPj(id){
   const p=PBY[id], done=isDone(id), run=S.proj.run.find(r=>r.id===id);
   $("#pTag").textContent = done?"実行済":(run?`進行 ${run.step}/${p.st}`:`難度 ${p.d}`);
   $("#pName").innerHTML = pjIco(p.id,"pjIcoM")+esc(p.n);
-  $("#pMeta").innerHTML = [`No.${p.id}`, `コスト ${p.cost}${(p.tut&&TUTFREE)?"・免除":""}`, FIELDS[p.f].nm, `${p.st}段階`,
+  $("#pMeta").innerHTML = [`No.${p.id}`, `コスト ${p.cost}${(p.tut&&TUTFREE)?"・免除":""}`, FIELDS[p.f].nm, `難度 ${p.d}`, `${p.st}段階`,
     `行き先：${destOf(p)}`,
     p.ext?"拡張セット":"", p.tut?"チュートリアル":"", p.tu?`協力：${p.tu}`:""]
     .filter(Boolean).map(t=>`<span>${t}</span>`).join("");
@@ -6979,16 +6985,20 @@ function evScroll(){
 function evType(el, txt, rm, done){
   const s=String(txt||"");
   if(!el || rm || !s){ if(el) el.textContent=s; EVFIN=null; done&&done(); return; }
-  const a=Array.from(s); let i=0;
+  const parts=[]; let buf="";
+  for(const ch of s){ buf+=ch; if("。！？".indexOf(ch)>=0){ parts.push(buf); buf=""; } }
+  if(buf) parts.push(buf);
+  let i=0;
   el.textContent="";
   EVFIN=()=>{ EVFIN=null; el.textContent=s; };
   const step=()=>{
-    el.textContent=a.slice(0,++i).join("");
-    if(i%4===0) sndTick(i/4);
-    if(i<a.length) FXT.push(setTimeout(step, 44));
-    else { EVFIN=null; done&&done(); }
+    const sp=document.createElement("span");
+    sp.className="evLn"; sp.textContent=parts[i++];
+    el.appendChild(sp);
+    if(i<parts.length) FXT.push(setTimeout(step, 620));
+    else { EVFIN=null; FXT.push(setTimeout(()=>{ done&&done(); }, 400)); }
   };
-  FXT.push(setTimeout(step, 60));
+  FXT.push(setTimeout(step, 80));
 }
 /* UM-18（2026-12-30）：発動条件の段にも絵を出す。
    条件は23枚ぶん全部ちがうが、問われている「会社の状態」は6通りしかないので、
@@ -8347,7 +8357,7 @@ function slotSpin(list){
     return {c,i,t,idx,ang:mvLand(idx),sum:DICE[t.move].f[idx],F:DICE[t.move].f,col:DICE[t.move].c}; });
   ov.className="slot";
   ov.innerHTML=`<div class="moIn">
-    <div class="moH">コマを動かします<small>列をタップすると止まります。押さなくても左から順に止まります</small></div>
+    <div class="moH">コマを動かします<small>左から順に止まります</small></div>
     <div class="slG">${items.map((x,k)=>`<button class="slCol" data-k="${k}" style="--c:${x.col}">
        <span class="slF"><img src="${cimg(x.c)}" alt=""></span>
        <span class="slN">${esc(cname(x.c))}</span>
@@ -8356,7 +8366,7 @@ function slotSpin(list){
        <span class="slP">${Array.from({length:9},(_,j)=>{ const n=j+1, cnt=x.F.filter(v=>v===n).length;
          return `<i data-n="${n}" class="${cnt?"on":"off"}">${n}</i>`; }).join("")}</span>
        <span class="slR"></span></button>`).join("")}</div>
-    <button class="btn" id="slAll">全部止める</button>
+    <button class="btn hide" id="slAll">全部止める</button>
     <button class="btn hide" id="moClose">とじる（盤上でコマを動かす）</button></div>`;
   const buzz=ms=>{ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
   const cols=[...ov.querySelectorAll(".slCol")];
@@ -8384,7 +8394,7 @@ function slotSpin(list){
   const stopAll=gap=>items.forEach((_,k)=>setTimeout(()=>stopOne(k), k*gap));
   cols.forEach((col,k)=>col.onclick=()=>stopOne(k));
   ov.querySelector("#slAll").onclick=()=>stopAll(300);
-  if(rvRM()) stopAll(0); else tm=setTimeout(()=>stopAll(350), 6000);
+  if(rvRM()) stopAll(0); else tm=setTimeout(()=>stopAll(700), 1300);
   ov.querySelector("#moClose").onclick=()=>{
     ov.classList.add("hide"); AUTOSPIN=false;
     drawCStrip(); drawTurnBox(); drawGuide(); drawRollLog();
@@ -8412,8 +8422,14 @@ function recordProj(c, i, id, rate, ok){
 }
 /* ---- UM-13/15 1人ずつ：コマを動かして、そのまま推進まで済ませる ---- */
 /* 推進ボードにのっていて、まだ進められるカード */
-function sqCards(){ return (S.proj.run||[]).filter(r=>PBY[r.id]
-  && (r.step<PBY[r.id].st || (isTut(S.year,monNow()) && PBY[r.id].tut))); }
+function tutSteps(){
+  if(typeof TUTIDS==="undefined" || !isTut(S.year,monNow())) return;
+  const n=Math.max(3, Math.min(5, (S.npl||(S.chars||[]).length||5)));
+  const a=PBY[TUTIDS[0]], b=PBY[TUTIDS[1]];
+  if(a) a.st=Math.ceil(n/2);
+  if(b) b.st=Math.floor(n/2);
+}
+function sqCards(){ tutSteps(); return (S.proj.run||[]).filter(r=>PBY[r.id] && r.step<PBY[r.id].st); }
 /* そのカードたちの行き先＝選べるマス */
 function sqList(){ const out=[]; sqCards().forEach(r=>destList(PBY[r.id]).forEach(d=>{
   if(out.indexOf(d)<0) out.push(d); })); return out; }
@@ -8512,7 +8528,7 @@ function sqPick(){
         <span class="slBar">${Array.from({length:12},(_,j)=>`<i class="${j<n?"ok":""}"></i>`).join("")}</span>
         <span class="slK">${esc(p.n)}</span>
         <span class="slR"></span></button></div>
-      <button class="btn" id="sqStop">止める</button>
+      <button class="btn hide" id="sqStop">止める</button>
       <div class="pjDone hide" id="sqRes"></div>
       <button class="btn hide" id="sqNext"></button></div>`;
     const el=ov.querySelector("#sq1"), s=el.querySelector(".slS");
@@ -8551,7 +8567,7 @@ function sqPick(){
     };
     el.onclick=stop;
     ov.querySelector("#sqStop").onclick=stop;
-    if(rvRM()) stop(); else setTimeout(()=>{ if(!done) stop(); }, 5000);
+    if(rvRM()) stop(); else setTimeout(()=>{ if(!done) stop(); }, 1500);
   };
 
   const draw=()=>{
@@ -8586,7 +8602,8 @@ function sqPick(){
     ov.innerHTML=`<div class="sqIn">${headHTML(x,"推進しますか？")}
       <p class="sqP">${cs.length
         ? "進めるカードを1枚えらんで、回してください。"
-        : (sqList().length ? "止まったマスからは、進められるカードがありません。" : "推進ボードに、まだカードがありません。")
+        : (sqList().length ? "止まったマスからは、進められるカードがありません。"
+           : ((S.proj.run||[]).length ? "推進ボードのカードは、すべて達成ずみです。" : "推進ボードに、まだカードがありません。"))
           + `<span class="sqMv">コマは${mvOf(c.t)==null?"":mvOf(c.t)+"マスまで"}動かせます。${RT("盤上で","リモート卓のボードで")}動かすか、その場にとどまるかを決めてから、次の人へ進んでください。</span>`}${
         sq?`<span class="sqNow">止まったマス：<b>${sq==="other"?"それ以外":sqName(sq)}</b><button class="sqRe" id="sqRe">選び直す</button></span>`:""}</p>
       <div class="sqCs">${cs.map(r=>{ const p=PBY[r.id], rt=rateOf(c,p.f), st=isStrong(c,p.f),
@@ -8619,8 +8636,8 @@ function pjAll(){
   if(sqList().length && sqRest().length){ sqPick(); return; }   /* UM-39 練習の月も、まずマスを選ぶ */
   const list=S.chars.map((c,i)=>({c,i})).filter(x=>!turnPjOK(x.c.t));
   if(!list.length) return;
-  const cards=()=> (S.proj.run||[]).filter(r=>PBY[r.id]
-    && (r.step<PBY[r.id].st || (isTut(S.year,monNow()) && PBY[r.id].tut)));   /* チュートリアルは全員が回すまで残す */
+  const cards=()=>{ tutSteps(); return (S.proj.run||[]).filter(r=>PBY[r.id]
+    && r.step<PBY[r.id].st); };   /* UM-50 達成した札は、練習の月でももう出さない */
   let ov=$("#pjOv");
   if(!ov){ ov=document.createElement("div"); ov.id="pjOv"; document.body.appendChild(ov); }
   const sel={}, sq={};                            /* キャラ種別 → カードid（null は見送り）／止まったマス */
@@ -8688,7 +8705,7 @@ function pjAll(){
              <span class="slBar">${Array.from({length:12},(_,j)=>`<i class="${j<x.n?"ok":""}"></i>`).join("")}</span>
              <span class="slK">${esc(x.p.n)}</span>
              <span class="slR"></span></button>`).join("")}</div>
-      <button class="btn" id="slAll">全部止める</button>
+      <button class="btn hide" id="slAll">全部止める</button>
       <div class="pjDone hide" id="pjDone"></div>
       <button class="btn hide" id="moClose">とじる</button></div>`;
     const buzz=ms=>{ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
@@ -8726,7 +8743,7 @@ function pjAll(){
     const stopAll=gap=>{ let n=0; items.forEach((x,k)=>{ if(!x.skip) setTimeout(()=>stopOne(k), (n++)*gap); }); };
     ov.querySelectorAll("button.slCol").forEach(b=>b.onclick=()=>stopOne(+b.dataset.k));
     ov.querySelector("#slAll").onclick=()=>stopAll(300);
-    if(rvRM()) stopAll(0); else tm=setTimeout(()=>stopAll(350), 6000);
+    if(rvRM()) stopAll(0); else tm=setTimeout(()=>stopAll(700), 1300);
     ov.querySelector("#moClose").onclick=close;
   };
   pick();
@@ -8791,13 +8808,14 @@ function subBtnsHTML(){
        + `<button id="gNext"${p.last?" disabled":""}>${p.last?"これが最後の月です":"次の月へ →"}</button>`;
 }
 /* ---- UM-39 のせたあと、実物の盤のどこに置くかを見せる ---- */
-const BDSPOT={1:{l:41.9,t:1.0,w:16.1,h:32.3,n:"低",st:"1段階"},
-              2:{l:24.1,t:34.8,w:16.1,h:31.3,n:"中",st:"2段階"},
-              3:{l:6.3, t:67.5,w:16.0,h:31.3,n:"高",st:"3段階"}};
+const BDSPOT={"低":{l:41.9,t:1.0,w:16.1,h:32.3,n:"低"},
+              "中":{l:24.1,t:34.8,w:16.1,h:31.3,n:"中"},
+              "高":{l:6.3, t:67.5,w:16.0,h:31.3,n:"高"}};
+const BDKEY={1:"低",2:"中",3:"高","低":"低","中":"中","高":"高"};
 function boardPut(p){
-  const s=BDSPOT[p.d]||BDSPOT[1];
+  const s=BDSPOT[BDKEY[p.d]]||BDSPOT["低"];
   storyRun([{who:"exec", h:"盤にもカードを置きましょう",
-    s:`「No.${p.id}」は むずかしさ ${s.n}（${s.st}）のカードです。盤の「難度${s.n}」の道の、いちばん左の枠に置いてください。`
+    s:`「No.${p.id}」は むずかしさ ${s.n}（${p.st||1}段階）のカードです。盤の「難度${s.n}」の道の、いちばん左の枠に置いてください。`
       + ((isTut(S.year,monNow()) && onTut().length>1) ? "　練習の月なので、さきほどのカードと並べて置きます。" : ""),
     big:`<div class="bdPut"><img src="card/board.jpg" alt="プロジェクトボード"
            onerror="this.style.visibility='hidden'"><span style="left:${s.l}%;top:${s.t}%;width:${s.w}%;height:${s.h}%"></span></div>`,
@@ -9577,6 +9595,16 @@ function clauseOK(cl){
   if(cl.redlt!==undefined) return redDone() < cl.redlt;
   return false;
 }
+/* UM-53 その項目を外すには何をすればよいか */
+function clauseFix(cl){
+  if(cl.meter!==undefined) return cl.op==="lte"
+    ? `${MNAME[cl.meter]}を${cl.n+1}以上にする`
+    : `${MNAME[cl.meter]}を${cl.n-1}以下にする`;
+  if(cl.notdone) return `「${cl.notdone.join("」「")}」を完了させる`;
+  if(cl.ids) return "のこっているカードを完了させる";
+  if(cl.redlt!==undefined) return `排出量を下げるカードを${cl.redlt}枚完了させる`;
+  return "";
+}
 function clauseTxt(cl){
   if(cl.meter!==undefined) return `${MNAME[cl.meter]}が${cl.n}${cl.op==="lte"?"以下":"以上"}`;
   if(cl.notdone) return `「${cl.notdone.join("」「")}」が未完了`;
@@ -9588,11 +9616,21 @@ function evJudgeOf(e){
   const c=e.cond;
   if(!c) return {ok:true, marks:null, riskN:0, strong:false};
   if(c.risk){
-    const marks=c.risk.clauses.map(cl=>({t:clauseTxt(cl), ok:clauseOK(cl)}));
+    const marks=c.risk.clauses.map(cl=>({t:clauseTxt(cl), ok:clauseOK(cl), fix:clauseFix(cl)}));
     const n=marks.filter(m=>m.ok).length;
-    if(c.risk.y2only && YEARS.indexOf(S.year)===0)
+    if(c.risk.y2only && YEARS.indexOf(S.year)===0){
+      const hit=marks.filter(m=>m.ok), need=c.risk.need, off=Math.max(1, n-need+1),
+            fx=hit.map(m=>m.fix).filter(Boolean);
       return {ok:"warn", marks:marks, riskN:n, strong:false,
-              note:"1年目のため効果はありません。来年に向けた警告として受け取ってください。"};
+        note:(n>=need
+              ? `この${marks.length}つの条件のうち${n}つが当てはまっていたので、本来なら起きていました。`
+              : `当てはまったのは${n}つで、${need}つ以上なら起きていました。`)
+          + `\n1年目は、この手のできごとで損害が出ない決まりです。だから今回は何も起きません。`
+          + (fx.length
+             ? `\n2年目からは実際に起きます。来年までに、次のうち${off}つを満たしておいてください。\n`
+               + fx.map(t=>"・"+t).join("\n")
+             : `\nこのまま来年もこの状態なら、起きません。`)};
+    }
     const ok=n>=c.risk.need;
     return {ok:ok, marks:marks, riskN:n, strong:ok&&n>=c.risk.of,
             note: ok?null:`該当は${n}件（${c.risk.need}件以上で発動）`};
