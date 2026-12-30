@@ -1440,8 +1440,23 @@ header .hrow h1::after{content:"1台版";margin-left:8px;font-size:11.5px;font-w
 #sqOv .sqC i{display:block;width:10px;height:30px;border-radius:3px}
 #sqOv .sqC b{font-size:14px;font-weight:800;line-height:1.3}
 #sqOv .sqC em{font-style:normal;font-size:13px;font-weight:900;white-space:nowrap}
-#sqOv .sqC small{grid-column:2/4;font-size:11px;opacity:.7}
+#sqOv .sqC small{grid-column:2/3;font-size:11px;opacity:.7}
+#sqOv .sqC::after{content:"えらぶ";grid-column:3/4;justify-self:end;white-space:nowrap;
+ font-size:11.5px;font-weight:800;color:#3A4430;background:#E8E3D2;border-radius:999px;padding:4px 11px}
+#sqOv .sqC.on::after{content:"\2713 えらんだ";background:#F5C518;color:#23301A}
 #sqOv .sqMv{display:block;margin-top:8px;font-weight:700;color:#2f3a22}
+#sqOv .sqTut{margin:0 2px 12px;padding:12px 14px;border-radius:13px;background:rgba(244,197,66,.17);
+ border:2px solid rgba(244,197,66,.75);color:#FBEFD2;font-size:14px;line-height:1.6;text-align:left}
+#sqOv .sqTut b{display:block;color:#F4C542;font-size:14.5px;margin-bottom:4px}
+#sqOv .sqTut u{text-decoration:none;background:#F4C542;color:#23301A;border-radius:6px;padding:1px 7px;font-weight:900}
+#sqOv .sqTut i{display:block;font-style:normal;font-size:12.5px;opacity:.82;margin-top:6px}
+/* UM-39 盤にもカードを置く案内 */
+.bdPut{position:relative;width:100%}
+.bdPut img{width:100%;display:block;border-radius:10px}
+.bdPut span{position:absolute;border:4px solid #E0453A;border-radius:9px;
+ box-shadow:0 0 0 3px rgba(255,255,255,.6), 0 0 22px rgba(224,69,58,.55);
+ animation:bdP 1.3s ease-in-out infinite}
+@keyframes bdP{0%,100%{opacity:1}50%{opacity:.45}}
 .sqBt{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px}
 #sqOv .sqBt .btn{width:auto;flex:0 1 auto;margin:0;padding:14px 24px;min-width:150px;cursor:pointer}
 #sqOv .sqBt .btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);
@@ -7816,6 +7831,7 @@ function openBig(id){
     $("#nsheet").classList.add("hide");
     S.view="single"; save(); drawTeam(); window.scrollTo(0,0);
     toast(`「${p.n}」を推進ボードにのせました。`);
+    boardPut(p);
   };
   const g=$("#bcGo");  if(g)  g.onclick =()=>bigFinish(id,null,short,bud);
   const g0=$("#bcGo0");if(g0) g0.onclick=()=>{ if(!confirm("コストを支払わずに完了します（覚醒スキルの使用など）。よろしいですか？")) return;
@@ -8340,8 +8356,8 @@ function sqPick(){
   const refresh=()=>{ drawCStrip(); drawTurnBox(); drawGuide(); drawRollLog(); drawRun(); };
   const shut=()=>{ ov.className="hide"; AUTOSPIN=false; refresh(); window.scrollTo(0,0); };
   const okOn=(p,s)=>{ const d=destList(p); return !d.length || (s!=null && s!=="other" && d.indexOf(s)>=0); };
-  const myCards=c=>{ const tutM=isTut(S.year,monNow()), s=sqOf(c.t);
-    return sqCards().filter(r=>tutM || okOn(PBY[r.id], s)); };
+  const myCards=c=>{ const s=sqOf(c.t);
+    return sqCards().filter(r=>okOn(PBY[r.id], s)); };   /* UM-39 練習でも、止まったマスで決まる */
   let sel=null;
 
   const headHTML=(x,ttl)=>{ const c=x.c, sum=mvOf(c.t);
@@ -8422,9 +8438,14 @@ function sqPick(){
     const x=rest[0], c=x.c, tutM=isTut(S.year,monNow()), ss=sqList();
     ov.className="";
     /* その1 止まったマスを選ぶ */
-    if(!tutM && ss.length && sqOf(c.t)==null){
+    if(ss.length && sqOf(c.t)==null){
+      const tf=tutFix(), tp=(tf!=null&&PBY[tf])?PBY[tf]:null;
       ov.innerHTML=`<div class="sqIn">${headHTML(x,"コマを動かしましょう")}
-        <p class="sqP">コマを動かして、止まったマスを押してください。</p>
+        <p class="sqP">盤でコマを動かして、止まったマスを押してください。</p>
+        ${tp?`<div class="sqTut"><b>&#128161; 練習のカード「No.${tf}」</b>
+          <span>行き先は <u>${destList(tp).map(sqName).join("</u> か <u>")}</u> です。
+          そのどちらかのマスに止まったときだけ、推進にチャレンジできます。</span>
+          <i>止まらなかったときは「それ以外のマス」を押して、次の人へ進みます。</i></div>`:""}
         <div class="sqG">${ss.map(s=>`<button class="sqB" data-sq="${s}">${sqName(s)}</button>`).join("")
           }<button class="sqB other" data-sq="other">それ以外のマス</button></div>
         </div>`;
@@ -8441,7 +8462,7 @@ function sqPick(){
         ? "進めるカードを1枚えらんで、回してください。"
         : (sqList().length ? "止まったマスからは、進められるカードがありません。" : "推進ボードに、まだカードがありません。")
           + `<span class="sqMv">コマは${mvOf(c.t)==null?"":mvOf(c.t)+"マスまで"}動かせます。${RT("盤上で","リモート卓のボードで")}動かすか、その場にとどまるかを決めてから、次の人へ進んでください。</span>`}${
-        (!tutM&&sq)?`<span class="sqNow">止まったマス：<b>${sq==="other"?"それ以外":sqName(sq)}</b><button class="sqRe" id="sqRe">選び直す</button></span>`:""}</p>
+        sq?`<span class="sqNow">止まったマス：<b>${sq==="other"?"それ以外":sqName(sq)}</b><button class="sqRe" id="sqRe">選び直す</button></span>`:""}</p>
       <div class="sqCs">${cs.map(r=>{ const p=PBY[r.id], rt=rateOf(c,p.f), st=isStrong(c,p.f),
           sr=(typeof sureWin==="function") && !p.tut && sureWin(c);
         return `<button class="sqC ${sel===r.id?"on":""}" data-id="${r.id}">
@@ -8469,7 +8490,7 @@ function sqPick(){
 function pjAll(){
   if(AUTOSPIN) return;
   /* UM-13 止まったマスが決まっていない人がいれば、先にそちらを済ませる */
-  if(!isTut(S.year, monNow()) && sqList().length && sqRest().length){ sqPick(); return; }
+  if(sqList().length && sqRest().length){ sqPick(); return; }   /* UM-39 練習の月も、まずマスを選ぶ */
   const list=S.chars.map((c,i)=>({c,i})).filter(x=>!turnPjOK(x.c.t));
   if(!list.length) return;
   const cards=()=> (S.proj.run||[]).filter(r=>PBY[r.id]
@@ -8597,7 +8618,7 @@ function oneStage(){
   if(tutM && f && !isDone(f) && !run.some(r=>r.id===f)) return {k:"tut",n:0,f};
   if(!tutM && !live && !goal.length && !moved) return {k:"board",n:0};
   if(mv) return {k:"move",n:1};
-  if(!tutM && sqList().length && sqRest().length) return {k:"mvsq",n:1};   /* UM-13 止まったマスがまだ決まっていない */
+  if(sqList().length && sqRest().length) return {k:"mvsq",n:1};   /* UM-13/39 止まったマスがまだ決まっていない */
   if(pj) return {k:"push",n:2};
   if(!tutM && !live && !goal.length && waiting) return {k:"board2",n:0};
   if(goal.length) return {k:"finish",n:3,goal};
@@ -8641,6 +8662,18 @@ function subBtnsHTML(){
   return `<button id="gCards">カードを探す・のせる</button>`
        + `<button id="gEv" class="${(!p.ev||evGot())?"done":""}"${!p.ev?" disabled":""}>${evTxt}</button>`
        + `<button id="gNext"${p.last?" disabled":""}>${p.last?"これが最後の月です":"次の月へ →"}</button>`;
+}
+/* ---- UM-39 のせたあと、実物の盤のどこに置くかを見せる ---- */
+const BDSPOT={1:{l:41.9,t:1.0,w:16.1,h:32.3,n:"低",st:"1段階"},
+              2:{l:24.1,t:34.8,w:16.1,h:31.3,n:"中",st:"2段階"},
+              3:{l:6.3, t:67.5,w:16.0,h:31.3,n:"高",st:"3段階"}};
+function boardPut(p){
+  const s=BDSPOT[p.d]||BDSPOT[1];
+  storyRun([{who:"exec", h:"盤にもカードを置きましょう",
+    s:`「No.${p.id}」は むずかしさ ${s.n}（${s.st}）のカードです。盤の「難度${s.n}」の道の、いちばん左の枠に置いてください。`,
+    big:`<div class="bdPut"><img src="card/board.jpg" alt="プロジェクトボード"
+           onerror="this.style.visibility='hidden'"><span style="left:${s.l}%;top:${s.t}%;width:${s.w}%;height:${s.h}%"></span></div>`,
+    last:"タップでとじる"}]);
 }
 /* UM-31 汎用の紙芝居。コマの配列を渡すと、1コマずつ見せて、もどれる。
    cuts: [{who, h, s, img, big, last}] */
